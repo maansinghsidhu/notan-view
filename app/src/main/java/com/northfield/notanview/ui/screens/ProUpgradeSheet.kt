@@ -21,28 +21,22 @@ import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.notanview.R
@@ -50,16 +44,15 @@ import com.northfield.notanview.data.billing.BillingUiState
 import com.northfield.notanview.data.billing.ProPlan
 import com.northfield.notanview.ui.NotanViewModel
 import com.northfield.notanview.ui.StudioPrefUpdate
+import com.northfield.notanview.ui.components.StudioSheetDialog
 import com.northfield.notanview.ui.theme.MonoMetricStyle
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun ProUpgradeSheet(
     viewModel: NotanViewModel,
     activity: Activity?,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var selectedPlan by rememberSaveable { mutableStateOf(ProPlan.YEARLY) }
 
     val plans = listOf(
@@ -80,13 +73,11 @@ fun ProUpgradeSheet(
         ),
     )
 
-    ModalBottomSheet(onDismissRequest = viewModel::closeSheet, sheetState = sheetState) {
+    StudioSheetDialog(onDismissRequest = viewModel::closeSheet, rootTag = "sheet_pro_upgrade") {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .semantics { testTagsAsResourceId = true }
-                .testTag("sheet_pro_upgrade")
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {

@@ -33,17 +33,14 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -68,14 +65,13 @@ import com.northfield.notanview.domain.NotanCritique
 import com.northfield.notanview.domain.StudyExporter
 import com.northfield.notanview.ui.ArchiveExportAction
 import com.northfield.notanview.ui.NotanViewModel
+import com.northfield.notanview.ui.components.StudioSheetDialog
 import com.northfield.notanview.ui.theme.MonoMetricStyle
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun StudiesSheet(viewModel: NotanViewModel) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var studyPendingDelete by remember { mutableStateOf<ValueStudyEntity?>(null) }
 
     val importLauncher = rememberLauncherForActivityResult(
@@ -84,12 +80,10 @@ fun StudiesSheet(viewModel: NotanViewModel) {
         if (uri != null) viewModel.importJsonBackup(uri)
     }
 
-    ModalBottomSheet(onDismissRequest = viewModel::closeSheet, sheetState = sheetState) {
+    StudioSheetDialog(onDismissRequest = viewModel::closeSheet, rootTag = "sheet_studies") {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .semantics { testTagsAsResourceId = true }
-                .testTag("sheet_studies")
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
