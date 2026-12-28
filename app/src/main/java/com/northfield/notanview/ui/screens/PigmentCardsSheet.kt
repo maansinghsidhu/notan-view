@@ -9,9 +9,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Delete
@@ -61,6 +61,7 @@ fun PigmentCardsSheet(viewModel: NotanViewModel) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .semantics { testTagsAsResourceId = true }
                 .testTag("sheet_pigments")
                 .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -103,11 +104,11 @@ fun PigmentCardsSheet(viewModel: NotanViewModel) {
             if (state.pigmentCards.isEmpty()) {
                 PigmentEmptyStateCard()
             } else {
-                LazyColumn(
-                    modifier = Modifier.fillMaxWidth().heightIn(max = 260.dp),
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    itemsIndexed(state.pigmentCards, key = { _, card -> card.id }) { idx, card ->
+                    state.pigmentCards.forEachIndexed { idx, card ->
                         PigmentCardItem(
                             index = idx,
                             card = card,

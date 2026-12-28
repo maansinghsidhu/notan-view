@@ -2,11 +2,12 @@ package com.northfield.notanview
 
 import android.app.Application
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.northfield.notanview.domain.ValueMode
@@ -103,9 +104,16 @@ class NotanViewUiTest {
 
         composeRule.onNodeWithTag("btn_open_pigments").assertIsDisplayed().performClick()
         waitWithLooper("open_pigments", vm, 5_000) { vm.uiState.value.activeSheet == ActiveSheet.PIGMENTS }
-        composeRule.onNodeWithTag("input_pigment_spot").performTextInput("Granite Point")
-        composeRule.onNodeWithTag("input_pigment_mix").performTextInput("Ultramarine 60% + Burnt Sienna 40%")
-        composeRule.onNodeWithTag("btn_save_pigment_card").performClick()
+        composeRule.onNodeWithTag("input_pigment_spot")
+            .performScrollTo()
+            .performTextReplacement("Granite Point")
+        composeRule.onNodeWithTag("input_pigment_mix")
+            .performScrollTo()
+            .performTextReplacement("Ultramarine 60% + Burnt Sienna 40%")
+        composeRule.onNodeWithTag("btn_save_pigment_card")
+            .performScrollTo()
+            .assertIsEnabled()
+            .performClick()
         waitWithLooper("save_pigment", vm, 15_000) { vm.uiState.value.pigmentCards.isNotEmpty() }
         assertEquals("Granite Point", vm.uiState.value.pigmentCards.first().spotTitle)
     }
