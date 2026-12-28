@@ -1,0 +1,1 @@
+Rilis awal 1.0.0: Notan 2-langkah langsung & viewfinder 5-nilai, dial busur ambang batas tepi-jempol, Spiral Emas yang dapat diputar, Kartu Palet Pigmen offline, ekspor perbandingan PNG, Ubin Pengaturan Cepat, Widget Glance, dan kritik AI Pro opsional & lembar lapangan PDF.

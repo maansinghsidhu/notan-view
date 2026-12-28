@@ -1,0 +1,1 @@
+Initial 1.0.0 release: live 2-step Notan & 5-value viewfinder, edge-thumb threshold arc dial, rotatable Golden Spiral, offline Pigment Palette Cards, PNG comparison export, Quick Settings Tile, Glance Widget, and optional Pro AI critique & PDF field sheets.

@@ -1,0 +1,19 @@
+NotanView, Android telefonunuzu dış mekan ressamları, kent eskizcileri ve stüdyo illüstratörleri için üretilmiş yüksek kontrastlı bir plein-air değer bulucu ve kompozisyon HUD\'sine dönüştürür.
+
+Karmaşık harita veya hava durumu uygulamalarının aksine NotanView, sıfır reklam ve sıfır zorunlu oturum açma ile doğrudan Mat Kömür ve Güneş Işığı Arazi Kağıdı vizörüne başlar.
+
+TEMEL VİZÖR ÖZELLİKLERİ (%100 ÇEVRİMDIŞI ÜCRETSİZ)
+• Kenar başparmak eşik yay kadranı ve haptik kademelerle gerçek zamanlı 2 adımlı Notan
+• 3 adımlı, 5 adımlı ve 9 adımlı Munsell gri tonlamalı değer posterizasyonu
+• Renk önyargısı olmadan değeri değerlendirmek için Kırmızı ve Yeşil optik izolatör filtreler
+• Döndürülebilir ve aynalanabilir Altın Sarmal, Üçler Kuralı, Barok & Sinister Köşegenler
+• En boy kırpma maskeleri (1:1.414 kağıt, 4:5 panel, 16:9 panorama, 1:1 kare)
+• Eldiven dostu Donanım Ses Tuşu Deklanşörü, Hızlı Ayarlar Kutucuğu & Ana Ekran Bileşeni
+• Sulu boya, yağlı boya ve guaj tüp oranları için Çevrimdışı Pigment Paleti Kartları
+• Yan yana Orijinal + Değer Çalışması PNG karşılaştırma sayfaları ve CSV/JSON günlükleri dışa aktarın
+
+NOTANVIEW PRO STÜDYO
+• Gemini 2.5 Flash değer-kütle eleştirisi & sınırlı palet pigment karıştırma tarifleri
+• Değer haritası, metrikler ve pigment notlarıyla yazdırılabilir PDF arazi çalışma sayfası
+• Özel 2 ila 12 değer adımı ön ayarları
+• Telefon ve tablette isteğe bağlı Google bulut eskiz defteri senkronizasyonu

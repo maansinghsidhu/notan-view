@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">NotanView</string>
+
+    <!-- Modes & Values -->
+    <string name="mode_notan_2">نوتان خطوتين</string>
+    <string name="mode_munsell_3">3 قيم</string>
+    <string name="mode_munsell_5">5 قيم</string>
+    <string name="mode_munsell_9">9 قيم</string>
+    <string name="mode_red_isolator">عازل أحمر</string>
+    <string name="mode_green_isolator">عازل أخضر</string>
+    <string name="mode_custom_steps">خطوات مخصصة</string>
+    <string name="value_steps_count">%1$d خطوات</string>
+
+    <!-- Reticles & Aspect Crops -->
+    <string name="reticle_none">بلا شبكة</string>
+    <string name="reticle_thirds">قاعدة الأثلاث</string>
+    <string name="reticle_golden_spiral">اللولب الذهبي</string>
+    <string name="reticle_baroque">قطري باروك</string>
+    <string name="reticle_sinister">قطري يساري</string>
+    <string name="crop_full">الإطار الكامل</string>
+    <string name="crop_a_series">ورق 1:1.414</string>
+    <string name="crop_portrait_4_5">لوحة 4:5</string>
+    <string name="crop_cinema_16_9">بانوراما 16:9</string>
+    <string name="crop_square">مربع 1:1</string>
+
+    <!-- Scenes & Camera -->
+    <string name="scene_coastal">رأس ساحلي</string>
+    <string name="scene_alpine">حظيرة جبلية</string>
+    <string name="scene_olive">مُدرج الزيتون</string>
+    <string name="scene_gallery">صورة مستوردة</string>
+    <string name="camera_enable_btn">تفعيل الكاميرا المباشرة</string>
+    <string name="camera_studio_badge">عرض الاستوديو</string>
+    <string name="camera_live_badge">عدسة مباشرة</string>
+    <string name="camera_import_photo">استيراد صورة</string>
+    <string name="camera_switch_scene">تبديل المشهد</string>
+    <string name="camera_permission_rationale">إذن الكاميرا يمكن تحليل القيم في الهواء الطلق بشكل مباشر. تعمل مشاهد الاستوديو بلا إنترنت وبدون الوصول للكاميرا.</string>
+
+    <!-- HUD & Controls -->
+    <string name="hud_threshold_label">عتبة</string>
+    <string name="hud_threshold_percent">%1$d%%</string>
+    <string name="hud_light_shadow_split">%1$d%% إضاءة · %2$d%% ظل</string>
+    <string name="hud_contrast_score">التباين %1$d</string>
+    <string name="hud_sunlight_boost">تعزيز ضوء الشمس</string>
+    <string name="hud_rotate_spiral">تدوير اللولب</string>
+    <string name="hud_mirror_spiral">عكس اللولب</string>
+    <string name="hud_shutter_capture">التقاط الدراسة</string>
+    <string name="hud_shutter_volume_hint">أزرار الصوت تلتقط الدراسة</string>
+    <string name="hud_open_studies">الدراسات</string>
+    <string name="hud_open_pigments">الأصباغ</string>
+    <string name="hud_open_settings">الاستوديو</string>
+    <string name="hud_pro_badge">احترافي</string>
+    <string name="hud_ai_critique">نقد الذكاء الاصطناعي</string>
+    <string name="hud_reticle_cycle">الشبكة</string>
+    <string name="hud_crop_cycle">القص</string>
+
+    <!-- Studies Archive & Export -->
+    <string name="studies_title">دراسات الميدان</string>
+    <string name="studies_empty_title">لا توجد دراسات ملتقطة بعد</string>
+    <string name="studies_empty_body">اضغط على التقاط الدراسة أو اضغط على مفتاح الصوت لحفظ خريطة قيم مع مقاييس كتل الإضاءة والظل.</string>
+    <string name="studies_capture_now">التقاط الدراسة الأولى</string>
+    <string name="studies_export_png">تصدير مقارنة PNG</string>
+    <string name="studies_export_pdf">تصدير PDF ميداني (احترافي)</string>
+    <string name="studies_export_csv">تصدير CSV للدراسة</string>
+    <string name="studies_export_json">تصدير نسخة احتياطية JSON</string>
+    <string name="studies_import_json">استيراد نسخة احتياطية JSON</string>
+    <string name="studies_run_ai">تحليل كتل القيم (ذكاء اصطناعي)</string>
+    <string name="studies_delete">حذف الدراسة</string>
+    <string name="studies_delete_confirm_title">حذف هذه الدراسة؟</string>
+    <string name="studies_delete_confirm_body">إزالة \"%1$s\" وخريطة القيم المحفوظة من التخزين المحلي؟</string>
+    <string name="studies_exported_msg">تم حفظ %1$s إلى الصادرات</string>
+    <string name="studies_imported_msg">تم استيراد %1$d دراسة</string>
+    <string name="studies_import_error">تعذر استيراد النسخة الاحتياطية: %1$s</string>
+    <string name="studies_ai_loading">جاري تقييم التباين البؤري وتجميع النوتان…</string>
+    <string name="studies_ai_heading">نقد قيم جيميني</string>
+    <string name="studies_ai_pigment_recipe">تركيبة الصباغ الموصى بها</string>
+    <string name="studies_ai_offline_note">يتم استخدام الاستدلال المحلي للاستوديو عند توفر الشبكة أو إعدادات السحابة.</string>
+
+    <!-- Pigment Cards -->
+    <string name="pigments_title">بطاقات لوحة الأصباغ</string>
+    <string name="pigments_empty_title">لا توجد بطاقات خلط أصباغ بعد</string>
+    <string name="pigments_empty_body">قم بتسجيل نسب الأنابيب المائية أو الغواش أو الزيتية وملاحظات الورق لموقع الرسم الخاص بك.</string>
+    <string name="pigments_add_btn">إضافة بطاقة خلط</string>
+    <string name="pigments_field_spot">الموقع / الموضوع</string>
+    <string name="pigments_field_mix" formatted="false">نسبة خلط الأنبوب (مثل أوترامارين 60% + سينا محروقة 40%)</string>
+    <string name="pigments_field_paper">ملاحظة الورق / السطح</string>
+    <string name="pigments_field_medium">الوسيط</string>
+    <string name="pigments_save_btn">حفظ البطاقة</string>
+    <string name="pigments_delete_btn">حذف البطاقة</string>
+    <string name="pigments_matrix_title">مصفوفة القيم إلى الأصباغ (احترافي)</string>
+    <string name="pigments_medium_watercolor">ألوان مائية</string>
+    <string name="pigments_medium_oil">زيت</string>
+    <string name="pigments_medium_gouache">غواش</string>
+
+    <!-- Pro Paywall & Billing -->
+    <string name="pro_title">استوديو NotanView الاحترافي</string>
+    <string name="pro_subtitle">افتح نقد القيم بالذكاء الاصطناعي، ورقات الدراسات الميدانية القابلة للطباعة PDF، خطوات القيم المخصصة 2-12، ومزامنة السحابة.</string>
+    <string name="pro_feature_ai">مستشار التكوين والأصباغ Gemini 2.5 Flash</string>
+    <string name="pro_feature_pdf">ورقة دراسة ميدانية قابلة للطباعة PDF وحزمة عالية الدقة</string>
+    <string name="pro_feature_steps">إعدادات مسبقة لخطوات قيم نغمة من 2 إلى 12</string>
+    <string name="pro_feature_sync">مزامنة دفتر السسكتشات السحابي من جوجل عبر الأجهزة المتعددة</string>
+    <string name="pro_plan_monthly">استوديو شهري</string>
+    <string name="pro_plan_yearly">استوديو سنوي</string>
+    <string name="pro_plan_lifetime">فتح الحامل مدى الحياة</string>
+    <string name="pro_best_value">أفضل قيمة</string>
+    <string name="pro_price_monthly">3.99 دولار / شهرياً</string>
+    <string name="pro_price_yearly">24.99 دولار / سنوياً</string>
+    <string name="pro_price_lifetime">49.99 دولار مرة واحدة</string>
+    <string name="pro_subscribe_cta">المتابعة مع %1$s</string>
+    <string name="pro_restore_btn">استعادة المشتريات</string>
+    <string name="pro_active_banner">الاستوديو الاحترافي نشط</string>
+    <string name="pro_pending_banner">عملية الشراء بانتظار التأكيد…</string>
+    <string name="pro_preview_toggle">اختبار معاينة Pro (ضمان جودة دون إنترنت)</string>
+    <string name="pro_billing_unavailable">فوترة جوجل غير متوفرة بدون إنترنت؛ استخدم معاينة Pro للاختبار المحلي.</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_title">إعدادات الاستوديو</string>
+    <string name="settings_sunlight_title">وضع ضوء الشمس عالي التباين</string>
+    <string name="settings_sunlight_desc">يعزز حدود الشاشة وتباين النغمات لتوهج ضوء الشمس الخارجي الساطع</string>
+    <string name="settings_dynamic_color_title">لون Material You الديناميكي</string>
+    <string name="settings_dynamic_color_desc">استخدام لوحة خلفية الهاتف بدلاً من ورق الميدان والفحم</string>
+    <string name="settings_volume_shutter_title">غالق مفتاح الصوت الصديق للقفازات</string>
+    <string name="settings_volume_shutter_desc">التقاط دراسة قيم باستخدام مفتاحي رفع أو خفض الصوت في الجهاز</string>
+    <string name="settings_custom_steps_title">خطوات القيم المخصصة (%1$d)</string>
+    <string name="settings_sync_section">مزامنة دفتر السكتشات السحابية الاختيارية</string>
+    <string name="settings_sign_in_google">تسجيل الدخول بواسطة Google</string>
+    <string name="settings_sign_out">تسجيل الخروج</string>
+    <string name="settings_sync_now">مزامنة دفتر السكتشات الآن</string>
+    <string name="settings_signed_in_as">تم تسجيل الدخول باسم %1$s</string>
+    <string name="settings_offline_local">استوديو محلي بدون إنترنت فقط (لا يتطلب حساب)</string>
+    <string name="settings_sync_result">تمت مزامنة %1$d دراسة و%2$d بطاقة صباغ</string>
+    <string name="settings_privacy_policy">سياسة الخصوصية</string>
+
+    <!-- Superpowers: Tile & Widget -->
+    <string name="tile_quick_study">دراسة 5 قيم</string>
+    <string name="shortcut_notan_2_short">نوتان خطوتين</string>
+    <string name="shortcut_notan_2_long">تشغيل عارض نوتان بخطوتين</string>
+    <string name="shortcut_munsell_5_short">دراسة 5 قيم</string>
+    <string name="shortcut_munsell_5_long">تشغيل دراسة الهواء الطلق بـ 5 قيم</string>
+    <string name="widget_description">أحدث نسبة دراسة NotanView وتشغيل بلمسة واحدة</string>
+    <string name="widget_title">استوديو NotanView</string>
+    <string name="widget_empty_study">جاهز لالتقاط دراسة 5 قيم</string>
+    <string name="widget_cta_notan">خطوتان</string>
+    <string name="widget_cta_munsell">5 قيم</string>
+
+    <!-- Common Actions -->
+    <string name="action_close">إغلاق</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_confirm">تأكيد</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_upgrade_pro">الترقية إلى النسخة الاحترافية</string>
+    <string name="status_saved_study">تم التقاط %1$s (%2$d%% إضاءة)</string>
+</resources>

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">NotanView</string>
+
+    <!-- Modes & Values -->
+    <string name="mode_notan_2">2단계 노탄</string>
+    <string name="mode_munsell_3">3단계 명도</string>
+    <string name="mode_munsell_5">5단계 명도</string>
+    <string name="mode_munsell_9">9단계 명도</string>
+    <string name="mode_red_isolator">적색 아이솔레이터</string>
+    <string name="mode_green_isolator">녹색 아이솔레이터</string>
+    <string name="mode_custom_steps">사용자 정의 단계</string>
+    <string name="value_steps_count">%1$d단계</string>
+
+    <!-- Reticles & Aspect Crops -->
+    <string name="reticle_none">격자 없음</string>
+    <string name="reticle_thirds">삼분할 법</string>
+    <string name="reticle_golden_spiral">황금 나선</string>
+    <string name="reticle_baroque">바로크 대각선</string>
+    <string name="reticle_sinister">시니스터 대각선</string>
+    <string name="crop_full">전체 프레임</string>
+    <string name="crop_a_series">1:1.414 용지</string>
+    <string name="crop_portrait_4_5">4:5 패널</string>
+    <string name="crop_cinema_16_9">16:9 파노라마</string>
+    <string name="crop_square">1:1 정사각형</string>
+
+    <!-- Scenes & Camera -->
+    <string name="scene_coastal">해안 곶</string>
+    <string name="scene_alpine">고산 헛간</string>
+    <string name="scene_olive">올리브 테라스</string>
+    <string name="scene_gallery">가져온 사진</string>
+    <string name="camera_enable_btn">라이브 카메라 활성화</string>
+    <string name="camera_studio_badge">스튜디오 뷰</string>
+    <string name="camera_live_badge">라이브 렌즈</string>
+    <string name="camera_import_photo">사진 가져오기</string>
+    <string name="camera_switch_scene">장면 전환</string>
+    <string name="camera_permission_rationale">카메라 권한을 통해 실시간 야외 명도 분석이 가능합니다. 스튜디오 장르는 카메라 접근 없이 오프라인으로 작동합니다.</string>
+
+    <!-- HUD & Controls -->
+    <string name="hud_threshold_label">임계값</string>
+    <string name="hud_threshold_percent">%1$d%%</string>
+    <string name="hud_light_shadow_split">밝음 %1$d%% · 어둠 %2$d%%</string>
+    <string name="hud_contrast_score">대비 %1$d</string>
+    <string name="hud_sunlight_boost">햇빛 부스트</string>
+    <string name="hud_rotate_spiral">나선 회전</string>
+    <string name="hud_mirror_spiral">나선 대칭</string>
+    <string name="hud_shutter_capture">스터디 촬영</string>
+    <string name="hud_shutter_volume_hint">볼륨 키로 스터디 촬영</string>
+    <string name="hud_open_studies">스터디</string>
+    <string name="hud_open_pigments">안료</string>
+    <string name="hud_open_settings">스튜디오</string>
+    <string name="hud_pro_badge">PRO</string>
+    <string name="hud_ai_critique">AI 비평</string>
+    <string name="hud_reticle_cycle">격자</string>
+    <string name="hud_crop_cycle">자르기</string>
+
+    <!-- Studies Archive & Export -->
+    <string name="studies_title">필드 스터디</string>
+    <string name="studies_empty_title">저장된 스터디가 없습니다</string>
+    <string name="studies_empty_body">\'스터디 촬영\'을 탭하거나 볼륨 키를 눌러 밝기와 어둠의 면적 지표가 포함된 명도 맵을 저장하세요.</string>
+    <string name="studies_capture_now">첫 스터디 촬영</string>
+    <string name="studies_export_png">비교 PNG 내보내기</string>
+    <string name="studies_export_pdf">필드 PDF 내보내기 (Pro)</string>
+    <string name="studies_export_csv">스터디 CSV 내보내기</string>
+    <string name="studies_export_json">JSON 백업 내보내기</string>
+    <string name="studies_import_json">JSON 백업 가져오기</string>
+    <string name="studies_run_ai">명도 덩어리 분석 (AI)</string>
+    <string name="studies_delete">스터디 삭제</string>
+    <string name="studies_delete_confirm_title">이 스터디를 삭제하시겠습니까?</string>
+    <string name="studies_delete_confirm_body">\"%1$s\" 및 저장된 명도 맵을 로컬 저장소에서 제거하시겠습니까?</string>
+    <string name="studies_exported_msg">%1$s을(를) 내보내기에 저장했습니다</string>
+    <string name="studies_imported_msg">%1$d개의 스터디를 가져왔습니다</string>
+    <string name="studies_import_error">백업을 가져올 수 없습니다: %1$s</string>
+    <string name="studies_ai_loading">초점 대비 및 노탄 그룹화 평가 중…</string>
+    <string name="studies_ai_heading">Gemini 명도 비평</string>
+    <string name="studies_ai_pigment_recipe">추천 안료 배합</string>
+    <string name="studies_ai_offline_note">네트워크 또는 클라우드 구성을 사용할 수 없는 동안 오프라인 스튜디오 휴리스틱이 사용되었습니다.</string>
+
+    <!-- Pigment Cards -->
+    <string name="pigments_title">안료 팔레트 카드</string>
+    <string name="pigments_empty_title">안료 믹스 카드가 없습니다</string>
+    <string name="pigments_empty_body">그림 스폿에 대한 수채화, 과나슈 또는 유화 물감 튜브 비율과 종이 메모를 기록하세요.</string>
+    <string name="pigments_add_btn">믹스 카드 추가</string>
+    <string name="pigments_field_spot">스폿 / 주제</string>
+    <string name="pigments_field_mix" formatted="false">튜브 믹스 비율 (예: 울트라마린 60% + 번트 시에나 40%)</string>
+    <string name="pigments_field_paper">종이 / 표면 메모</string>
+    <string name="pigments_field_medium">매체</string>
+    <string name="pigments_save_btn">카드 저장</string>
+    <string name="pigments_delete_btn">카드 삭제</string>
+    <string name="pigments_matrix_title">명도-안료 매트릭스 (Pro)</string>
+    <string name="pigments_medium_watercolor">수채화</string>
+    <string name="pigments_medium_oil">유화</string>
+    <string name="pigments_medium_gouache">과나슈</string>
+
+    <!-- Pro Paywall & Billing -->
+    <string name="pro_title">NotanView Pro 스튜디오</string>
+    <string name="pro_subtitle">AI 명도 비평, 인쇄용 PDF 필드 시트, 맞춤형 2~12단계 스케일 및 클라우드 동기화를 잠금 해제하세요.</string>
+    <string name="pro_feature_ai">Gemini 2.5 Flash 구도 및 안료 어드바이저</string>
+    <string name="pro_feature_pdf">인쇄용 PDF 필드 스터디 시트 및 고해상도 팩</string>
+    <string name="pro_feature_steps">맞춤형 2~12단계 톤 명도 프리셋</string>
+    <string name="pro_feature_sync">다기기 Google 클라우드 스케치북 동기화</string>
+    <string name="pro_plan_monthly">월간 스튜디오</string>
+    <string name="pro_plan_yearly">연간 스튜디오</string>
+    <string name="pro_plan_lifetime">평생 이젤 잠금 해제</string>
+    <string name="pro_best_value">최고 가성비</string>
+    <string name="pro_price_monthly">₩4,900 / 월</string>
+    <string name="pro_price_yearly">₩32,000 / 연</string>
+    <string name="pro_price_lifetime">₩65,000 일회성</string>
+    <string name="pro_subscribe_cta">%1$s(으)로 계속</string>
+    <string name="pro_restore_btn">구매 복원</string>
+    <string name="pro_active_banner">Pro 스튜디오 활성화됨</string>
+    <string name="pro_pending_banner">구매 확인 대기 중…</string>
+    <string name="pro_preview_toggle">Pro 미리보기 테스트 (오프라인 QA)</string>
+    <string name="pro_billing_unavailable">Google Play 결제를 오프라인에서 사용할 수 없습니다. 로컬 평가는 Pro 미리보기를 사용하세요.</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_title">스튜디오 설정</string>
+    <string name="settings_sunlight_title">고대비 햇빛 모드</string>
+    <string name="settings_sunlight_desc">밝은 야외 눈부심을 위해 HUD 테두리와 톤 대비를 강화합니다</string>
+    <string name="settings_dynamic_color_title">Material You 다이나믹 컬러</string>
+    <string name="settings_dynamic_color_desc">필드 파피에 &amp; 차콜 대신 배경화면 팔레트 사용</string>
+    <string name="settings_volume_shutter_title">장갑 착용 볼륨 키 셔터</string>
+    <string name="settings_volume_shutter_desc">하드웨어 볼륨 업 또는 볼륨 다운 버튼으로 명도 스터디 촬영</string>
+    <string name="settings_custom_steps_title">맞춤형 명도 단계 (%1$d단계)</string>
+    <string name="settings_sync_section">선택적 클라우드 스케치북 동기화</string>
+    <string name="settings_sign_in_google">Google로 로그인</string>
+    <string name="settings_sign_out">로그아웃</string>
+    <string name="settings_sync_now">지금 스케치북 동기화</string>
+    <string name="settings_signed_in_as">%1$s(으)로 로그인됨</string>
+    <string name="settings_offline_local">로컬 오프라인 스튜디오 전용 (계정 불필요)</string>
+    <string name="settings_sync_result">%1$d개의 스터디 및 %2$d개의 안료 카드 동기화됨</string>
+    <string name="settings_privacy_policy">개인정보 처리방침</string>
+
+    <!-- Superpowers: Tile & Widget -->
+    <string name="tile_quick_study">5단계 명도 스터디</string>
+    <string name="shortcut_notan_2_short">2단계 노탄</string>
+    <string name="shortcut_notan_2_long">2단계 노탄 뷰파인더 시작</string>
+    <string name="shortcut_munsell_5_short">5단계 명도 스터디</string>
+    <string name="shortcut_munsell_5_long">5단계 야외 스터디 시작</string>
+    <string name="widget_description">최신 NotanView 스터디 비율 및 원터치 실행</string>
+    <string name="widget_title">NotanView 스튜디오</string>
+    <string name="widget_empty_study">5단계 명도 스터디 촬영 준비 완료</string>
+    <string name="widget_cta_notan">2단계</string>
+    <string name="widget_cta_munsell">5단계 명도</string>
+
+    <!-- Common Actions -->
+    <string name="action_close">닫기</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_confirm">확인</string>
+    <string name="action_retry">재시도</string>
+    <string name="action_upgrade_pro">Pro로 업그레이드</string>
+    <string name="status_saved_study">%1$s 촬영됨 (밝음 %2$d%%)</string>
+</resources>

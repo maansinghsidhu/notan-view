@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">NotanView</string>
+
+    <!-- Modes & Values -->
+    <string name="mode_notan_2">二阶黑白画 (Notan)</string>
+    <string name="mode_munsell_3">三 亮度级</string>
+    <string name="mode_munsell_5">五 亮度级</string>
+    <string name="mode_munsell_9">九 亮度级</string>
+    <string name="mode_red_isolator">红色隔离镜</string>
+    <string name="mode_green_isolator">绿色隔离镜</string>
+    <string name="mode_custom_steps">自定义级数</string>
+    <string name="value_steps_count">%1$d 级</string>
+
+    <!-- Reticles & Aspect Crops -->
+    <string name="reticle_none">无网格</string>
+    <string name="reticle_thirds">三分法构图</string>
+    <string name="reticle_golden_spiral">黄金螺旋</string>
+    <string name="reticle_baroque">巴洛克对角线</string>
+    <string name="reticle_sinister"> sinistral 对角线</string>
+    <string name="crop_full">全画幅</string>
+    <string name="crop_a_series">1:1.414 纸张比例</string>
+    <string name="crop_portrait_4_5">4:5 画板</string>
+    <string name="crop_cinema_16_9">16:9 全景</string>
+    <string name="crop_square">1:1 正方形</string>
+
+    <!-- Scenes & Camera -->
+    <string name="scene_coastal">海滨岬角</string>
+    <string name="scene_alpine">高山谷仓</string>
+    <string name="scene_olive">橄榄梯田</string>
+    <string name="scene_gallery">导入的照片</string>
+    <string name="camera_enable_btn">启用实时相机</string>
+    <string name="camera_studio_badge">工作室视图</string>
+    <string name="camera_live_badge">实时取景</string>
+    <string name="camera_import_photo">导入照片</string>
+    <string name="camera_switch_scene">切换场景</string>
+    <string name="camera_permission_rationale">相机权限支持实地户外实时明度分析。工作室场景无需相机访问即可离线运行。</string>
+
+    <!-- HUD & Controls -->
+    <string name="hud_threshold_label">阈值</string>
+    <string name="hud_threshold_percent">%1$d%%</string>
+    <string name="hud_light_shadow_split">%1$d%% 光亮 · %2$d%% 阴影</string>
+    <string name="hud_contrast_score">对比度 %1$d</string>
+    <string name="hud_sunlight_boost">强光增强</string>
+    <string name="hud_rotate_spiral">旋转螺旋</string>
+    <string name="hud_mirror_spiral">镜像螺旋</string>
+    <string name="hud_shutter_capture">拍摄小品</string>
+    <string name="hud_shutter_volume_hint">音量键可拍摄小品</string>
+    <string name="hud_open_studies">小品</string>
+    <string name="hud_open_pigments">颜料</string>
+    <string name="hud_open_settings">工作室</string>
+    <string name="hud_pro_badge">PRO</string>
+    <string name="hud_ai_critique">AI 评析</string>
+    <string name="hud_reticle_cycle">网格</string>
+    <string name="hud_crop_cycle">裁剪</string>
+
+    <!-- Studies Archive & Export -->
+    <string name="studies_title">外光写生小品</string>
+    <string name="studies_empty_title">暂无已捕获的小品</string>
+    <string name="studies_empty_body">轻触“拍摄小品”或按音量键保存带有光影块体度量的明度图。</string>
+    <string name="studies_capture_now">拍摄首个小品</string>
+    <string name="studies_export_png">导出对比 PNG</string>
+    <string name="studies_export_pdf">导出外光 PDF (Pro)</string>
+    <string name="studies_export_csv">导出小品 CSV</string>
+    <string name="studies_export_json">导出 JSON 备份</string>
+    <string name="studies_import_json">导入 JSON 备份</string>
+    <string name="studies_run_ai">分析明度块体 (AI)</string>
+    <string name="studies_delete">删除小品</string>
+    <string name="studies_delete_confirm_title">删除此小品？</string>
+    <string name="studies_delete_confirm_body">从本地存储中移除 \"%1$s\" 及其保存的明度图？</string>
+    <string name="studies_exported_msg">已将 %1$s 保存到导出目录</string>
+    <string name="studies_imported_msg">已导入 %1$d 个小品</string>
+    <string name="studies_import_error">无法导入备份：%1$s</string>
+    <string name="studies_ai_loading">正在评估焦点对比与黑白画归纳…</string>
+    <string name="studies_ai_heading">Gemini 明度评析</string>
+    <string name="studies_ai_pigment_recipe">推荐颜料调配比例</string>
+    <string name="studies_ai_offline_note">在网络或云配置不可用时使用离线工作室启发式算法。</string>
+
+    <!-- Pigment Cards -->
+    <string name="pigments_title">颜料色卡调配单</string>
+    <string name="pigments_empty_title">暂无颜料调配卡</string>
+    <string name="pigments_empty_body">为你的写生点记录水彩、水粉或油画颜料管比例以及纸张备注。</string>
+    <string name="pigments_add_btn">添加调配卡</string>
+    <string name="pigments_field_spot">写生点 / 主题</string>
+    <string name="pigments_field_mix" formatted="false">颜料管调配比例 (例如：群青 60% + 生赭 40%)</string>
+    <string name="pigments_field_paper">纸张 / 表面备注</string>
+    <string name="pigments_field_medium">媒介</string>
+    <string name="pigments_save_btn">保存卡片</string>
+    <string name="pigments_delete_btn">删除卡片</string>
+    <string name="pigments_matrix_title">明度-颜料矩阵 (Pro)</string>
+    <string name="pigments_medium_watercolor">水彩</string>
+    <string name="pigments_medium_oil">油画</string>
+    <string name="pigments_medium_gouache">水粉</string>
+
+    <!-- Pro Paywall & Billing -->
+    <string name="pro_title">NotanView 专业工作室</string>
+    <string name="pro_subtitle">解锁 AI 明度评析、可打印 PDF 写生表、自定义 2-12 阶色阶以及云同步。</string>
+    <string name="pro_feature_ai">Gemini 2.5 Flash 构图与颜料顾问</string>
+    <string name="pro_feature_pdf">可打印 PDF 写生小品表及高分辨率包</string>
+    <string name="pro_feature_steps">自定义 2 至 12 阶 tonal value 预设</string>
+    <string name="pro_feature_sync">多设备 Google 云端速写本同步</string>
+    <string name="pro_plan_monthly">包月工作室</string>
+    <string name="pro_plan_yearly">包年工作室</string>
+    <string name="pro_plan_lifetime">终身画架解锁</string>
+    <string name="pro_best_value">超值推荐</string>
+    <string name="pro_price_monthly">¥28.00 / 月</string>
+    <string name="pro_price_yearly">¥168.00 / 年</string>
+    <string name="pro_price_lifetime">¥328.00 买断</string>
+    <string name="pro_subscribe_cta">通过 %1$s 继续</string>
+    <string name="pro_restore_btn">恢复购买</string>
+    <string name="pro_active_banner">专业工作室已激活</string>
+    <string name="pro_pending_banner">购买确认中…</string>
+    <string name="pro_preview_toggle">测试 Pro 预览 (离线 QA)</string>
+    <string name="pro_billing_unavailable">Google Play 计费离线不可用；请使用 Pro 预览进行本地评估。</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_title">工作室设置</string>
+    <string name="settings_sunlight_title">高对比度强光模式</string>
+    <string name="settings_sunlight_desc">增强户外强烈眩光下的 HUD 边框与明度对比度</string>
+    <string name="settings_dynamic_color_title">Material You 动态色彩</string>
+    <string name="settings_dynamic_color_desc">使用壁纸色调替代野外纸张与木炭色</string>
+    <string name="settings_volume_shutter_title">戴手套音量键快门</string>
+    <string name="settings_volume_shutter_desc">通过硬件音量加或音量减键拍摄明度小品</string>
+    <string name="settings_custom_steps_title">自定义明度级数 (%1$d 级)</string>
+    <string name="settings_sync_section">可选云端速写本同步</string>
+    <string name="settings_sign_in_google">使用 Google 账号登录</string>
+    <string name="settings_sign_out">退出登录</string>
+    <string name="settings_sync_now">立即同步速写本</string>
+    <string name="settings_signed_in_as">已登录为 %1$s</string>
+    <string name="settings_offline_local">仅本地离线工作室 (无需账号)</string>
+    <string name="settings_sync_result">已同步 %1$d 个小品和 %2$d 张颜料卡</string>
+    <string name="settings_privacy_policy">隐私政策</string>
+
+    <!-- Superpowers: Tile & Widget -->
+    <string name="tile_quick_study">五阶明度小品</string>
+    <string name="shortcut_notan_2_short">二阶黑白画</string>
+    <string name="shortcut_notan_2_long">启动二阶黑白取景器</string>
+    <string name="shortcut_munsell_5_short">五阶明度小品</string>
+    <string name="shortcut_munsell_5_long">启动五阶外光写生小品</string>
+    <string name="widget_description">最新 NotanView 小品比例与一键启动</string>
+    <string name="widget_title">NotanView 工作室</string>
+    <string name="widget_empty_study">准备好拍摄五阶明度小品</string>
+    <string name="widget_cta_notan">二阶黑白</string>
+    <string name="widget_cta_munsell">五阶明度</string>
+
+    <!-- Common Actions -->
+    <string name="action_close">关闭</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_confirm">确认</string>
+    <string name="action_retry">重试</string>
+    <string name="action_upgrade_pro">升级到专业版</string>
+    <string name="status_saved_study">已捕获 %1$s (光亮 %2$d%%)</string>
+</resources>

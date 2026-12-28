@@ -1,0 +1,17 @@
+NotanView verwandelt Ihr Android-Smartphone in einen kontrastreichen Plein-Air-Tonwertsucher und Kompositions-HUD für Freilichtmaler, Urban Sketchers und Illustratoren.
+
+KERNFUNKTIONEN (100% KOSTENLOS & OFFLINE)
+• Echtzeit-2-Schritt-Notan mit Schwellenwert-Einstellrad & haptischen Rastungen
+• 3-, 5- und 9-stufige Munsell-Graustufen-Posterisierung
+• Rote & grüne optische Isolatorfilter zur Tonwertbeurteilung ohne Farbverzerrung
+• Rotierbare & spiegelbare goldene Spirale, Drittel-Regel sowie Diagonalen
+• Seitenverhältnis-Zuschnittmasken (1:1.414 Papier, 4:5 Panel, 16:9 Panorama, 1:1 Quadrat)
+• Handschuhtauglicher Lautstärke-Auslöser, Schnellstifte & Start-Widget
+• Offline-Pigmentpalettenkarten für Aquarell-, Öl- und Gouache-Mischungsverhältnisse
+• Export von PNG-Vergleichstabellen sowie CSV/JSON-Protokollen
+
+NOTANVIEW PRO STUDIO
+• Gemini 2.5 Flash Tonwertmassen-Kritik & Pigment-Mischrezepturen
+• Druckbare PDF-Feldstudienblätter
+• Benutzerdefinierte 2- bis 12-Wertestufen-Voreinstellungen
+• Optionale Google Cloud-Skizzenbuch-Synchronisierung

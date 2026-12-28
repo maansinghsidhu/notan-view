@@ -1,0 +1,1 @@
+Versão inicial 1.0.0: Notan ao vivo de 2 passos, visor de 5 valores, espiral áurea, cartões de pigmentos offline, exportação PNG e crítica Pro opcional por IA.

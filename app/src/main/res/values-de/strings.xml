@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Modes & Values -->
+    <string name="mode_notan_2">2-Schritt-Notan</string>
+    <string name="mode_munsell_3">3 Werte</string>
+    <string name="mode_munsell_5">5 Werte</string>
+    <string name="mode_munsell_9">9 Werte</string>
+    <string name="mode_red_isolator">Roter Isolator</string>
+    <string name="mode_green_isolator">Grüner Isolator</string>
+    <string name="mode_custom_steps">Benutzerdefinierte Stufen</string>
+    <string name="value_steps_count">%1$d Stufen</string>
+
+    <!-- Reticles & Aspect Crops -->
+    <string name="reticle_none">Kein Raster</string>
+    <string name="reticle_thirds">Drittel-Regel</string>
+    <string name="reticle_golden_spiral">Goldene Spirale</string>
+    <string name="reticle_baroque">Barocke Diagonale</string>
+    <string name="reticle_sinister">Sinistre Diagonale</string>
+    <string name="crop_full">Vollbild</string>
+    <string name="crop_a_series">1:1.414 Papier</string>
+    <string name="crop_portrait_4_5">4:5 Format</string>
+    <string name="crop_cinema_16_9">16:9 Panorama</string>
+    <string name="crop_square">1:1 Quadrat</string>
+
+    <!-- Scenes & Camera -->
+    <string name="scene_coastal">Küste</string>
+    <string name="scene_alpine">Alpen-Scheune</string>
+    <string name="scene_olive">Olivenhain</string>
+    <string name="scene_gallery">Importiertes Foto</string>
+    <string name="camera_enable_btn">Live-Kamera aktivieren</string>
+    <string name="camera_studio_badge">Studioansicht</string>
+    <string name="camera_live_badge">Live-Linse</string>
+    <string name="camera_import_photo">Foto importieren</string>
+    <string name="camera_switch_scene">Szene wechseln</string>
+    <string name="camera_permission_rationale">Die Kameraberechtigung ermöglicht die Echtzeit-Tonwertanalyse im Freien. Studioszenen funktionieren offline ohne Kamerazugriff.</string>
+
+    <!-- HUD & Controls -->
+    <string name="hud_threshold_label">Schwellenwert</string>
+    <string name="hud_threshold_percent">%1$d%%</string>
+    <string name="hud_light_shadow_split">%1$d%% Licht · %2$d%% Schatten</string>
+    <string name="hud_contrast_score">Kontrast %1$d</string>
+    <string name="hud_sunlight_boost">Sonnenlicht-Verstärkung</string>
+    <string name="hud_rotate_spiral">Spirale drehen</string>
+    <string name="hud_mirror_spiral">Spirale spiegeln</string>
+    <string name="hud_shutter_capture">Studie aufnehmen</string>
+    <string name="hud_shutter_volume_hint">Lautstärketasten nehmen Studie auf</string>
+    <string name="hud_open_studies">Studien</string>
+    <string name="hud_open_pigments">Pigmente</string>
+    <string name="hud_open_settings">Studio</string>
+    <string name="hud_pro_badge">PRO</string>
+    <string name="hud_ai_critique">KI-Kritik</string>
+    <string name="hud_reticle_cycle">Raster</string>
+    <string name="hud_crop_cycle">Zuschneiden</string>
+
+    <!-- Studies Archive & Export -->
+    <string name="studies_title">Feldstudien</string>
+    <string name="studies_empty_title">Noch keine Studien erfasst</string>
+    <string name="studies_empty_body">Tippen Sie auf Studie aufnehmen oder drücken Sie eine Lautstärketaste, um eine Tonwertkarte mit Licht- und Schattenmassen zu speichern.</string>
+    <string name="studies_capture_now">Erste Studie aufnehmen</string>
+    <string name="studies_export_png">Vergleichs-PNG exportieren</string>
+    <string name="studies_export_pdf">Feld-PDF exportieren (Pro)</string>
+    <string name="studies_export_csv">Studien-CSV exportieren</string>
+    <string name="studies_export_json">JSON-Backup exportieren</string>
+    <string name="studies_import_json">JSON-Backup importieren</string>
+    <string name="studies_run_ai">Tonwertmassen analysieren (KI)</string>
+    <string name="studies_delete">Studie löschen</string>
+    <string name="studies_delete_confirm_title">Diese Studie löschen?</string>
+    <string name="studies_delete_confirm_body">\"%1$s\" und die gespeicherte Tonwertkarte aus dem lokalen Speicher entfernen?</string>
+    <string name="studies_exported_msg">%1$s in Exporte gespeichert</string>
+    <string name="studies_imported_msg">%1$d Studien importiert</string>
+    <string name="studies_import_error">Backup konnte nicht importiert werden: %1$s</string>
+    <string name="studies_ai_loading">Fokuskontrast und Notan-Gruppierung werden bewertet…</string>
+    <string name="studies_ai_heading">Gemini-Tonwertkritik</string>
+    <string name="studies_ai_pigment_recipe">Empfohlene Pigmentmischung</string>
+    <string name="studies_ai_offline_note">Offline-Studio-Heuristik verwendet, während Netzwerk oder Cloud-Konfiguration nicht verfügbar sind.</string>
+
+    <!-- Pigment Cards -->
+    <string name="pigments_title">Pigmentpaletten-Karten</string>
+    <string name="pigments_empty_title">Noch keine Mischkarten</string>
+    <string name="pigments_empty_body">Protokollieren Sie Aquarell-, Gouache- oder Öl-Mischungsverhältnisse und Papiernotizen für Ihren Malplatz.</string>
+    <string name="pigments_add_btn">Mischkarte hinzufügen</string>
+    <string name="pigments_field_spot">Ort / Motiv</string>
+    <string name="pigments_field_mix" formatted="false">Mischungsverhältnis (z.B. Ultramarin 60% + lichter Ocker 40% / Br. Sienna)</string>
+    <string name="pigments_field_paper">Papier- / Oberflächennotiz</string>
+    <string name="pigments_field_medium">Malmittel</string>
+    <string name="pigments_save_btn">Karte speichern</string>
+    <string name="pigments_delete_btn">Karte löschen</string>
+    <string name="pigments_matrix_title">Tonwert-zu-Pigment-Matrix (Pro)</string>
+    <string name="pigments_medium_watercolor">Aquarell</string>
+    <string name="pigments_medium_oil">Öl</string>
+    <string name="pigments_medium_gouache">Gouache</string>
+
+    <!-- Pro Paywall & Billing -->
+    <string name="pro_title">NotanView Pro Studio</string>
+    <string name="pro_subtitle">Schalten Sie KI-Tonwertkritik, druckbare PDF-Feldblätter, benutzerdefinierte 2-12-Stufen-Skalen und Cloud-Synchronisierung frei.</string>
+    <string name="pro_feature_ai">Gemini 2.5 Flash Kompositions- &amp; Pigmentberater</string>
+    <string name="pro_feature_pdf">Druckbares PDF-Feldstudienblatt &amp; hochauflösendes Paket</string>
+    <string name="pro_feature_steps">Benutzerdefinierte 2 bis 12 Tonwertstufen-Voreinstellungen</string>
+    <string name="pro_feature_sync">Geräteübergreifende Google Cloud-Skizzenbuch-Synchronisierung</string>
+    <string name="pro_plan_monthly">Monatliches Studio</string>
+    <string name="pro_plan_yearly">Jährliches Studio</string>
+    <string name="pro_plan_lifetime">Lebenslange Staffelei-Freischaltung</string>
+    <string name="pro_best_value">Bester Wert</string>
+    <string name="pro_price_monthly">3,99 € / Mo.</string>
+    <string name="pro_price_yearly">24,99 € / Jahr</string>
+    <string name="pro_price_lifetime">49,99 € einmalig</string>
+    <string name="pro_subscribe_cta">Mit %1$s fortfahren</string>
+    <string name="pro_restore_btn">Käufe wiederherstellen</string>
+    <string name="pro_active_banner">Pro Studio aktiv</string>
+    <string name="pro_pending_banner">Kaufbestätigung ausstehend…</string>
+    <string name="pro_preview_toggle">Pro-Vorschau testen (Offline-QA)</string>
+    <string name="pro_billing_unavailable">Google Play Abrechnung offline nicht verfügbar; nutzen Sie die Pro-Vorschau zur lokalen Bewertung.</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_title">Studioteilung &amp; Einstellungen</string>
+    <string name="settings_sunlight_title">Kontrastreicher Sonnenlicht-Modus</string>
+    <string name="settings_sunlight_desc">Verbessert HUD-Ränder und Tonwertkontrast bei hellem Außenlicht</string>
+    <string name="settings_dynamic_color_title">Material You Dynamische Farbe</string>
+    <string name="settings_dynamic_color_desc">Hintergrundbild-Palette statt Feldpapier &amp; Kohle verwenden</string>
+    <string name="settings_volume_shutter_title">Handschuhtauglicher Lautstärke-Auslöser</string>
+    <string name="settings_volume_shutter_desc">Tonwertstudie mit physischer Lautstärketaste aufnehmen</string>
+    <string name="settings_custom_steps_title">Benutzerdefinierte Tonwertstufen (%1$d)</string>
+    <string name="settings_sync_section">Optionale Cloud-Skizzenbuch-Synchronisierung</string>
+    <string name="settings_sign_in_google">Mit Google anmelden</string>
+    <string name="settings_sign_out">Abmelden</string>
+    <string name="settings_sync_now">Skizzenbuch jetzt synchronisieren</string>
+    <string name="settings_signed_in_as">Angemeldet als %1$s</string>
+    <string name="settings_offline_local">Nur lokales Offlinestudio (kein Konto erforderlich)</string>
+    <string name="settings_sync_result">%1$d Studien &amp; %2$d Pigmentkarten synchronisiert</string>
+    <string name="settings_privacy_policy">Datenschutzrichtlinie</string>
+
+    <!-- Superpowers: Tile & Widget -->
+    <string name="tile_quick_study">5-Werte-Studie</string>
+    <string name="shortcut_notan_2_short">2-Schritt-Notan</string>
+    <string name="shortcut_notan_2_long">2-Schritt-Notan-Sucher starten</string>
+    <string name="shortcut_munsell_5_short">5-Werte-Studie</string>
+    <string name="shortcut_munsell_5_long">5-Werte-Freilichtstudie starten</string>
+    <string name="widget_description">Letztes NotanView-Studienverhältnis und 1-Tipp-Start</string>
+    <string name="widget_title">NotanView Studio</string>
+    <string name="widget_empty_study">Bereit für 5-Werte-Studie</string>
+    <string name="widget_cta_notan">2-Schritt</string>
+    <string name="widget_cta_munsell">5-Werte</string>
+
+    <!-- Common Actions -->
+    <string name="action_close">Schließen</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_confirm">Bestätigen</string>
+    <string name="action_retry">Wiederholen</string>
+    <string name="action_upgrade_pro">Auf Pro upgraden</string>
+    <string name="status_saved_study">%1$s erfasst (%2$d%% Licht)</string>
+</resources>
