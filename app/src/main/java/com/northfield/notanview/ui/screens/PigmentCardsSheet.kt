@@ -42,6 +42,7 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.notanview.R
+import com.northfield.notanview.data.local.PigmentCardEntity
 import com.northfield.notanview.ui.NotanViewModel
 import com.northfield.notanview.ui.theme.MonoMetricStyle
 
@@ -56,16 +57,7 @@ fun PigmentCardsSheet(viewModel: NotanViewModel) {
     var paperNotes by rememberSaveable { mutableStateOf("") }
     var selectedMedium by rememberSaveable { mutableStateOf("Watercolor") }
 
-    val mediumOptions = listOf(
-        "Watercolor" to stringResource(R.string.pigments_medium_watercolor),
-        "Oil" to stringResource(R.string.pigments_medium_oil),
-        "Gouache" to stringResource(R.string.pigments_medium_gouache),
-    )
-
-    ModalBottomSheet(
-        onDismissRequest = viewModel::closeSheet,
-        sheetState = sheetState,
-    ) {
+    ModalBottomSheet(onDismissRequest = viewModel::closeSheet, sheetState = sheetState) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -79,15 +71,10 @@ fun PigmentCardsSheet(viewModel: NotanViewModel) {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = stringResource(R.string.pigments_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                )
+                Text(text = stringResource(R.string.pigments_title), style = MaterialTheme.typography.headlineSmall)
                 IconButton(
                     onClick = viewModel::closeSheet,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .testTag("btn_close_pigments"),
+                    modifier = Modifier.size(48.dp).testTag("btn_close_pigments"),
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Close,
@@ -96,157 +83,162 @@ fun PigmentCardsSheet(viewModel: NotanViewModel) {
                 }
             }
 
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                mediumOptions.forEach { (key, label) ->
-                    FilterChip(
-                        selected = selectedMedium == key,
-                        onClick = { selectedMedium = key },
-                        label = { Text(text = label) },
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .testTag("chip_medium_$key"),
-                    )
-                }
-            }
-
-            OutlinedTextField(
-                value = spotTitle,
-                onValueChange = { spotTitle = it },
-                label = { Text(text = stringResource(R.string.pigments_field_spot)) },
-                singleLine = true,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("input_pigment_spot"),
-            )
-
-            OutlinedTextField(
-                value = mixFormula,
-                onValueChange = { mixFormula = it },
-                label = { Text(text = stringResource(R.string.pigments_field_mix)) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("input_pigment_mix"),
-            )
-
-            OutlinedTextField(
-                value = paperNotes,
-                onValueChange = { paperNotes = it },
-                label = { Text(text = stringResource(R.string.pigments_field_paper)) },
-                singleLine = true,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("input_pigment_paper"),
-            )
-
-            Button(
-                onClick = {
-                    viewModel.addPigmentCard(
-                        spotTitle = spotTitle,
-                        medium = selectedMedium,
-                        mixFormula = mixFormula,
-                        paperNotes = paperNotes,
-                    )
+            PigmentEntryForm(
+                spotTitle = spotTitle,
+                mixFormula = mixFormula,
+                paperNotes = paperNotes,
+                selectedMedium = selectedMedium,
+                onSpotChange = { spotTitle = it },
+                onMixChange = { mixFormula = it },
+                onPaperChange = { paperNotes = it },
+                onMediumChange = { selectedMedium = it },
+                onSave = {
+                    viewModel.addPigmentCard(spotTitle, selectedMedium, mixFormula, paperNotes)
                     spotTitle = ""
                     mixFormula = ""
                     paperNotes = ""
                 },
-                enabled = spotTitle.isNotBlank() && mixFormula.isNotBlank(),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .testTag("btn_save_pigment_card"),
-            ) {
-                Text(text = stringResource(R.string.pigments_save_btn))
-            }
+            )
 
             if (state.pigmentCards.isEmpty()) {
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.pigments_empty_title),
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                        Text(
-                            text = stringResource(R.string.pigments_empty_body),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
+                PigmentEmptyStateCard()
             } else {
                 LazyColumn(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 260.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(max = 260.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     itemsIndexed(state.pigmentCards, key = { _, card -> card.id }) { idx, card ->
-                        Card(
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-                            shape = RoundedCornerShape(14.dp),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("card_pigment_$idx"),
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(12.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Column(
-                                    modifier = Modifier.weight(1f),
-                                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                                ) {
-                                    Text(
-                                        text = "${card.spotTitle} · ${card.medium}",
-                                        style = MaterialTheme.typography.titleSmall,
-                                    )
-                                    Text(
-                                        text = card.mixFormula,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                    )
-                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        Text(
-                                            text = card.valueRangeTag,
-                                            style = MonoMetricStyle,
-                                            color = MaterialTheme.colorScheme.primary,
-                                        )
-                                        if (card.paperNotes.isNotBlank()) {
-                                            Text(
-                                                text = card.paperNotes,
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                            )
-                                        }
-                                    }
-                                }
-                                IconButton(
-                                    onClick = { viewModel.deletePigmentCard(card.id) },
-                                    modifier = Modifier
-                                        .size(48.dp)
-                                        .testTag("btn_delete_pigment_$idx"),
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Outlined.Delete,
-                                        contentDescription = stringResource(R.string.pigments_delete_btn),
-                                        tint = MaterialTheme.colorScheme.error,
-                                    )
-                                }
-                            }
-                        }
+                        PigmentCardItem(
+                            index = idx,
+                            card = card,
+                            onDelete = { viewModel.deletePigmentCard(card.id) },
+                        )
                     }
                 }
             }
 
             Spacer(modifier = Modifier.height(16.dp))
+        }
+    }
+}
+
+@Composable
+private fun PigmentEntryForm(
+    spotTitle: String,
+    mixFormula: String,
+    paperNotes: String,
+    selectedMedium: String,
+    onSpotChange: (String) -> Unit,
+    onMixChange: (String) -> Unit,
+    onPaperChange: (String) -> Unit,
+    onMediumChange: (String) -> Unit,
+    onSave: () -> Unit,
+) {
+    val mediumOptions = listOf(
+        "Watercolor" to stringResource(R.string.pigments_medium_watercolor),
+        "Oil" to stringResource(R.string.pigments_medium_oil),
+        "Gouache" to stringResource(R.string.pigments_medium_gouache),
+    )
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        mediumOptions.forEach { (key, label) ->
+            FilterChip(
+                selected = selectedMedium == key,
+                onClick = { onMediumChange(key) },
+                label = { Text(text = label) },
+                modifier = Modifier.heightIn(min = 48.dp).testTag("chip_medium_$key"),
+            )
+        }
+    }
+    OutlinedTextField(
+        value = spotTitle,
+        onValueChange = onSpotChange,
+        label = { Text(text = stringResource(R.string.pigments_field_spot)) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth().testTag("input_pigment_spot"),
+    )
+    OutlinedTextField(
+        value = mixFormula,
+        onValueChange = onMixChange,
+        label = { Text(text = stringResource(R.string.pigments_field_mix)) },
+        modifier = Modifier.fillMaxWidth().testTag("input_pigment_mix"),
+    )
+    OutlinedTextField(
+        value = paperNotes,
+        onValueChange = onPaperChange,
+        label = { Text(text = stringResource(R.string.pigments_field_paper)) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth().testTag("input_pigment_paper"),
+    )
+    Button(
+        onClick = onSave,
+        enabled = spotTitle.isNotBlank() && mixFormula.isNotBlank(),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_save_pigment_card"),
+    ) {
+        Text(text = stringResource(R.string.pigments_save_btn))
+    }
+}
+
+@Composable
+private fun PigmentEmptyStateCard() {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(text = stringResource(R.string.pigments_empty_title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = stringResource(R.string.pigments_empty_body),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun PigmentCardItem(
+    index: Int,
+    card: PigmentCardEntity,
+    onDelete: () -> Unit,
+) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        shape = RoundedCornerShape(14.dp),
+        modifier = Modifier.fillMaxWidth().testTag("card_pigment_$index"),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(text = "${card.spotTitle} · ${card.medium}", style = MaterialTheme.typography.titleSmall)
+                Text(text = card.mixFormula, style = MaterialTheme.typography.bodyMedium)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = card.valueRangeTag,
+                        style = MonoMetricStyle,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    if (card.paperNotes.isNotBlank()) {
+                        Text(
+                            text = card.paperNotes,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+            IconButton(
+                onClick = onDelete,
+                modifier = Modifier.size(48.dp).testTag("btn_delete_pigment_$index"),
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.Delete,
+                    contentDescription = stringResource(R.string.pigments_delete_btn),
+                    tint = MaterialTheme.colorScheme.error,
+                )
+            }
         }
     }
 }

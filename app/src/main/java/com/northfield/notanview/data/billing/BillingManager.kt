@@ -145,9 +145,10 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
                 mutableState.update { it.copy(statusMessage = null) }
             }
             else -> {
-                mutableState.update {
-                    it.copy(statusMessage = billingResult.debugMessage.ifBlank { "Billing update status ${billingResult.responseCode}" })
+                val msg = billingResult.debugMessage.ifBlank {
+                    "Billing update status ${billingResult.responseCode}"
                 }
+                mutableState.update { it.copy(statusMessage = msg) }
             }
         }
     }

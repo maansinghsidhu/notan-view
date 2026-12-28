@@ -25,7 +25,15 @@ object ProceduralFieldScene {
 
     private fun drawCoastalHeadland(canvas: Canvas, w: Float, h: Float) {
         val skyPaint = Paint().apply {
-            shader = LinearGradient(0f, 0f, 0f, h * 0.56f, 0xFFE9E2D2.toInt(), 0xFFB8C7D1.toInt(), Shader.TileMode.CLAMP)
+            shader = LinearGradient(
+                0f,
+                0f,
+                0f,
+                h * 0.56f,
+                0xFFE9E2D2.toInt(),
+                0xFFB8C7D1.toInt(),
+                Shader.TileMode.CLAMP,
+            )
         }
         canvas.drawRect(0f, 0f, w, h * 0.56f, skyPaint)
 
@@ -68,7 +76,15 @@ object ProceduralFieldScene {
 
     private fun drawAlpineBarn(canvas: Canvas, w: Float, h: Float) {
         val skyPaint = Paint().apply {
-            shader = LinearGradient(0f, 0f, 0f, h * 0.50f, 0xFFD9E3EB.toInt(), 0xFFF1EBDD.toInt(), Shader.TileMode.CLAMP)
+            shader = LinearGradient(
+                0f,
+                0f,
+                0f,
+                h * 0.50f,
+                0xFFD9E3EB.toInt(),
+                0xFFF1EBDD.toInt(),
+                Shader.TileMode.CLAMP,
+            )
         }
         canvas.drawRect(0f, 0f, w, h * 0.50f, skyPaint)
 
@@ -114,7 +130,15 @@ object ProceduralFieldScene {
 
     private fun drawOliveTerrace(canvas: Canvas, w: Float, h: Float) {
         val skyPaint = Paint().apply {
-            shader = LinearGradient(0f, 0f, 0f, h * 0.36f, 0xFFF2EAD6.toInt(), 0xFFDCC9A5.toInt(), Shader.TileMode.CLAMP)
+            shader = LinearGradient(
+                0f,
+                0f,
+                0f,
+                h * 0.36f,
+                0xFFF2EAD6.toInt(),
+                0xFFDCC9A5.toInt(),
+                Shader.TileMode.CLAMP,
+            )
         }
         canvas.drawRect(0f, 0f, w, h * 0.36f, skyPaint)
 

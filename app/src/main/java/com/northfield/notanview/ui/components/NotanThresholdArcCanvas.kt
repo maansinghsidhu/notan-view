@@ -51,7 +51,11 @@ fun NotanThresholdArcCanvas(
     val haptics = LocalHapticFeedback.current
     var lastDetent by remember { mutableIntStateOf(thresholdPercent / 5) }
 
-    val trackColor = if (sunlightBoost) Color.White.copy(alpha = 0.45f) else MaterialTheme.colorScheme.outline.copy(alpha = 0.55f)
+    val trackColor = if (sunlightBoost) {
+        Color.White.copy(alpha = 0.45f)
+    } else {
+        MaterialTheme.colorScheme.outline.copy(alpha = 0.55f)
+    }
     val activeColor = MaterialTheme.colorScheme.secondary
     val thumbFill = MaterialTheme.colorScheme.primary
     val thumbStroke = MaterialTheme.colorScheme.onPrimary

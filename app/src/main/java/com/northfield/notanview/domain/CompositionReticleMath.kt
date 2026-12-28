@@ -151,7 +151,11 @@ object CompositionReticleMath {
             val t = min(corners[0].y, corners[1].y)
             val r = kotlin.math.max(corners[0].x, corners[1].x)
             val b = kotlin.math.max(corners[0].y, corners[1].y)
-            val baseAngle = if (mirrored) 180f - arc.startAngleDegrees - arc.sweepAngleDegrees else arc.startAngleDegrees
+            val baseAngle = if (mirrored) {
+                180f - arc.startAngleDegrees - arc.sweepAngleDegrees
+            } else {
+                arc.startAngleDegrees
+            }
             val rotAngle = (baseAngle + rotationSteps90 * 90f) % 360f
             SpiralArc(l, t, r, b, rotAngle, arc.sweepAngleDegrees)
         }

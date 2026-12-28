@@ -46,8 +46,10 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.notanview.R
+import com.northfield.notanview.data.billing.BillingUiState
 import com.northfield.notanview.data.billing.ProPlan
 import com.northfield.notanview.ui.NotanViewModel
+import com.northfield.notanview.ui.StudioPrefUpdate
 import com.northfield.notanview.ui.theme.MonoMetricStyle
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
@@ -60,10 +62,25 @@ fun ProUpgradeSheet(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var selectedPlan by rememberSaveable { mutableStateOf(ProPlan.YEARLY) }
 
-    ModalBottomSheet(
-        onDismissRequest = viewModel::closeSheet,
-        sheetState = sheetState,
-    ) {
+    val plans = listOf(
+        Triple(
+            ProPlan.YEARLY,
+            stringResource(R.string.pro_plan_yearly),
+            state.billing.formattedPrices[ProPlan.YEARLY] ?: stringResource(R.string.pro_price_yearly),
+        ),
+        Triple(
+            ProPlan.MONTHLY,
+            stringResource(R.string.pro_plan_monthly),
+            state.billing.formattedPrices[ProPlan.MONTHLY] ?: stringResource(R.string.pro_price_monthly),
+        ),
+        Triple(
+            ProPlan.LIFETIME,
+            stringResource(R.string.pro_plan_lifetime),
+            state.billing.formattedPrices[ProPlan.LIFETIME] ?: stringResource(R.string.pro_price_lifetime),
+        ),
+    )
+
+    ModalBottomSheet(onDismissRequest = viewModel::closeSheet, sheetState = sheetState) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -78,15 +95,10 @@ fun ProUpgradeSheet(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = stringResource(R.string.pro_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                )
+                Text(text = stringResource(R.string.pro_title), style = MaterialTheme.typography.headlineSmall)
                 IconButton(
                     onClick = viewModel::closeSheet,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .testTag("btn_close_pro"),
+                    modifier = Modifier.size(48.dp).testTag("btn_close_pro"),
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Close,
@@ -101,144 +113,30 @@ fun ProUpgradeSheet(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
-            if (state.billing.hasProAccess) {
-                Surface(
-                    color = MaterialTheme.colorScheme.primaryContainer,
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("banner_pro_active"),
-                ) {
-                    Text(
-                        text = stringResource(R.string.pro_active_banner),
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        modifier = Modifier.padding(12.dp),
-                    )
-                }
-            } else if (state.billing.isPendingPurchase) {
-                Surface(
-                    color = MaterialTheme.colorScheme.secondaryContainer,
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(
-                        text = stringResource(R.string.pro_pending_banner),
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
-                        modifier = Modifier.padding(12.dp),
-                    )
-                }
-            }
-
-            val features = listOf(
-                stringResource(R.string.pro_feature_ai),
-                stringResource(R.string.pro_feature_pdf),
-                stringResource(R.string.pro_feature_steps),
-                stringResource(R.string.pro_feature_sync),
-            )
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                features.forEach { feat ->
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.CheckCircle,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Text(text = feat, style = MaterialTheme.typography.bodyMedium)
-                    }
-                }
-            }
-
-            val plans = listOf(
-                Triple(
-                    ProPlan.YEARLY,
-                    stringResource(R.string.pro_plan_yearly),
-                    state.billing.formattedPrices[ProPlan.YEARLY] ?: stringResource(R.string.pro_price_yearly),
-                ),
-                Triple(
-                    ProPlan.MONTHLY,
-                    stringResource(R.string.pro_plan_monthly),
-                    state.billing.formattedPrices[ProPlan.MONTHLY] ?: stringResource(R.string.pro_price_monthly),
-                ),
-                Triple(
-                    ProPlan.LIFETIME,
-                    stringResource(R.string.pro_plan_lifetime),
-                    state.billing.formattedPrices[ProPlan.LIFETIME] ?: stringResource(R.string.pro_price_lifetime),
-                ),
-            )
+            ProStatusBanner(billing = state.billing)
+            ProFeaturesList()
 
             plans.forEach { (plan, title, price) ->
-                val isSelected = selectedPlan == plan
-                Card(
-                    colors = CardDefaults.cardColors(
-                        containerColor = if (isSelected) {
-                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
-                        } else {
-                            MaterialTheme.colorScheme.surfaceContainer
-                        },
-                    ),
-                    border = BorderStroke(
-                        width = if (isSelected) 2.dp else 1.dp,
-                        color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
-                    ),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 56.dp)
-                        .clickable { selectedPlan = plan }
-                        .testTag("card_plan_${plan.name}"),
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 14.dp, vertical = 12.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(text = title, style = MaterialTheme.typography.titleSmall)
-                            if (plan == ProPlan.YEARLY) {
-                                Text(
-                                    text = stringResource(R.string.pro_best_value),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.secondary,
-                                )
-                            }
-                        }
-                        Text(
-                            text = price,
-                            style = MonoMetricStyle,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                    }
-                }
+                ProPlanCard(
+                    plan = plan,
+                    title = title,
+                    price = price,
+                    isSelected = selectedPlan == plan,
+                    onSelect = { selectedPlan = plan },
+                )
             }
 
             val selectedPrice = plans.first { it.first == selectedPlan }.third
             Button(
-                onClick = {
-                    if (activity != null) {
-                        viewModel.purchasePlan(activity, selectedPlan)
-                    }
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 50.dp)
-                    .testTag("btn_pro_subscribe"),
+                onClick = { if (activity != null) viewModel.purchasePlan(activity, selectedPlan) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp).testTag("btn_pro_subscribe"),
             ) {
                 Text(text = stringResource(R.string.pro_subscribe_cta, selectedPrice))
             }
 
             OutlinedButton(
                 onClick = viewModel::restorePurchases,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .testTag("btn_pro_restore"),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_pro_restore"),
             ) {
                 Text(text = stringResource(R.string.pro_restore_btn))
             }
@@ -252,9 +150,7 @@ fun ProUpgradeSheet(
             }
 
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -265,12 +161,115 @@ fun ProUpgradeSheet(
                 )
                 Switch(
                     checked = state.preferences.debugProPreview,
-                    onCheckedChange = viewModel::setDebugProPreview,
+                    onCheckedChange = { viewModel.updatePreference(StudioPrefUpdate.DebugPro(it)) },
                     modifier = Modifier.testTag("switch_debug_pro_preview"),
                 )
             }
 
             Spacer(modifier = Modifier.height(16.dp))
+        }
+    }
+}
+
+@Composable
+private fun ProStatusBanner(billing: BillingUiState) {
+    if (billing.hasProAccess) {
+        Surface(
+            color = MaterialTheme.colorScheme.primaryContainer,
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier.fillMaxWidth().testTag("banner_pro_active"),
+        ) {
+            Text(
+                text = stringResource(R.string.pro_active_banner),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                modifier = Modifier.padding(12.dp),
+            )
+        }
+    } else if (billing.isPendingPurchase) {
+        Surface(
+            color = MaterialTheme.colorScheme.secondaryContainer,
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(
+                text = stringResource(R.string.pro_pending_banner),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                modifier = Modifier.padding(12.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun ProFeaturesList() {
+    val features = listOf(
+        stringResource(R.string.pro_feature_ai),
+        stringResource(R.string.pro_feature_pdf),
+        stringResource(R.string.pro_feature_steps),
+        stringResource(R.string.pro_feature_sync),
+    )
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        features.forEach { feat ->
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.CheckCircle,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(18.dp),
+                )
+                Text(text = feat, style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ProPlanCard(
+    plan: ProPlan,
+    title: String,
+    price: String,
+    isSelected: Boolean,
+    onSelect: () -> Unit,
+) {
+    Card(
+        colors = CardDefaults.cardColors(
+            containerColor = if (isSelected) {
+                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+            } else {
+                MaterialTheme.colorScheme.surfaceContainer
+            },
+        ),
+        border = BorderStroke(
+            width = if (isSelected) 2.dp else 1.dp,
+            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+        ),
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .clickable(onClick = onSelect)
+            .testTag("card_plan_${plan.name}"),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = title, style = MaterialTheme.typography.titleSmall)
+                if (plan == ProPlan.YEARLY) {
+                    Text(
+                        text = stringResource(R.string.pro_best_value),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.secondary,
+                    )
+                }
+            }
+            Text(text = price, style = MonoMetricStyle, color = MaterialTheme.colorScheme.onSurface)
         }
     }
 }

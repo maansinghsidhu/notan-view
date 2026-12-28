@@ -73,15 +73,17 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        val vm = attachedViewModel
-        if (vm != null &&
-            vm.uiState.value.preferences.volumeShutterEnabled &&
-            (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN)
-        ) {
-            vm.captureCurrentStudy()
+        if (shouldCaptureOnKey(keyCode)) {
+            attachedViewModel?.captureCurrentStudy()
             return true
         }
         return super.onKeyDown(keyCode, event)
+    }
+
+    private fun shouldCaptureOnKey(keyCode: Int): Boolean {
+        val vm = attachedViewModel ?: return false
+        if (!vm.uiState.value.preferences.volumeShutterEnabled) return false
+        return keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN
     }
 
     private fun resolveLaunchMode(intent: Intent?): ValueMode? = when (intent?.action) {

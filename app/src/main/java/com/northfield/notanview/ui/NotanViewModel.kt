@@ -7,27 +7,24 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
-import androidx.core.content.FileProvider
 import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.northfield.notanview.NotanViewApp
+import com.northfield.notanview.R
 import com.northfield.notanview.data.billing.BillingUiState
 import com.northfield.notanview.data.billing.ProPlan
 import com.northfield.notanview.data.local.PigmentCardEntity
 import com.northfield.notanview.data.local.StudioPreferences
+import com.northfield.notanview.data.local.StudyArchiveGateway
 import com.northfield.notanview.data.local.ValueStudyEntity
 import com.northfield.notanview.data.sync.CloudAuthState
 import com.northfield.notanview.domain.AspectCrop
 import com.northfield.notanview.domain.FieldScenePreset
 import com.northfield.notanview.domain.NotanCritique
-import com.northfield.notanview.domain.PigmentBackupItem
 import com.northfield.notanview.domain.ProceduralFieldScene
 import com.northfield.notanview.domain.ReticleType
-import com.northfield.notanview.domain.StudyBackupBundle
-import com.northfield.notanview.domain.StudyBackupItem
-import com.northfield.notanview.domain.StudyExporter
 import com.northfield.notanview.domain.ValueDistributionMetrics
 import com.northfield.notanview.domain.ValueMode
 import com.northfield.notanview.domain.ValueStudyProcessor
@@ -90,19 +87,25 @@ class NotanViewModel @JvmOverloads constructor(
     private val billingManager = container.billingManager
     private val aiRepo = container.aiCritiqueRepository
     private val cloudSyncRepo = container.cloudSyncRepository
+    private val archiveGateway = StudyArchiveGateway(application)
     private val json = Json { ignoreUnknownKeys = true }
 
-    private var currentSourceBitmap: Bitmap = ProceduralFieldScene.renderSceneBitmap(FieldScenePreset.COASTAL_HEADLAND)
+    private var currentSourceBitmap: Bitmap =
+        ProceduralFieldScene.renderSceneBitmap(FieldScenePreset.COASTAL_HEADLAND)
 
     private val mutableUiState = MutableStateFlow(
         NotanUiState(
             mode = ValueMode.entries.getOrElse(savedStateHandle[KEY_MODE] ?: 0) { ValueMode.NOTAN_2 },
             thresholdPercent = savedStateHandle[KEY_THRESHOLD] ?: 48,
-            reticle = ReticleType.entries.getOrElse(savedStateHandle[KEY_RETICLE] ?: 2) { ReticleType.GOLDEN_SPIRAL },
+            reticle = ReticleType.entries.getOrElse(savedStateHandle[KEY_RETICLE] ?: 2) {
+                ReticleType.GOLDEN_SPIRAL
+            },
             spiralRotationSteps = savedStateHandle[KEY_SPIRAL_ROT] ?: 0,
             spiralMirrored = savedStateHandle[KEY_SPIRAL_MIRROR] ?: false,
             crop = AspectCrop.entries.getOrElse(savedStateHandle[KEY_CROP] ?: 0) { AspectCrop.FULL },
-            scenePreset = FieldScenePreset.entries.getOrElse(savedStateHandle[KEY_SCENE] ?: 0) { FieldScenePreset.COASTAL_HEADLAND },
+            scenePreset = FieldScenePreset.entries.getOrElse(savedStateHandle[KEY_SCENE] ?: 0) {
+                FieldScenePreset.COASTAL_HEADLAND
+            },
         ),
     )
     val uiState: StateFlow<NotanUiState> = mutableUiState.asStateFlow()
@@ -171,11 +174,6 @@ class NotanViewModel @JvmOverloads constructor(
         mutableUiState.update { it.copy(reticle = next) }
     }
 
-    fun selectReticle(reticle: ReticleType) {
-        savedStateHandle[KEY_RETICLE] = reticle.ordinal
-        mutableUiState.update { it.copy(reticle = reticle) }
-    }
-
     fun rotateSpiral90() {
         val next = (mutableUiState.value.spiralRotationSteps + 1) % 4
         savedStateHandle[KEY_SPIRAL_ROT] = next
@@ -195,7 +193,8 @@ class NotanViewModel @JvmOverloads constructor(
     }
 
     fun cycleScenePreset() {
-        val next = FieldScenePreset.entries[(mutableUiState.value.scenePreset.ordinal + 1) % FieldScenePreset.entries.size]
+        val entries = FieldScenePreset.entries
+        val next = entries[(mutableUiState.value.scenePreset.ordinal + 1) % entries.size]
         savedStateHandle[KEY_SCENE] = next.ordinal
         mutableUiState.update {
             it.copy(scenePreset = next, hasImportedPhoto = false, isLiveCameraActive = false)
@@ -235,9 +234,7 @@ class NotanViewModel @JvmOverloads constructor(
             setPixels(result.pixels, 0, width, 0, 0, width, height)
         }
         currentSourceBitmap = srcBmp
-        mutableUiState.update {
-            it.copy(processedBitmap = outBmp, metrics = result.metrics)
-        }
+        mutableUiState.update { it.copy(processedBitmap = outBmp, metrics = result.metrics) }
     }
 
     fun openSheet(sheet: ActiveSheet) {
@@ -266,15 +263,23 @@ class NotanViewModel @JvmOverloads constructor(
             FileOutputStream(origFile).use { src.compress(Bitmap.CompressFormat.PNG, 95, it) }
             FileOutputStream(valFile).use { processed.compress(Bitmap.CompressFormat.PNG, 95, it) }
 
+            val sceneTitle = snapshot.scenePreset.name.lowercase()
+                .replace('_', ' ')
+                .replaceFirstChar { it.uppercase() }
             val title = customTitle?.takeIf { it.isNotBlank() }
-                ?: "${snapshot.scenePreset.name.lowercase().replace('_', ' ').replaceFirstChar { it.uppercase() }} · ${snapshot.mode.name}"
+                ?: "$sceneTitle · ${snapshot.mode.name}"
+            val stepCount = if (snapshot.mode == ValueMode.CUSTOM_STEPS) {
+                snapshot.preferences.customSteps
+            } else {
+                snapshot.mode.stepCount
+            }
 
             val entity = ValueStudyEntity(
                 id = id,
                 title = title,
                 modeName = snapshot.mode.name,
                 thresholdPercent = snapshot.thresholdPercent,
-                stepCount = if (snapshot.mode == ValueMode.CUSTOM_STEPS) snapshot.preferences.customSteps else snapshot.mode.stepCount,
+                stepCount = stepCount,
                 reticleName = snapshot.reticle.name,
                 cropName = snapshot.crop.name,
                 lightPercent = metrics.lightMassPercent,
@@ -286,7 +291,11 @@ class NotanViewModel @JvmOverloads constructor(
                 createdAtEpochMs = System.currentTimeMillis(),
             )
             dao.upsertStudy(entity)
-            prefsRepo.updateLatestStudyMetrics(metrics.lightMassPercent, metrics.shadowMassPercent, snapshot.mode.name)
+            prefsRepo.updateLatestStudyMetrics(
+                metrics.lightMassPercent,
+                metrics.shadowMassPercent,
+                snapshot.mode.name,
+            )
             runCatching { NotanQuickStudyWidget().updateAll(getApplication()) }
             mutableUiState.update {
                 it.copy(transientBanner = "${entity.title} (${metrics.lightMassPercent}% Light)")
@@ -322,9 +331,7 @@ class NotanViewModel @JvmOverloads constructor(
             )
             val critique = aiRepo.evaluateStudy(bmp, mode, metrics)
             val encoded = json.encodeToString(critique)
-            withContext(Dispatchers.IO) {
-                dao.updateCritique(study.id, encoded)
-            }
+            withContext(Dispatchers.IO) { dao.updateCritique(study.id, encoded) }
             mutableUiState.update { it.copy(isAiEvaluating = false) }
         }
     }
@@ -334,12 +341,7 @@ class NotanViewModel @JvmOverloads constructor(
         return runCatching { json.decodeFromString<NotanCritique>(jsonStr) }.getOrNull()
     }
 
-    fun addPigmentCard(
-        spotTitle: String,
-        medium: String,
-        mixFormula: String,
-        paperNotes: String,
-    ) {
+    fun addPigmentCard(spotTitle: String, medium: String, mixFormula: String, paperNotes: String) {
         val cleanSpot = spotTitle.trim()
         val cleanFormula = mixFormula.trim()
         if (cleanSpot.isEmpty() || cleanFormula.isEmpty()) return
@@ -360,259 +362,81 @@ class NotanViewModel @JvmOverloads constructor(
     }
 
     fun deletePigmentCard(id: String) {
-        viewModelScope.launch(Dispatchers.IO) {
-            dao.deletePigmentCardById(id)
-        }
+        viewModelScope.launch(Dispatchers.IO) { dao.deletePigmentCardById(id) }
     }
 
-    fun exportStudyPng(study: ValueStudyEntity): File? = null // Handled async via exportStudyPngAsync
-
-    fun exportComparisonPng(study: ValueStudyEntity, onReady: (Uri, String) -> Unit) {
-        viewModelScope.launch(Dispatchers.IO) {
-            val context = getApplication<Application>()
-            val orig = BitmapFactory.decodeFile(study.originalPath) ?: currentSourceBitmap
-            val valBmp = BitmapFactory.decodeFile(study.valueMapPath) ?: currentSourceBitmap
-            val metrics = ValueDistributionMetrics(
-                study.lightPercent,
-                study.midtonePercent,
-                study.shadowPercent,
-                study.contrastScore,
-                study.lightPercent,
-            )
-            val sheet = StudyExporter.createComparisonSheetBitmap(orig, valBmp, study.title, study.modeName, metrics)
-            val exportDir = File(context.cacheDir, "exports").apply { mkdirs() }
-            val fileName = "notanview_study_${study.id.take(8)}.png"
-            val outFile = File(exportDir, fileName)
-            FileOutputStream(outFile).use { sheet.compress(Bitmap.CompressFormat.PNG, 96, it) }
-            val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", outFile)
-            mutableUiState.update {
-                it.copy(
-                    lastExportedUri = uri,
-                    lastExportedFileName = fileName,
-                    transientBanner = fileName,
-                )
-            }
-            withContext(Dispatchers.Main) { onReady(uri, fileName) }
-        }
-    }
-
-    fun exportFieldStudyPdf(study: ValueStudyEntity, onReady: (Uri, String) -> Unit) {
-        if (!mutableUiState.value.billing.hasProAccess) {
+    fun runArchiveExport(action: ArchiveExportAction, onReady: (Uri, String) -> Unit) {
+        if (action is ArchiveExportAction.Pdf && !mutableUiState.value.billing.hasProAccess) {
             mutableUiState.update { it.copy(activeSheet = ActiveSheet.PRO_UPGRADE) }
             return
         }
-        viewModelScope.launch(Dispatchers.IO) {
-            val context = getApplication<Application>()
-            val orig = BitmapFactory.decodeFile(study.originalPath) ?: currentSourceBitmap
-            val valBmp = BitmapFactory.decodeFile(study.valueMapPath) ?: currentSourceBitmap
-            val metrics = ValueDistributionMetrics(
-                study.lightPercent,
-                study.midtonePercent,
-                study.shadowPercent,
-                study.contrastScore,
-                study.lightPercent,
-            )
-            val latestPigment = mutableUiState.value.pigmentCards.firstOrNull()?.let { "${it.spotTitle}: ${it.mixFormula}" }
-            val critique = decodeCritique(study.critiqueJson)
-            val exportDir = File(context.cacheDir, "exports").apply { mkdirs() }
-            val fileName = "notanview_sheet_${study.id.take(8)}.pdf"
-            val outFile = File(exportDir, fileName)
-            FileOutputStream(outFile).use { stream ->
-                StudyExporter.writeFieldStudyPdf(
-                    outputStream = stream,
-                    original = orig,
-                    valueMap = valBmp,
-                    title = study.title,
-                    modeLabel = study.modeName,
-                    metrics = metrics,
-                    pigmentFormula = latestPigment,
-                    critique = critique,
-                )
+        viewModelScope.launch {
+            val (uri, fileName) = when (action) {
+                is ArchiveExportAction.Png ->
+                    archiveGateway.exportComparisonPng(action.study, currentSourceBitmap)
+                is ArchiveExportAction.Pdf -> {
+                    val latestPigment = mutableUiState.value.pigmentCards.firstOrNull()
+                        ?.let { "${it.spotTitle}: ${it.mixFormula}" }
+                    archiveGateway.exportFieldStudyPdf(
+                        study = action.study,
+                        fallbackBitmap = currentSourceBitmap,
+                        latestPigmentFormula = latestPigment,
+                        critique = decodeCritique(action.study.critiqueJson),
+                    )
+                }
+                ArchiveExportAction.Csv -> archiveGateway.exportStudiesCsv(dao.getAllStudies())
+                ArchiveExportAction.Json ->
+                    archiveGateway.exportJsonBackup(dao.getAllStudies(), dao.getAllPigmentCards())
             }
-            val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", outFile)
-            mutableUiState.update {
-                it.copy(
-                    lastExportedUri = uri,
-                    lastExportedFileName = fileName,
-                    transientBanner = fileName,
-                )
-            }
-            withContext(Dispatchers.Main) { onReady(uri, fileName) }
-        }
-    }
-
-    fun exportStudiesCsv(onReady: (Uri, String) -> Unit) {
-        viewModelScope.launch(Dispatchers.IO) {
-            val context = getApplication<Application>()
-            val items = dao.getAllStudies().map { s ->
-                StudyBackupItem(
-                    id = s.id,
-                    title = s.title,
-                    modeName = s.modeName,
-                    thresholdPercent = s.thresholdPercent,
-                    stepCount = s.stepCount,
-                    reticleName = s.reticleName,
-                    cropName = s.cropName,
-                    lightPercent = s.lightPercent,
-                    midtonePercent = s.midtonePercent,
-                    shadowPercent = s.shadowPercent,
-                    contrastScore = s.contrastScore,
-                    critiqueJson = s.critiqueJson,
-                    createdAtEpochMs = s.createdAtEpochMs,
-                )
-            }
-            val csv = StudyExporter.buildStudiesCsv(items)
-            val exportDir = File(context.cacheDir, "exports").apply { mkdirs() }
-            val fileName = "notanview_studies.csv"
-            val outFile = File(exportDir, fileName)
-            outFile.writeText(csv, Charsets.UTF_8)
-            val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", outFile)
             mutableUiState.update {
                 it.copy(lastExportedUri = uri, lastExportedFileName = fileName, transientBanner = fileName)
             }
-            withContext(Dispatchers.Main) { onReady(uri, fileName) }
-        }
-    }
-
-    fun exportJsonBackup(onReady: (Uri, String) -> Unit) {
-        viewModelScope.launch(Dispatchers.IO) {
-            val context = getApplication<Application>()
-            val studies = dao.getAllStudies().map { s ->
-                StudyBackupItem(
-                    id = s.id,
-                    title = s.title,
-                    modeName = s.modeName,
-                    thresholdPercent = s.thresholdPercent,
-                    stepCount = s.stepCount,
-                    reticleName = s.reticleName,
-                    cropName = s.cropName,
-                    lightPercent = s.lightPercent,
-                    midtonePercent = s.midtonePercent,
-                    shadowPercent = s.shadowPercent,
-                    contrastScore = s.contrastScore,
-                    critiqueJson = s.critiqueJson,
-                    createdAtEpochMs = s.createdAtEpochMs,
-                )
-            }
-            val pigments = dao.getAllPigmentCards().map { p ->
-                PigmentBackupItem(
-                    id = p.id,
-                    spotTitle = p.spotTitle,
-                    medium = p.medium,
-                    mixFormula = p.mixFormula,
-                    paperNotes = p.paperNotes,
-                    valueRangeTag = p.valueRangeTag,
-                    createdAtEpochMs = p.createdAtEpochMs,
-                )
-            }
-            val jsonText = StudyExporter.encodeBackupJson(StudyBackupBundle(studies = studies, pigments = pigments))
-            val exportDir = File(context.cacheDir, "exports").apply { mkdirs() }
-            val fileName = "notanview_backup.json"
-            val outFile = File(exportDir, fileName)
-            outFile.writeText(jsonText, Charsets.UTF_8)
-            val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", outFile)
-            mutableUiState.update {
-                it.copy(lastExportedUri = uri, lastExportedFileName = fileName, transientBanner = fileName)
-            }
-            withContext(Dispatchers.Main) { onReady(uri, fileName) }
+            onReady(uri, fileName)
         }
     }
 
     fun importJsonBackup(uri: Uri) {
-        viewModelScope.launch(Dispatchers.IO) {
-            val context = getApplication<Application>()
-            val bytes = runCatching {
-                context.contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: ByteArray(0)
-            }.getOrElse { ByteArray(0) }
-            val parsed = StudyExporter.decodeBackupJson(bytes)
-            parsed.onSuccess { bundle ->
-                val studiesDir = File(context.filesDir, "studies").apply { mkdirs() }
-                val fallbackOrig = File(studiesDir, "imported_placeholder.png")
-                if (!fallbackOrig.exists()) {
-                    FileOutputStream(fallbackOrig).use { currentSourceBitmap.compress(Bitmap.CompressFormat.PNG, 90, it) }
+        viewModelScope.launch {
+            archiveGateway.importJsonBackup(uri, currentSourceBitmap).onSuccess { (studies, pigments) ->
+                withContext(Dispatchers.IO) {
+                    dao.upsertStudies(studies)
+                    dao.upsertPigmentCards(pigments)
                 }
-                val studyEntities = bundle.studies.map { item ->
-                    ValueStudyEntity(
-                        id = item.id,
-                        title = item.title,
-                        modeName = item.modeName,
-                        thresholdPercent = item.thresholdPercent,
-                        stepCount = item.stepCount,
-                        reticleName = item.reticleName,
-                        cropName = item.cropName,
-                        lightPercent = item.lightPercent,
-                        midtonePercent = item.midtonePercent,
-                        shadowPercent = item.shadowPercent,
-                        contrastScore = item.contrastScore,
-                        originalPath = fallbackOrig.absolutePath,
-                        valueMapPath = fallbackOrig.absolutePath,
-                        critiqueJson = item.critiqueJson,
-                        createdAtEpochMs = item.createdAtEpochMs,
-                    )
-                }
-                val pigmentEntities = bundle.pigments.map { p ->
-                    PigmentCardEntity(
-                        id = p.id,
-                        spotTitle = p.spotTitle,
-                        medium = p.medium,
-                        mixFormula = p.mixFormula,
-                        paperNotes = p.paperNotes,
-                        valueRangeTag = p.valueRangeTag,
-                        createdAtEpochMs = p.createdAtEpochMs,
-                    )
-                }
-                dao.upsertStudies(studyEntities)
-                dao.upsertPigmentCards(pigmentEntities)
-                mutableUiState.update { it.copy(transientBanner = "Imported ${studyEntities.size} studies") }
+                mutableUiState.update { it.copy(transientBanner = "Imported ${studies.size} studies") }
             }.onFailure { err ->
                 mutableUiState.update { it.copy(transientBanner = err.message ?: "Import failed") }
             }
         }
     }
 
-    fun setSunlightBoost(enabled: Boolean) {
-        viewModelScope.launch { prefsRepo.setSunlightBoost(enabled) }
-    }
-
-    fun setDynamicColor(enabled: Boolean) {
-        viewModelScope.launch { prefsRepo.setDynamicColor(enabled) }
-    }
-
-    fun setVolumeShutterEnabled(enabled: Boolean) {
-        viewModelScope.launch { prefsRepo.setVolumeShutterEnabled(enabled) }
-    }
-
-    fun setCustomSteps(steps: Int) {
-        viewModelScope.launch { prefsRepo.setCustomSteps(steps) }
-    }
-
-    fun setDebugProPreview(enabled: Boolean) {
+    fun updatePreference(update: StudioPrefUpdate) {
         viewModelScope.launch {
-            prefsRepo.setDebugProPreview(enabled)
-            billingManager.setDebugProPreview(enabled)
+            when (update) {
+                is StudioPrefUpdate.Sunlight -> prefsRepo.setSunlightBoost(update.enabled)
+                is StudioPrefUpdate.DynamicColor -> prefsRepo.setDynamicColor(update.enabled)
+                is StudioPrefUpdate.VolumeShutter -> prefsRepo.setVolumeShutterEnabled(update.enabled)
+                is StudioPrefUpdate.CustomSteps -> prefsRepo.setCustomSteps(update.steps)
+                is StudioPrefUpdate.DebugPro -> {
+                    prefsRepo.setDebugProPreview(update.enabled)
+                    billingManager.setDebugProPreview(update.enabled)
+                }
+            }
         }
     }
 
-    fun purchasePlan(activity: Activity, plan: ProPlan) {
-        billingManager.launchPurchase(activity, plan)
-    }
+    fun purchasePlan(activity: Activity, plan: ProPlan) = billingManager.launchPurchase(activity, plan)
 
-    fun restorePurchases() {
-        billingManager.restorePurchases()
-    }
+    fun restorePurchases() = billingManager.restorePurchases()
 
     fun signInGoogle(activity: Activity) {
         viewModelScope.launch {
-            val res = cloudSyncRepo.signInWithGoogle(activity)
-            res.onFailure { err ->
+            cloudSyncRepo.signInWithGoogle(activity).onFailure { err ->
                 mutableUiState.update { it.copy(transientBanner = err.message) }
             }
         }
     }
 
-    fun signOutGoogle() {
-        cloudSyncRepo.signOut()
-    }
+    fun signOutGoogle() = cloudSyncRepo.signOut()
 
     fun syncSketchbookNow() {
         if (!mutableUiState.value.billing.hasProAccess) {
@@ -622,12 +446,13 @@ class NotanViewModel @JvmOverloads constructor(
         viewModelScope.launch {
             val studies = withContext(Dispatchers.IO) { dao.getAllStudies() }
             val pigments = withContext(Dispatchers.IO) { dao.getAllPigmentCards() }
-            val res = cloudSyncRepo.syncAll(studies, pigments, mutableUiState.value.preferences)
-            res.onSuccess { (s, p) ->
-                mutableUiState.update { it.copy(transientBanner = "Synced $s studies & $p pigments") }
-            }.onFailure { err ->
-                mutableUiState.update { it.copy(transientBanner = err.message) }
-            }
+            cloudSyncRepo.syncAll(studies, pigments, mutableUiState.value.preferences)
+                .onSuccess { (s, p) ->
+                    mutableUiState.update { it.copy(transientBanner = "Synced $s studies & $p pigments") }
+                }
+                .onFailure { err ->
+                    mutableUiState.update { it.copy(transientBanner = err.message) }
+                }
         }
     }
 
@@ -641,7 +466,7 @@ class NotanViewModel @JvmOverloads constructor(
             putExtra(Intent.EXTRA_STREAM, uri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(Intent.createChooser(shareIntent, context.getString(com.northfield.notanview.R.string.app_name)))
+        context.startActivity(Intent.createChooser(shareIntent, context.getString(R.string.app_name)))
     }
 
     private fun reprocessCurrentBitmap() {
@@ -655,9 +480,7 @@ class NotanViewModel @JvmOverloads constructor(
                 customSteps = state.preferences.customSteps,
                 sunlightBoost = state.preferences.sunlightBoost,
             )
-            mutableUiState.update {
-                it.copy(processedBitmap = outBmp, metrics = metrics)
-            }
+            mutableUiState.update { it.copy(processedBitmap = outBmp, metrics = metrics) }
         }
     }
 
@@ -670,4 +493,19 @@ class NotanViewModel @JvmOverloads constructor(
         const val KEY_CROP = "crop"
         const val KEY_SCENE = "scene"
     }
+}
+
+sealed interface ArchiveExportAction {
+    data class Png(val study: ValueStudyEntity) : ArchiveExportAction
+    data class Pdf(val study: ValueStudyEntity) : ArchiveExportAction
+    data object Csv : ArchiveExportAction
+    data object Json : ArchiveExportAction
+}
+
+sealed interface StudioPrefUpdate {
+    data class Sunlight(val enabled: Boolean) : StudioPrefUpdate
+    data class DynamicColor(val enabled: Boolean) : StudioPrefUpdate
+    data class VolumeShutter(val enabled: Boolean) : StudioPrefUpdate
+    data class CustomSteps(val steps: Int) : StudioPrefUpdate
+    data class DebugPro(val enabled: Boolean) : StudioPrefUpdate
 }

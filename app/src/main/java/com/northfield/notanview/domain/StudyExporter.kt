@@ -21,20 +21,21 @@ object StudyExporter {
     }
 
     fun sanitizeCsvCell(raw: String): String {
-        val trimmed = raw.trimStart()
-        val first = trimmed.firstOrNull()
-        val safe = if (first != null && (first == '=' || first == '+' || first == '-' || first == '@' || first == '\t' || first == '\r')) {
-            "'$raw"
-        } else {
-            raw
-        }
+        val first = raw.trimStart().firstOrNull()
+        val safe = if (isFormulaPrefix(first)) "'$raw" else raw
         val escaped = safe.replace("\"", "\"\"")
         return "\"$escaped\""
     }
 
+    private fun isFormulaPrefix(ch: Char?): Boolean =
+        ch == '=' || ch == '+' || ch == '-' || ch == '@' || ch == '\t' || ch == '\r'
+
     fun buildStudiesCsv(studies: List<StudyBackupItem>): String {
         val sb = StringBuilder()
-        sb.appendLine("id,title,mode,threshold_percent,step_count,reticle,crop,light_pct,midtone_pct,shadow_pct,contrast_score,created_epoch_ms")
+        sb.appendLine(
+            "id,title,mode,threshold_percent,step_count,reticle,crop," +
+                "light_pct,midtone_pct,shadow_pct,contrast_score,created_epoch_ms",
+        )
         for (item in studies) {
             sb.append(sanitizeCsvCell(item.id)).append(',')
             sb.append(sanitizeCsvCell(item.title)).append(',')
@@ -60,8 +61,11 @@ object StudyExporter {
         }
         return runCatching {
             val bundle = json.decodeFromString<StudyBackupBundle>(rawBytes.decodeToString())
-            if (bundle.studies.size > MAX_BACKUP_RECORDS || bundle.pigments.size > MAX_BACKUP_RECORDS) {
-                throw IllegalArgumentException("Backup exceeds 500 record import limit")
+            require(
+                bundle.studies.size <= MAX_BACKUP_RECORDS &&
+                    bundle.pigments.size <= MAX_BACKUP_RECORDS,
+            ) {
+                "Backup exceeds 500 record import limit"
             }
             bundle
         }
@@ -95,13 +99,11 @@ object StudyExporter {
             color = Color.parseColor("#434942")
             textSize = 22f
         }
+        val summaryLine =
+            "$modeLabel  |  Light ${metrics.lightMassPercent}%  " +
+                "Mid ${metrics.midtoneMassPercent}%  Shadow ${metrics.shadowMassPercent}%"
         canvas.drawText(title.take(40), padding.toFloat(), 48f, titlePaint)
-        canvas.drawText(
-            "$modeLabel  |  Light ${metrics.lightMassPercent}%  Mid ${metrics.midtoneMassPercent}%  Shadow ${metrics.shadowMassPercent}%",
-            padding.toFloat(),
-            80f,
-            metaPaint,
-        )
+        canvas.drawText(summaryLine, padding.toFloat(), 80f, metaPaint)
 
         val leftRect = Rect(padding, headerH, padding + panelW, headerH + panelH)
         val rightRect = Rect(padding * 2 + panelW, headerH, padding * 2 + panelW * 2, headerH + panelH)
@@ -158,13 +160,12 @@ object StudyExporter {
             isFakeBoldText = true
         }
 
+        val pdfMeta =
+            "Mode: $modeLabel  |  Light ${metrics.lightMassPercent}%  " +
+                "Mid ${metrics.midtoneMassPercent}%  Shadow ${metrics.shadowMassPercent}%  |  " +
+                "Contrast ${metrics.focalContrastScore}/100"
         canvas.drawText("NotanView Field Study Sheet — ${title.take(36)}", 32f, 44f, headingPaint)
-        canvas.drawText(
-            "Mode: $modeLabel  |  Light ${metrics.lightMassPercent}%  Mid ${metrics.midtoneMassPercent}%  Shadow ${metrics.shadowMassPercent}%  |  Contrast ${metrics.focalContrastScore}/100",
-            32f,
-            66f,
-            bodyPaint,
-        )
+        canvas.drawText(pdfMeta, 32f, 66f, bodyPaint)
 
         val leftRect = Rect(32, 86, 286, 420)
         val rightRect = Rect(309, 86, 563, 420)

@@ -18,7 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -34,7 +33,6 @@ fun CameraPreviewStage(
     onCameraFramePixels: (IntArray, Int, Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val analysisExecutor = remember { Executors.newSingleThreadExecutor() }
 
@@ -62,7 +60,7 @@ fun CameraPreviewStage(
                     providerFuture.addListener(
                         {
                             runCatching {
-                                val cameraProvider = providerFuture.get()
+                                val cameraProvider: ProcessCameraProvider = providerFuture.get()
                                 val selector = CameraSelector.DEFAULT_BACK_CAMERA
                                 if (!cameraProvider.hasCamera(selector)) {
                                     onCameraAvailableChanged(false)

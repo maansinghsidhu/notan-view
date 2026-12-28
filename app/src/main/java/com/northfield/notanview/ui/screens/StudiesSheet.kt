@@ -64,6 +64,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.notanview.R
 import com.northfield.notanview.data.local.ValueStudyEntity
+import com.northfield.notanview.domain.NotanCritique
+import com.northfield.notanview.ui.ArchiveExportAction
 import com.northfield.notanview.ui.NotanViewModel
 import com.northfield.notanview.ui.theme.MonoMetricStyle
 
@@ -81,10 +83,7 @@ fun StudiesSheet(viewModel: NotanViewModel) {
         if (uri != null) viewModel.importJsonBackup(uri)
     }
 
-    ModalBottomSheet(
-        onDismissRequest = viewModel::closeSheet,
-        sheetState = sheetState,
-    ) {
+    ModalBottomSheet(onDismissRequest = viewModel::closeSheet, sheetState = sheetState) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -93,74 +92,25 @@ fun StudiesSheet(viewModel: NotanViewModel) {
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.studies_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                )
-                IconButton(
-                    onClick = viewModel::closeSheet,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .testTag("btn_close_studies"),
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Close,
-                        contentDescription = stringResource(R.string.action_close),
-                    )
-                }
-            }
+            SheetHeaderRow(
+                title = stringResource(R.string.studies_title),
+                closeTag = "btn_close_studies",
+                onClose = viewModel::closeSheet,
+            )
 
-            // Export / Import Toolbar
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                OutlinedButton(
-                    onClick = {
-                        viewModel.exportStudiesCsv { uri, _ ->
-                            viewModel.shareUri(context, uri, "text/csv")
-                        }
-                    },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_export_csv"),
-                ) {
-                    Icon(Icons.Outlined.FileDownload, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.size(6.dp))
-                    Text(text = stringResource(R.string.studies_export_csv))
-                }
-                OutlinedButton(
-                    onClick = {
-                        viewModel.exportJsonBackup { uri, _ ->
-                            viewModel.shareUri(context, uri, "application/json")
-                        }
-                    },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_export_json"),
-                ) {
-                    Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.size(6.dp))
-                    Text(text = stringResource(R.string.studies_export_json))
-                }
-                OutlinedButton(
-                    onClick = { importLauncher.launch(arrayOf("application/json", "*/*")) },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_import_json"),
-                ) {
-                    Icon(Icons.Outlined.FileUpload, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.size(6.dp))
-                    Text(text = stringResource(R.string.studies_import_json))
-                }
-            }
+            StudiesExportToolbar(
+                onExportCsv = {
+                    viewModel.runArchiveExport(ArchiveExportAction.Csv) { uri, _ ->
+                        viewModel.shareUri(context, uri, "text/csv")
+                    }
+                },
+                onExportJson = {
+                    viewModel.runArchiveExport(ArchiveExportAction.Json) { uri, _ ->
+                        viewModel.shareUri(context, uri, "application/json")
+                    }
+                },
+                onImportJson = { importLauncher.launch(arrayOf("application/json", "*/*")) },
+            )
 
             state.lastExportedFileName?.let { fileName ->
                 Text(
@@ -172,33 +122,7 @@ fun StudiesSheet(viewModel: NotanViewModel) {
             }
 
             if (state.studies.isEmpty()) {
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(20.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.studies_empty_title),
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                        Text(
-                            text = stringResource(R.string.studies_empty_body),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Button(
-                            onClick = { viewModel.captureCurrentStudy() },
-                            modifier = Modifier
-                                .heightIn(min = 48.dp)
-                                .testTag("btn_empty_capture_study"),
-                        ) {
-                            Text(text = stringResource(R.string.studies_capture_now))
-                        }
-                    }
-                }
+                StudiesEmptyCard(onCapture = { viewModel.captureCurrentStudy() })
             } else {
                 LazyColumn(
                     modifier = Modifier
@@ -213,12 +137,12 @@ fun StudiesSheet(viewModel: NotanViewModel) {
                             isEvaluating = state.isAiEvaluating && state.selectedCritiqueStudyId == study.id,
                             critique = viewModel.decodeCritique(study.critiqueJson),
                             onExportPng = {
-                                viewModel.exportComparisonPng(study) { uri, _ ->
+                                viewModel.runArchiveExport(ArchiveExportAction.Png(study)) { uri, _ ->
                                     viewModel.shareUri(context, uri, "image/png")
                                 }
                             },
                             onExportPdf = {
-                                viewModel.exportFieldStudyPdf(study) { uri, _ ->
+                                viewModel.runArchiveExport(ArchiveExportAction.Pdf(study)) { uri, _ ->
                                     viewModel.shareUri(context, uri, "application/pdf")
                                 }
                             },
@@ -228,42 +152,95 @@ fun StudiesSheet(viewModel: NotanViewModel) {
                     }
                 }
             }
-
             Spacer(modifier = Modifier.height(16.dp))
         }
     }
 
     studyPendingDelete?.let { target ->
-        AlertDialog(
-            onDismissRequest = { studyPendingDelete = null },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        viewModel.deleteStudy(target)
-                        studyPendingDelete = null
-                    },
-                    modifier = Modifier
-                        .semantics { testTagsAsResourceId = true }
-                        .testTag("btn_confirm_delete_study"),
-                ) {
-                    Text(text = stringResource(R.string.action_confirm))
-                }
+        DeleteStudyConfirmDialog(
+            studyTitle = target.title,
+            onConfirm = {
+                viewModel.deleteStudy(target)
+                studyPendingDelete = null
             },
-            dismissButton = {
-                TextButton(onClick = { studyPendingDelete = null }) {
-                    Text(text = stringResource(R.string.action_cancel))
-                }
-            },
-            title = {
-                Text(
-                    text = stringResource(R.string.studies_delete_confirm_title),
-                    modifier = Modifier.semantics { testTagsAsResourceId = true },
-                )
-            },
-            text = {
-                Text(text = stringResource(R.string.studies_delete_confirm_body, target.title))
-            },
+            onDismiss = { studyPendingDelete = null },
         )
+    }
+}
+
+@Composable
+private fun SheetHeaderRow(title: String, closeTag: String, onClose: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(text = title, style = MaterialTheme.typography.headlineSmall)
+        IconButton(onClick = onClose, modifier = Modifier.size(48.dp).testTag(closeTag)) {
+            Icon(imageVector = Icons.Outlined.Close, contentDescription = stringResource(R.string.action_close))
+        }
+    }
+}
+
+@Composable
+private fun StudiesExportToolbar(
+    onExportCsv: () -> Unit,
+    onExportJson: () -> Unit,
+    onImportJson: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        OutlinedButton(
+            onClick = onExportCsv,
+            modifier = Modifier.heightIn(min = 48.dp).testTag("btn_export_csv"),
+        ) {
+            Icon(Icons.Outlined.FileDownload, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.size(6.dp))
+            Text(text = stringResource(R.string.studies_export_csv))
+        }
+        OutlinedButton(
+            onClick = onExportJson,
+            modifier = Modifier.heightIn(min = 48.dp).testTag("btn_export_json"),
+        ) {
+            Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.size(6.dp))
+            Text(text = stringResource(R.string.studies_export_json))
+        }
+        OutlinedButton(
+            onClick = onImportJson,
+            modifier = Modifier.heightIn(min = 48.dp).testTag("btn_import_json"),
+        ) {
+            Icon(Icons.Outlined.FileUpload, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.size(6.dp))
+            Text(text = stringResource(R.string.studies_import_json))
+        }
+    }
+}
+
+@Composable
+private fun StudiesEmptyCard(onCapture: () -> Unit) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(text = stringResource(R.string.studies_empty_title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = stringResource(R.string.studies_empty_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Button(
+                onClick = onCapture,
+                modifier = Modifier.heightIn(min = 48.dp).testTag("btn_empty_capture_study"),
+            ) {
+                Text(text = stringResource(R.string.studies_capture_now))
+            }
+        }
     }
 }
 
@@ -272,7 +249,7 @@ private fun StudyRowCard(
     index: Int,
     study: ValueStudyEntity,
     isEvaluating: Boolean,
-    critique: com.northfield.notanview.domain.NotanCritique?,
+    critique: NotanCritique?,
     onExportPng: () -> Unit,
     onExportPdf: () -> Unit,
     onRunAi: () -> Unit,
@@ -284,24 +261,16 @@ private fun StudyRowCard(
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         shape = RoundedCornerShape(16.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .testTag("card_study_$index"),
+        modifier = Modifier.fillMaxWidth().testTag("card_study_$index"),
     ) {
-        Column(
-            modifier = Modifier.padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = study.title,
-                        style = MaterialTheme.typography.titleMedium,
-                    )
+                    Text(text = study.title, style = MaterialTheme.typography.titleMedium)
                     Text(
                         text = stringResource(
                             R.string.hud_light_shadow_split,
@@ -314,9 +283,7 @@ private fun StudyRowCard(
                 }
                 IconButton(
                     onClick = onDelete,
-                    modifier = Modifier
-                        .size(48.dp)
-                        .testTag("btn_delete_study_$index"),
+                    modifier = Modifier.size(48.dp).testTag("btn_delete_study_$index"),
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Delete,
@@ -326,60 +293,18 @@ private fun StudyRowCard(
                 }
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ThumbnailPane(bitmap = origBmp, modifier = Modifier.weight(1f))
                 ThumbnailPane(bitmap = valBmp, modifier = Modifier.weight(1f))
             }
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                OutlinedButton(
-                    onClick = onExportPng,
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_export_png_$index"),
-                ) {
-                    Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.size(6.dp))
-                    Text(text = stringResource(R.string.studies_export_png))
-                }
-                OutlinedButton(
-                    onClick = onExportPdf,
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_export_pdf_$index"),
-                ) {
-                    Icon(Icons.Outlined.PictureAsPdf, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.size(6.dp))
-                    Text(text = stringResource(R.string.studies_export_pdf))
-                }
-                Button(
-                    onClick = onRunAi,
-                    enabled = !isEvaluating,
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("btn_ai_critique_$index"),
-                ) {
-                    if (isEvaluating) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(16.dp),
-                            strokeWidth = 2.dp,
-                            color = MaterialTheme.colorScheme.onPrimary,
-                        )
-                    } else {
-                        Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
-                    }
-                    Spacer(Modifier.size(6.dp))
-                    Text(text = stringResource(R.string.studies_run_ai))
-                }
-            }
+            StudyActionButtons(
+                index = index,
+                isEvaluating = isEvaluating,
+                onExportPng = onExportPng,
+                onExportPdf = onExportPdf,
+                onRunAi = onRunAi,
+            )
 
             if (isEvaluating) {
                 Text(
@@ -389,45 +314,127 @@ private fun StudyRowCard(
                 )
             }
 
-            critique?.let { cr ->
-                HorizontalDivider()
-                Surface(
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("card_ai_critique_$index"),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.studies_ai_heading),
-                            style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                        Text(text = cr.focalAssessment, style = MaterialTheme.typography.bodySmall)
-                        Text(text = cr.lightShadowBalance, style = MaterialTheme.typography.bodySmall)
-                        Text(
-                            text = stringResource(R.string.studies_ai_pigment_recipe),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.secondary,
-                        )
-                        Text(text = cr.pigmentRecipe, style = MaterialTheme.typography.bodySmall)
-                        Text(text = cr.suggestedAdjustment, style = MaterialTheme.typography.bodySmall)
-                        if (!cr.isLiveGemini) {
-                            Text(
-                                text = stringResource(R.string.studies_ai_offline_note),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
-                }
+            critique?.let { StudyCritiqueBox(index = index, critique = it) }
+        }
+    }
+}
+
+@Composable
+private fun StudyActionButtons(
+    index: Int,
+    isEvaluating: Boolean,
+    onExportPng: () -> Unit,
+    onExportPdf: () -> Unit,
+    onRunAi: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        OutlinedButton(
+            onClick = onExportPng,
+            modifier = Modifier.heightIn(min = 48.dp).testTag("btn_export_png_$index"),
+        ) {
+            Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(16.dp))
+            Spacer(Modifier.size(6.dp))
+            Text(text = stringResource(R.string.studies_export_png))
+        }
+        OutlinedButton(
+            onClick = onExportPdf,
+            modifier = Modifier.heightIn(min = 48.dp).testTag("btn_export_pdf_$index"),
+        ) {
+            Icon(Icons.Outlined.PictureAsPdf, contentDescription = null, modifier = Modifier.size(16.dp))
+            Spacer(Modifier.size(6.dp))
+            Text(text = stringResource(R.string.studies_export_pdf))
+        }
+        Button(
+            onClick = onRunAi,
+            enabled = !isEvaluating,
+            modifier = Modifier.heightIn(min = 48.dp).testTag("btn_ai_critique_$index"),
+        ) {
+            if (isEvaluating) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(16.dp),
+                    strokeWidth = 2.dp,
+                    color = MaterialTheme.colorScheme.onPrimary,
+                )
+            } else {
+                Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
+            }
+            Spacer(Modifier.size(6.dp))
+            Text(text = stringResource(R.string.studies_run_ai))
+        }
+    }
+}
+
+@Composable
+private fun StudyCritiqueBox(index: Int, critique: NotanCritique) {
+    HorizontalDivider()
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        shape = RoundedCornerShape(12.dp),
+        modifier = Modifier.fillMaxWidth().testTag("card_ai_critique_$index"),
+    ) {
+        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(
+                text = stringResource(R.string.studies_ai_heading),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Text(text = critique.focalAssessment, style = MaterialTheme.typography.bodySmall)
+            Text(text = critique.lightShadowBalance, style = MaterialTheme.typography.bodySmall)
+            Text(
+                text = stringResource(R.string.studies_ai_pigment_recipe),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.secondary,
+            )
+            Text(text = critique.pigmentRecipe, style = MaterialTheme.typography.bodySmall)
+            Text(text = critique.suggestedAdjustment, style = MaterialTheme.typography.bodySmall)
+            if (!critique.isLiveGemini) {
+                Text(
+                    text = stringResource(R.string.studies_ai_offline_note),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }
+}
+
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+private fun DeleteStudyConfirmDialog(
+    studyTitle: String,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = {
+            TextButton(
+                onClick = onConfirm,
+                modifier = Modifier
+                    .semantics { testTagsAsResourceId = true }
+                    .testTag("btn_confirm_delete_study"),
+            ) {
+                Text(text = stringResource(R.string.action_confirm))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(text = stringResource(R.string.action_cancel))
+            }
+        },
+        title = {
+            Text(
+                text = stringResource(R.string.studies_delete_confirm_title),
+                modifier = Modifier.semantics { testTagsAsResourceId = true },
+            )
+        },
+        text = { Text(text = stringResource(R.string.studies_delete_confirm_body, studyTitle)) },
+    )
 }
 
 @Composable
