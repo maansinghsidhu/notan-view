@@ -29,10 +29,16 @@ class NotanViewUiTest {
     val composeRule = createComposeRule()
 
     private fun waitWithLooper(timeoutMillis: Long = 10_000, condition: () -> Boolean) {
-        composeRule.waitUntil(timeoutMillis = timeoutMillis) {
+        val deadlineMs = System.currentTimeMillis() + timeoutMillis
+        while (System.currentTimeMillis() < deadlineMs) {
             ShadowLooper.idleMainLooper()
-            condition()
+            composeRule.waitForIdle()
+            if (condition()) return
+            Thread.sleep(25)
         }
+        ShadowLooper.idleMainLooper()
+        composeRule.waitForIdle()
+        assertTrue("Condition timed out after ${timeoutMillis}ms", condition())
     }
 
     @Test
