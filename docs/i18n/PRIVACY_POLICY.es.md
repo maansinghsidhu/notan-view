@@ -1,7 +1,7 @@
 # Política de Privacidad de NotanView
 
 **Fecha de vigencia:** 28 de diciembre de 2026  
-**Desarrollador:** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)  
+**Desarrollador:** Northfield Software LTD (`support@northfieldsoftware.co.uk`)  
 **Dirección:** 89 Queens Head Road, Birmingham, Reino Unido
 
 ## 1. Funcionamiento sin Conexión y Permisos Mínimos
@@ -15,4 +15,4 @@ NotanView está diseñado para funcionar 100% sin conexión, sin anuncios y sin 
 - **Facturación de Google Play:** Las compras dentro de la aplicación y las suscripciones son procesadas exclusivamente por Google Play Billing.
 
 ## 3. Eliminación de Datos y Contacto
-Puede eliminar estudios individuales y tarjetas de pigmentos directamente en la aplicación, cerrar sesión en cualquier momento o ponerse en contacto con `maanindersinghsidhu@gmail.com` para solicitar la eliminación de registros en la nube.
+Puede eliminar estudios individuales y tarjetas de pigmentos directamente en la aplicación, cerrar sesión en cualquier momento o ponerse en contacto con `support@northfieldsoftware.co.uk` para solicitar la eliminación de registros en la nube.

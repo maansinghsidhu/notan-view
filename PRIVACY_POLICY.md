@@ -1,7 +1,7 @@
 # NotanView Privacy Policy
 
 **Effective Date:** December 28, 2026  
-**Developer:** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)  
+**Developer:** Northfield Software LTD (`support@northfieldsoftware.co.uk`)  
 **Address:** 89 Queens Head Road, Birmingham, UK
 
 ## 1. Offline-First & Minimal Permissions
@@ -15,4 +15,4 @@ NotanView is designed to work 100% offline with zero advertisements and zero thi
 - **Play Billing:** In-app purchases and subscriptions are processed exclusively by Google Play Billing.
 
 ## 3. Data Deletion & Contact
-You may delete individual studies and pigment cards directly in the app, sign out at any time, or contact `maanindersinghsidhu@gmail.com` to request cloud record deletion.
+You may delete individual studies and pigment cards directly in the app, sign out at any time, or contact `support@northfieldsoftware.co.uk` to request cloud record deletion.

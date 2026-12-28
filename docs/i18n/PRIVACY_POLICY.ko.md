@@ -1,7 +1,7 @@
 # NotanView 개인정보 처리방침
 
 **시행일:** 2026년 12월 28일  
-**개발자:** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)  
+**개발자:** Northfield Software LTD (`support@northfieldsoftware.co.uk`)  
 **주소:** 89 Queens Head Road, Birmingham, UK
 
 ## 1. 오프라인 우선 및 최소 권한
@@ -15,4 +15,4 @@ NotanView는 광고 및 제3자 광고 추적기 없이 100% 오프라인으로 
 - **Google Play 결제:** 인앱 구매 및 구독은 Google Play Billing을 통해서만 처리됩니다.
 
 ## 3. 데이터 삭제 및 연락처
-앱 내에서 개별 스터디와 안료 카드를 직접 삭제하거나, 언제든지 로그아웃하거나, `maanindersinghsidhu@gmail.com`으로 연락하여 클라우드 레코드 삭제를 요청할 수 있습니다.
+앱 내에서 개별 스터디와 안료 카드를 직접 삭제하거나, 언제든지 로그아웃하거나, `support@northfieldsoftware.co.uk`으로 연락하여 클라우드 레코드 삭제를 요청할 수 있습니다.

@@ -1,7 +1,7 @@
 # NotanView 隐私政策
 
 **生效日期：** 2026年12月28日  
-**开发者：** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)  
+**开发者：** Northfield Software LTD (`support@northfieldsoftware.co.uk`)  
 **地址：** 89 Queens Head Road, Birmingham, UK
 
 ## 1. 离线优先与最简权限
@@ -15,4 +15,4 @@ NotanView 旨在 100% 离线运行，无广告且无第三方广告跟踪器。
 - **Google Play 计费：** 应用内购买和订阅仅由 Google Play Billing 处理。
 
 ## 3. 数据删除与联系方式
-您可以在应用中直接删除单个小品和颜料卡、随时退出登录，或联系 `maanindersinghsidhu@gmail.com` 请求删除云端记录。
+您可以在应用中直接删除单个小品和颜料卡、随时退出登录，或联系 `support@northfieldsoftware.co.uk` 请求删除云端记录。

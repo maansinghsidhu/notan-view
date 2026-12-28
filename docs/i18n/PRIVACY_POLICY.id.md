@@ -1,7 +1,7 @@
 # Kebijakan Privasi NotanView
 
 **Tanggal Efektif:** 28 Desember 2026  
-**Pengembang:** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)  
+**Pengembang:** Northfield Software LTD (`support@northfieldsoftware.co.uk`)  
 **Alamat:** 89 Queens Head Road, Birmingham, UK
 
 ## 1. Offline-First & Minimal Permissions
@@ -15,4 +15,4 @@ NotanView dirancang untuk bekerja 100% secara offline dengan nol iklan dan nol p
 - **Penagihan Play:** Pembelian dalam aplikasi dan langganan diproses secara eksklusif oleh Google Play Billing.
 
 ## 3. Penghapusan Data & Kontak
-Anda dapat menghapus studi individual dan kartu pigmen secara langsung di dalam aplikasi, keluar kapan saja, atau menghubungi `maanindersinghsidhu@gmail.com` untuk meminta penghapusan catatan cloud.
+Anda dapat menghapus studi individual dan kartu pigmen secara langsung di dalam aplikasi, keluar kapan saja, atau menghubungi `support@northfieldsoftware.co.uk` untuk meminta penghapusan catatan cloud.

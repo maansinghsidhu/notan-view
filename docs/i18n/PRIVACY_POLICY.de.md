@@ -1,7 +1,7 @@
 # NotanView Datenschutzerklärung
 
 **Datum des Inkrafttretens:** 28. Dezember 2026  
-**Entwickler:** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)  
+**Entwickler:** Northfield Software LTD (`support@northfieldsoftware.co.uk`)  
 **Anschrift:** 89 Queens Head Road, Birmingham, Vereinigtes Königreich
 
 ## 1. Offline-Betrieb & minimale Berechtigungen
@@ -15,4 +15,4 @@ NotanView ist so konzipiert, dass es zu 100 % offline ohne Werbung und ohne Werb
 - **Google Play Billing:** In-App-Käufe und Abonnements werden ausschliesslich über Google Play Billing abgewickelt.
 
 ## 3. Datenlöschung & Kontakt
-Sie können einzelne Studien und Pigmentkarten direkt in der App löschen, sich jederzeit abmelden oder sich unter `maanindersinghsidhu@gmail.com` an uns wenden, um die Löschung von Cloud-Einträgen anzufordern.
+Sie können einzelne Studien und Pigmentkarten direkt in der App löschen, sich jederzeit abmelden oder sich unter `support@northfieldsoftware.co.uk` an uns wenden, um die Löschung von Cloud-Einträgen anzufordern.

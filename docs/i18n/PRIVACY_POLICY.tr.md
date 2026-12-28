@@ -1,7 +1,7 @@
 # NotanView Gizlilik Politikası
 
 **Yürürlük Tarihi:** 28 Aralık 2026  
-**Geliştirici:** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)  
+**Geliştirici:** Northfield Software LTD (`support@northfieldsoftware.co.uk`)  
 **Adres:** 89 Queens Head Road, Birmingham, UK
 
 ## 1. Çevrimdışı Öncelikli & Minimum İzinler
@@ -15,4 +15,4 @@ NotanView, sıfır reklam ve sıfır üçüncü taraf reklam izleyicisi ile %100
 - **Play Faturalandırma:** Uygulama içi satın alımlar ve abonelikler münhasıran Google Play Billing tarafından işlenir.
 
 ## 3. Veri Silme & İletişim
-Uygulama içinde doğrudan bireysel çalışmaları ve pigment kartlarını silebilir, istediğiniz zaman oturumu kapatabilir veya bulut kayıt silme talebinde bulunmak için `maanindersinghsidhu@gmail.com` adresine ulaşabilirsiniz.
+Uygulama içinde doğrudan bireysel çalışmaları ve pigment kartlarını silebilir, istediğiniz zaman oturumu kapatabilir veya bulut kayıt silme talebinde bulunmak için `support@northfieldsoftware.co.uk` adresine ulaşabilirsiniz.

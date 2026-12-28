@@ -1,7 +1,7 @@
 # سياسة خصوصية NotanView
 
 **تاريخ السريان:** 28 ديسمبر 2026  
-**المطور:** Northfield Software LTD (`maanindersinghsidhu@gmail.com`)  
+**المطور:** Northfield Software LTD (`support@northfieldsoftware.co.uk`)  
 **العنوان:** 89 Queens Head Road, Birmingham, UK
 
 ## 1. العمل بدون إنترنت أولاً وأقل الأذونات
@@ -15,4 +15,4 @@
 - **فوترة Google Play:** تتم معالجة عمليات الشراء داخل التطبيق والاشتراكات حصرياً بواسطة Google Play Billing.
 
 ## 3. حذف البيانات والاتصال
-يمكنك حذف الدراسات الفردية وبطاقات الأصباغ مباشرة داخل التطبيق، أو تسجيل الخروج في أي وقت، أو الاتصال بـ `maanindersinghsidhu@gmail.com` لطلب حذف السجلات السحابية.
+يمكنك حذف الدراسات الفردية وبطاقات الأصباغ مباشرة داخل التطبيق، أو تسجيل الخروج في أي وقت، أو الاتصال بـ `support@northfieldsoftware.co.uk` لطلب حذف السجلات السحابية.

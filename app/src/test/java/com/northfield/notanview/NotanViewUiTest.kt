@@ -1,12 +1,15 @@
 package com.northfield.notanview
 
 import android.app.Application
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -70,9 +73,11 @@ class NotanViewUiTest {
         composeRule.onNodeWithTag("chip_mode_MUNSELL_5")
             .performScrollTo()
             .assertIsDisplayed()
-            .performClick()
+            .assertHasClickAction()
+            .performSemanticsAction(SemanticsActions.OnClick)
         waitWithLooper("mode_munsell_5", vm, 5_000) { vm.uiState.value.mode == ValueMode.MUNSELL_5 }
         assertEquals(ValueMode.MUNSELL_5, vm.uiState.value.mode)
+        composeRule.onNodeWithTag("txt_active_mode").assertTextEquals("5-Value")
     }
 
     @Test
@@ -86,7 +91,10 @@ class NotanViewUiTest {
             }
         }
 
-        composeRule.onNodeWithTag("btn_shutter_capture").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("btn_shutter_capture")
+            .assertIsDisplayed()
+            .assertHasClickAction()
+            .performSemanticsAction(SemanticsActions.OnClick)
         waitWithLooper("capture_study", vm, 15_000) { vm.uiState.value.studies.isNotEmpty() }
         assertTrue(vm.uiState.value.studies.isNotEmpty())
     }
@@ -102,7 +110,10 @@ class NotanViewUiTest {
             }
         }
 
-        composeRule.onNodeWithTag("btn_open_pigments").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("btn_open_pigments")
+            .assertIsDisplayed()
+            .assertHasClickAction()
+            .performSemanticsAction(SemanticsActions.OnClick)
         waitWithLooper("open_pigments", vm, 5_000) { vm.uiState.value.activeSheet == ActiveSheet.PIGMENTS }
         composeRule.onNodeWithTag("input_pigment_spot")
             .performScrollTo()
@@ -113,7 +124,8 @@ class NotanViewUiTest {
         composeRule.onNodeWithTag("btn_save_pigment_card")
             .performScrollTo()
             .assertIsEnabled()
-            .performClick()
+            .assertHasClickAction()
+            .performSemanticsAction(SemanticsActions.OnClick)
         waitWithLooper("save_pigment", vm, 15_000) { vm.uiState.value.pigmentCards.isNotEmpty() }
         assertEquals("Granite Point", vm.uiState.value.pigmentCards.first().spotTitle)
     }
