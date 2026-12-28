@@ -16,11 +16,13 @@
 # Play Billing v8
 -keep class com.android.billingclient.api.** { *; }
 
-# Firebase AI Logic & Auth / Firestore
+# Firebase AI Logic, Auth, Firestore & Google Credentials
 -keepattributes Signature
 -keepattributes Exceptions
 -keep class com.google.firebase.** { *; }
--keep class com.google.ai.client.generativeai.** { *; }
+-keep class androidx.credentials.** { *; }
+-keep class com.google.android.libraries.identity.googleid.** { *; }
+-keep class androidx.camera.** { *; }
 
 # Glance AppWidget
 -keep class * extends androidx.glance.appwidget.GlanceAppWidget { *; }

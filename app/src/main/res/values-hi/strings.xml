@@ -108,6 +108,7 @@
     <string name="pro_price_lifetime">$49.99 एक बार</string>
     <string name="pro_subscribe_cta">%1$s के साथ जारी रखें</string>
     <string name="pro_restore_btn">खरीद पुनर्स्थापित करें</string>
+    <string name="pro_renewal_disclosure">नवीनीकरण से कम से कम 24 घंटे पहले Google Play Store सेटिंग्स में रद्द न करने पर सदस्यता स्वतः नवीनीकृत हो जाती है।</string>
     <string name="pro_active_banner">प्रो स्टूडियो सक्रिय</string>
     <string name="pro_pending_banner">खरीद पुष्टिकरण लंबित है…</string>
     <string name="pro_preview_toggle">टेस्ट प्रो पूर्वावलोकन (ऑफ़लाइन QA)</string>

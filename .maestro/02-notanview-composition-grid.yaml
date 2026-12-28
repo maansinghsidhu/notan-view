@@ -1,0 +1,24 @@
+appId: com.northfield.notanview
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "txt_active_reticle"
+- assertVisible: "Golden Spiral"
+- assertVisible:
+    id: "btn_rotate_spiral"
+- tapOn:
+    id: "btn_rotate_spiral"
+- assertVisible:
+    id: "btn_mirror_spiral"
+- tapOn:
+    id: "btn_mirror_spiral"
+- tapOn:
+    id: "btn_cycle_reticle"
+- assertVisible: "Baroque"
+- assertVisible:
+    id: "btn_cycle_crop"
+- tapOn:
+    id: "btn_cycle_crop"
+- assertVisible: "1:1.414 Paper"
+- takeScreenshot: "02-notanview-composition-grid"

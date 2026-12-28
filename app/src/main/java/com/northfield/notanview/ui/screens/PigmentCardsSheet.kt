@@ -2,6 +2,8 @@ package com.northfield.notanview.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -114,6 +116,7 @@ fun PigmentCardsSheet(viewModel: NotanViewModel) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PigmentEntryForm(
     spotTitle: String,
@@ -131,7 +134,10 @@ private fun PigmentEntryForm(
         "Oil" to stringResource(R.string.pigments_medium_oil),
         "Gouache" to stringResource(R.string.pigments_medium_gouache),
     )
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
         mediumOptions.forEach { (key, label) ->
             FilterChip(
                 selected = selectedMedium == key,
@@ -187,6 +193,7 @@ private fun PigmentEmptyStateCard() {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PigmentCardItem(
     index: Int,
@@ -206,7 +213,10 @@ private fun PigmentCardItem(
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(text = "${card.spotTitle} · ${card.medium}", style = MaterialTheme.typography.titleSmall)
                 Text(text = card.mixFormula, style = MaterialTheme.typography.bodyMedium)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
                     Text(
                         text = card.valueRangeTag,
                         style = MonoMetricStyle,

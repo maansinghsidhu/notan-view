@@ -12,7 +12,11 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
@@ -37,8 +41,12 @@ class MainActivity : ComponentActivity() {
         setContent {
             val vm: NotanViewModel = viewModel()
             attachedViewModel = vm
-            if (initialMode != null && savedStateHandleCheck(savedInstanceState)) {
-                vm.selectValueMode(initialMode)
+            var appliedLaunchIntent by rememberSaveable { mutableStateOf(false) }
+            LaunchedEffect(initialMode, appliedLaunchIntent) {
+                if (!appliedLaunchIntent && initialMode != null && savedStateHandleCheck(savedInstanceState)) {
+                    vm.selectValueMode(initialMode)
+                    appliedLaunchIntent = true
+                }
             }
 
             val uiState by vm.uiState.collectAsStateWithLifecycle()

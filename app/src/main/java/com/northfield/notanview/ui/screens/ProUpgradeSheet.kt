@@ -40,6 +40,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.notanview.R
+import com.northfield.notanview.data.billing.BillingManager
 import com.northfield.notanview.data.billing.BillingUiState
 import com.northfield.notanview.data.billing.ProPlan
 import com.northfield.notanview.ui.NotanViewModel
@@ -132,6 +133,12 @@ fun ProUpgradeSheet(
                 Text(text = stringResource(R.string.pro_restore_btn))
             }
 
+            Text(
+                text = stringResource(R.string.pro_renewal_disclosure),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+
             state.billing.statusMessage?.let { msg ->
                 Text(
                     text = msg,
@@ -140,21 +147,23 @@ fun ProUpgradeSheet(
                 )
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.pro_preview_toggle),
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.weight(1f),
-                )
-                Switch(
-                    checked = state.preferences.debugProPreview,
-                    onCheckedChange = { viewModel.updatePreference(StudioPrefUpdate.DebugPro(it)) },
-                    modifier = Modifier.testTag("switch_debug_pro_preview"),
-                )
+            if (BillingManager.canUseOfflineProPreview()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = stringResource(R.string.pro_preview_toggle),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Switch(
+                        checked = state.preferences.debugProPreview,
+                        onCheckedChange = { viewModel.updatePreference(StudioPrefUpdate.DebugPro(it)) },
+                        modifier = Modifier.testTag("switch_debug_pro_preview"),
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(16.dp))

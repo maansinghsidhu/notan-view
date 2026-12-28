@@ -13,6 +13,8 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -50,6 +52,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -62,6 +65,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -95,7 +99,7 @@ fun WorkbenchScreen(
                 PackageManager.PERMISSION_GRANTED,
         )
     }
-    var liveCameraRequested by remember { mutableStateOf(hasCameraPermission) }
+    var liveCameraRequested by rememberSaveable { mutableStateOf(hasCameraPermission) }
 
     val cameraPermLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
@@ -121,7 +125,7 @@ fun WorkbenchScreen(
     }
 
     val hudBg = MaterialTheme.colorScheme.surface.copy(
-        alpha = if (state.preferences.sunlightBoost) 0.96f else 0.88f,
+        alpha = if (state.preferences.sunlightBoost) 0.98f else 0.94f,
     )
     val hudBorder = if (state.preferences.sunlightBoost) {
         BorderStroke(1.5.dp, MaterialTheme.colorScheme.onSurface)
@@ -480,6 +484,7 @@ private fun WorkbenchSourcePills(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun WorkbenchBottomStrip(
     state: NotanUiState,
@@ -539,25 +544,68 @@ private fun WorkbenchBottomStrip(
                 },
             )
 
-            Row(
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
+                verticalArrangement = Arrangement.Center,
             ) {
-                Text(
-                    text = cropLabel(state.crop),
-                    style = MonoMetricStyle,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier
-                        .clickable { viewModel.cycleCrop() }
-                        .padding(vertical = 2.dp)
-                        .testTag("txt_active_crop"),
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    if (state.reticle == ReticleType.GOLDEN_SPIRAL) {
+                        IconButton(
+                            onClick = { viewModel.rotateSpiral90() },
+                            modifier = Modifier
+                                .size(48.dp)
+                                .testTag("btn_rotate_spiral"),
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Outlined.RotateRight,
+                                contentDescription = stringResource(R.string.hud_rotate_spiral),
+                            )
+                        }
+                        IconButton(
+                            onClick = { viewModel.toggleSpiralMirror() },
+                            modifier = Modifier
+                                .size(48.dp)
+                                .testTag("btn_mirror_spiral"),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Flip,
+                                contentDescription = stringResource(R.string.hud_mirror_spiral),
+                            )
+                        }
+                    } else {
+                        IconButton(
+                            onClick = { viewModel.cycleCrop() },
+                            modifier = Modifier
+                                .size(48.dp)
+                                .testTag("btn_cycle_crop"),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Crop,
+                                contentDescription = stringResource(R.string.hud_crop_cycle),
+                            )
+                        }
+                    }
+                    Text(
+                        text = cropLabel(state.crop),
+                        style = MonoMetricStyle,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier
+                            .clickable { viewModel.cycleCrop() }
+                            .padding(horizontal = 4.dp, vertical = 6.dp)
+                            .testTag("txt_active_crop"),
+                    )
+                }
                 Text(
                     text = stringResource(R.string.hud_contrast_score, state.metrics.focalContrastScore),
                     style = MonoMetricStyle,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.testTag("txt_contrast_score"),
+                    modifier = Modifier
+                        .padding(vertical = 6.dp)
+                        .testTag("txt_contrast_score"),
                 )
             }
         }
@@ -571,14 +619,24 @@ private fun BottomShutterControlsRow(
     onSnap: () -> Unit,
 ) {
     val shutterDesc = stringResource(R.string.hud_shutter_capture)
+    val proBgColor = if (state.billing.hasProAccess) {
+        MaterialTheme.colorScheme.primaryContainer
+    } else {
+        MaterialTheme.colorScheme.secondaryContainer
+    }
+    val proContentColor = if (state.billing.hasProAccess) {
+        MaterialTheme.colorScheme.onPrimaryContainer
+    } else {
+        MaterialTheme.colorScheme.onSecondaryContainer
+    }
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        Box(
+            modifier = Modifier.weight(1f),
+            contentAlignment = Alignment.CenterStart,
         ) {
             Surface(
                 onClick = { viewModel.cycleReticle() },
@@ -601,44 +659,9 @@ private fun BottomShutterControlsRow(
                     Text(
                         text = reticleShortLabel(state.reticle),
                         style = MaterialTheme.typography.labelMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.testTag("txt_active_reticle"),
-                    )
-                }
-            }
-
-            if (state.reticle == ReticleType.GOLDEN_SPIRAL) {
-                IconButton(
-                    onClick = { viewModel.rotateSpiral90() },
-                    modifier = Modifier
-                        .size(48.dp)
-                        .testTag("btn_rotate_spiral"),
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Outlined.RotateRight,
-                        contentDescription = stringResource(R.string.hud_rotate_spiral),
-                    )
-                }
-                IconButton(
-                    onClick = { viewModel.toggleSpiralMirror() },
-                    modifier = Modifier
-                        .size(48.dp)
-                        .testTag("btn_mirror_spiral"),
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Flip,
-                        contentDescription = stringResource(R.string.hud_mirror_spiral),
-                    )
-                }
-            } else {
-                IconButton(
-                    onClick = { viewModel.cycleCrop() },
-                    modifier = Modifier
-                        .size(48.dp)
-                        .testTag("btn_cycle_crop"),
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Crop,
-                        contentDescription = stringResource(R.string.hud_crop_cycle),
                     )
                 }
             }
@@ -664,44 +687,47 @@ private fun BottomShutterControlsRow(
             }
         }
 
-        Surface(
-            onClick = {
-                if (state.billing.hasProAccess) {
-                    viewModel.openSheet(ActiveSheet.STUDIES)
-                } else {
-                    viewModel.openSheet(ActiveSheet.PRO_UPGRADE)
-                }
-            },
-            color = if (state.billing.hasProAccess) {
-                MaterialTheme.colorScheme.primaryContainer
-            } else {
-                MaterialTheme.colorScheme.secondaryContainer
-            },
-            shape = RoundedCornerShape(12.dp),
-            modifier = Modifier
-                .heightIn(min = 48.dp)
-                .testTag("btn_pro_upgrade"),
+        Box(
+            modifier = Modifier.weight(1f),
+            contentAlignment = Alignment.CenterEnd,
         ) {
-            Row(
-                modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.AutoAwesome,
-                    contentDescription = stringResource(R.string.hud_ai_critique),
-                    modifier = Modifier.size(18.dp),
-                    tint = MaterialTheme.colorScheme.onSecondaryContainer,
-                )
-                Text(
-                    text = if (state.billing.hasProAccess) {
-                        stringResource(R.string.hud_ai_critique)
+            Surface(
+                onClick = {
+                    if (state.billing.hasProAccess) {
+                        viewModel.openSheet(ActiveSheet.STUDIES)
                     } else {
-                        stringResource(R.string.hud_pro_badge)
-                    },
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer,
-                )
+                        viewModel.openSheet(ActiveSheet.PRO_UPGRADE)
+                    }
+                },
+                color = proBgColor,
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_pro_upgrade"),
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.AutoAwesome,
+                        contentDescription = stringResource(R.string.hud_ai_critique),
+                        modifier = Modifier.size(18.dp),
+                        tint = proContentColor,
+                    )
+                    Text(
+                        text = if (state.billing.hasProAccess) {
+                            stringResource(R.string.hud_ai_critique)
+                        } else {
+                            stringResource(R.string.hud_pro_badge)
+                        },
+                        style = MaterialTheme.typography.labelMedium,
+                        color = proContentColor,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         }
     }

@@ -108,6 +108,7 @@
     <string name="pro_price_lifetime">¥328.00 买断</string>
     <string name="pro_subscribe_cta">通过 %1$s 继续</string>
     <string name="pro_restore_btn">恢复购买</string>
+    <string name="pro_renewal_disclosure">订阅将自动续订，除非在续订前至少 24 小时在 Google Play 商店设置中取消。</string>
     <string name="pro_active_banner">专业工作室已激活</string>
     <string name="pro_pending_banner">购买确认中…</string>
     <string name="pro_preview_toggle">测试 Pro 预览 (离线 QA)</string>

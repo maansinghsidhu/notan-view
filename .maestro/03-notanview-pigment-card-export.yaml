@@ -1,0 +1,75 @@
+appId: com.northfield.notanview
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "btn_shutter_capture"
+- extendedWaitUntil:
+    visible:
+      id: "txt_transient_banner"
+    timeout: 8000
+- tapOn:
+    id: "btn_open_pigments"
+- assertVisible:
+    id: "sheet_pigments"
+- tapOn:
+    id: "chip_medium_Oil"
+- tapOn:
+    id: "input_pigment_spot"
+- inputText: "Headland Cliff"
+- hideKeyboard
+- tapOn:
+    id: "input_pigment_mix"
+- inputText: "Ultramarine 60% + Burnt Sienna 40%"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "btn_save_pigment_card"
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: "btn_save_pigment_card"
+- scrollUntilVisible:
+    element:
+      id: "card_pigment_0"
+    direction: DOWN
+    timeout: 5000
+- assertVisible:
+    id: "card_pigment_0"
+- tapOn:
+    id: "btn_close_pigments"
+- tapOn:
+    id: "btn_pro_upgrade"
+- assertVisible:
+    id: "sheet_pro_upgrade"
+- scrollUntilVisible:
+    element:
+      id: "switch_debug_pro_preview"
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: "switch_debug_pro_preview"
+- scrollUntilVisible:
+    element:
+      id: "btn_close_pro"
+    direction: UP
+    timeout: 5000
+- assertVisible:
+    id: "banner_pro_active"
+- tapOn:
+    id: "btn_close_pro"
+- tapOn:
+    id: "btn_open_studies"
+- assertVisible:
+    id: "sheet_studies"
+- assertVisible:
+    id: "card_study_0"
+- tapOn:
+    id: "btn_ai_critique_0"
+- extendedWaitUntil:
+    visible:
+      id: "card_ai_critique_0"
+    timeout: 12000
+- assertVisible:
+    id: "card_ai_critique_0"
+- takeScreenshot: "03-notanview-pigment-card-export"
