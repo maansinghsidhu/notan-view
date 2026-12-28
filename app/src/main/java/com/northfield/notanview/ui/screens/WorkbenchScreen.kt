@@ -25,6 +25,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.RotateRight
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.CameraAlt
 import androidx.compose.material.icons.outlined.Collections
@@ -34,7 +35,6 @@ import androidx.compose.material.icons.outlined.GridOn
 import androidx.compose.material.icons.outlined.Landscape
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.PhotoLibrary
-import androidx.compose.material.icons.outlined.RotateRight
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.material3.FilterChip
@@ -598,7 +598,7 @@ private fun BottomShutterControlsRow(
                         .testTag("btn_rotate_spiral"),
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.RotateRight,
+                        imageVector = Icons.AutoMirrored.Outlined.RotateRight,
                         contentDescription = stringResource(R.string.hud_rotate_spiral),
                     )
                 }

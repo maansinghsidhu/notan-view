@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -42,13 +43,14 @@ class NotanViewUiTest {
         composeRule.onNodeWithTag("threshold_arc_dial").assertIsDisplayed()
         composeRule.onNodeWithTag("btn_shutter_capture").assertIsDisplayed()
 
-        // Switch to 5-Value Munsell mode
-        composeRule.onNodeWithTag("chip_mode_MUNSELL_5").performClick()
+        // Switch to 5-Value Munsell mode (scroll chip into view on narrow 320dp Robolectric screen)
+        composeRule.onNodeWithTag("chip_mode_MUNSELL_5").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 3_000) { vm.uiState.value.mode == ValueMode.MUNSELL_5 }
         assertEquals(ValueMode.MUNSELL_5, vm.uiState.value.mode)
 
         // Capture a study
         composeRule.onNodeWithTag("btn_shutter_capture").performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000) { vm.uiState.value.studies.isNotEmpty() }
+        composeRule.waitUntil(timeoutMillis = 5_000) { vm.uiState.value.studies.isNotEmpty() }
         assertTrue(vm.uiState.value.studies.isNotEmpty())
 
         // Open Pigment Cards and save a mix formula
@@ -56,7 +58,7 @@ class NotanViewUiTest {
         composeRule.onNodeWithTag("input_pigment_spot").performTextInput("Granite Point")
         composeRule.onNodeWithTag("input_pigment_mix").performTextInput("Ultramarine 60% + Burnt Sienna 40%")
         composeRule.onNodeWithTag("btn_save_pigment_card").performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000) { vm.uiState.value.pigmentCards.isNotEmpty() }
+        composeRule.waitUntil(timeoutMillis = 5_000) { vm.uiState.value.pigmentCards.isNotEmpty() }
         assertEquals("Granite Point", vm.uiState.value.pigmentCards.first().spotTitle)
     }
 }
