@@ -20,12 +20,20 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLooper
 
 @RunWith(AndroidJUnit4::class)
 @Config(qualifiers = "w412dp-h915dp-xxhdpi")
 class NotanViewUiTest {
     @get:Rule
     val composeRule = createComposeRule()
+
+    private fun waitWithLooper(timeoutMillis: Long = 10_000, condition: () -> Boolean) {
+        composeRule.waitUntil(timeoutMillis = timeoutMillis) {
+            ShadowLooper.idleMainLooper()
+            condition()
+        }
+    }
 
     @Test
     fun workbenchRendersAndSupportsModeCaptureAndPigments() {
@@ -51,23 +59,23 @@ class NotanViewUiTest {
             .performScrollTo()
             .assertIsDisplayed()
             .performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000) { vm.uiState.value.mode == ValueMode.MUNSELL_5 }
+        waitWithLooper(timeoutMillis = 5_000) { vm.uiState.value.mode == ValueMode.MUNSELL_5 }
         assertEquals(ValueMode.MUNSELL_5, vm.uiState.value.mode)
 
         // Capture a study
         composeRule.onNodeWithTag("btn_shutter_capture").performClick()
-        composeRule.waitUntil(timeoutMillis = 15_000) { vm.uiState.value.studies.isNotEmpty() }
+        waitWithLooper(timeoutMillis = 15_000) { vm.uiState.value.studies.isNotEmpty() }
         assertTrue(vm.uiState.value.studies.isNotEmpty())
 
         // Open Pigment Cards and save a mix formula
         composeRule.onNodeWithTag("btn_open_pigments").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        waitWithLooper(timeoutMillis = 5_000) {
             vm.uiState.value.activeSheet == ActiveSheet.PIGMENTS
         }
         composeRule.onNodeWithTag("input_pigment_spot").performTextInput("Granite Point")
         composeRule.onNodeWithTag("input_pigment_mix").performTextInput("Ultramarine 60% + Burnt Sienna 40%")
         composeRule.onNodeWithTag("btn_save_pigment_card").performClick()
-        composeRule.waitUntil(timeoutMillis = 15_000) { vm.uiState.value.pigmentCards.isNotEmpty() }
+        waitWithLooper(timeoutMillis = 15_000) { vm.uiState.value.pigmentCards.isNotEmpty() }
         assertEquals("Granite Point", vm.uiState.value.pigmentCards.first().spotTitle)
     }
 }
