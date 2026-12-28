@@ -53,6 +53,11 @@ object StudyExporter {
         return sb.toString()
     }
 
+    fun decodeCritique(jsonStr: String?): NotanCritique? {
+        if (jsonStr.isNullOrBlank()) return null
+        return runCatching { json.decodeFromString<NotanCritique>(jsonStr) }.getOrNull()
+    }
+
     fun encodeBackupJson(bundle: StudyBackupBundle): String = json.encodeToString(bundle)
 
     fun decodeBackupJson(rawBytes: ByteArray): Result<StudyBackupBundle> {

@@ -174,7 +174,8 @@ object ValueStudyProcessor {
         ValueMode.MUNSELL_3,
         ValueMode.MUNSELL_5,
         ValueMode.MUNSELL_9,
-        ValueMode.CUSTOM_STEPS, -> {
+        ValueMode.CUSTOM_STEPS,
+        -> {
             val quantized = quantizeWithPivot(luma, steps, thresholdByte)
             (0xFF shl 24) or (quantized shl 16) or (quantized shl 8) or quantized
         }

@@ -65,6 +65,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.notanview.R
 import com.northfield.notanview.data.local.ValueStudyEntity
 import com.northfield.notanview.domain.NotanCritique
+import com.northfield.notanview.domain.StudyExporter
 import com.northfield.notanview.ui.ArchiveExportAction
 import com.northfield.notanview.ui.NotanViewModel
 import com.northfield.notanview.ui.theme.MonoMetricStyle
@@ -135,7 +136,7 @@ fun StudiesSheet(viewModel: NotanViewModel) {
                             index = idx,
                             study = study,
                             isEvaluating = state.isAiEvaluating && state.selectedCritiqueStudyId == study.id,
-                            critique = viewModel.decodeCritique(study.critiqueJson),
+                            critique = StudyExporter.decodeCritique(study.critiqueJson),
                             onExportPng = {
                                 viewModel.runArchiveExport(ArchiveExportAction.Png(study)) { uri, _ ->
                                     viewModel.shareUri(context, uri, "image/png")

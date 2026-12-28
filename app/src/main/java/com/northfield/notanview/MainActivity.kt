@@ -1,7 +1,6 @@
 package com.northfield.notanview
 
 import android.app.Activity
-import android.app.Application
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -38,8 +37,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             val vm: NotanViewModel = viewModel()
             attachedViewModel = vm
-            if (initialMode != null && savedInstanceState == null) {
-                vm.applyLaunchMode(initialMode)
+            if (initialMode != null && savedStateHandleCheck(savedInstanceState)) {
+                vm.selectValueMode(initialMode)
             }
 
             val uiState by vm.uiState.collectAsStateWithLifecycle()
@@ -63,9 +62,11 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         resolveLaunchMode(intent)?.let { mode ->
-            attachedViewModel?.applyLaunchMode(mode)
+            attachedViewModel?.selectValueMode(mode)
         }
     }
+
+    private fun savedStateHandleCheck(savedInstanceState: Bundle?): Boolean = savedInstanceState == null
 
     override fun onResume() {
         super.onResume()

@@ -22,9 +22,9 @@ import com.northfield.notanview.data.local.ValueStudyEntity
 import com.northfield.notanview.data.sync.CloudAuthState
 import com.northfield.notanview.domain.AspectCrop
 import com.northfield.notanview.domain.FieldScenePreset
-import com.northfield.notanview.domain.NotanCritique
 import com.northfield.notanview.domain.ProceduralFieldScene
 import com.northfield.notanview.domain.ReticleType
+import com.northfield.notanview.domain.StudyExporter
 import com.northfield.notanview.domain.ValueDistributionMetrics
 import com.northfield.notanview.domain.ValueMode
 import com.northfield.notanview.domain.ValueStudyProcessor
@@ -144,10 +144,6 @@ class NotanViewModel @JvmOverloads constructor(
                 mutableUiState.update { it.copy(pigmentCards = cards) }
             }
         }
-    }
-
-    fun applyLaunchMode(mode: ValueMode) {
-        selectValueMode(mode)
     }
 
     fun selectValueMode(mode: ValueMode) {
@@ -336,11 +332,6 @@ class NotanViewModel @JvmOverloads constructor(
         }
     }
 
-    fun decodeCritique(jsonStr: String?): NotanCritique? {
-        if (jsonStr.isNullOrBlank()) return null
-        return runCatching { json.decodeFromString<NotanCritique>(jsonStr) }.getOrNull()
-    }
-
     fun addPigmentCard(spotTitle: String, medium: String, mixFormula: String, paperNotes: String) {
         val cleanSpot = spotTitle.trim()
         val cleanFormula = mixFormula.trim()
@@ -381,7 +372,7 @@ class NotanViewModel @JvmOverloads constructor(
                         study = action.study,
                         fallbackBitmap = currentSourceBitmap,
                         latestPigmentFormula = latestPigment,
-                        critique = decodeCritique(action.study.critiqueJson),
+                        critique = StudyExporter.decodeCritique(action.study.critiqueJson),
                     )
                 }
                 ArchiveExportAction.Csv -> archiveGateway.exportStudiesCsv(dao.getAllStudies())
