@@ -245,56 +245,62 @@ class NotanViewModel @JvmOverloads constructor(
         val snapshot = mutableUiState.value
         val src = currentSourceBitmap
         viewModelScope.launch(Dispatchers.IO) {
-            val (processed, metrics) = ValueStudyProcessor.processBitmap(
-                source = src,
-                mode = snapshot.mode,
-                thresholdPercent = snapshot.thresholdPercent,
-                customSteps = snapshot.preferences.customSteps,
-                sunlightBoost = snapshot.preferences.sunlightBoost,
-            )
-            val id = UUID.randomUUID().toString()
-            val studiesDir = File(getApplication<Application>().filesDir, "studies").apply { mkdirs() }
-            val origFile = File(studiesDir, "${id}_orig.png")
-            val valFile = File(studiesDir, "${id}_val.png")
-            FileOutputStream(origFile).use { src.compress(Bitmap.CompressFormat.PNG, 95, it) }
-            FileOutputStream(valFile).use { processed.compress(Bitmap.CompressFormat.PNG, 95, it) }
+            runCatching {
+                val (processed, metrics) = ValueStudyProcessor.processBitmap(
+                    source = src,
+                    mode = snapshot.mode,
+                    thresholdPercent = snapshot.thresholdPercent,
+                    customSteps = snapshot.preferences.customSteps,
+                    sunlightBoost = snapshot.preferences.sunlightBoost,
+                )
+                val id = UUID.randomUUID().toString()
+                val studiesDir = File(getApplication<Application>().filesDir, "studies").apply { mkdirs() }
+                val origFile = File(studiesDir, "${id}_orig.png")
+                val valFile = File(studiesDir, "${id}_val.png")
+                FileOutputStream(origFile).use { src.compress(Bitmap.CompressFormat.PNG, 90, it) }
+                FileOutputStream(valFile).use { processed.compress(Bitmap.CompressFormat.PNG, 90, it) }
 
-            val sceneTitle = snapshot.scenePreset.name.lowercase()
-                .replace('_', ' ')
-                .replaceFirstChar { it.uppercase() }
-            val title = customTitle?.takeIf { it.isNotBlank() }
-                ?: "$sceneTitle · ${snapshot.mode.name}"
-            val stepCount = if (snapshot.mode == ValueMode.CUSTOM_STEPS) {
-                snapshot.preferences.customSteps
-            } else {
-                snapshot.mode.stepCount
-            }
+                val sceneTitle = snapshot.scenePreset.name.lowercase()
+                    .replace('_', ' ')
+                    .replaceFirstChar { it.uppercase() }
+                val title = customTitle?.takeIf { it.isNotBlank() }
+                    ?: "$sceneTitle · ${snapshot.mode.name}"
+                val stepCount = if (snapshot.mode == ValueMode.CUSTOM_STEPS) {
+                    snapshot.preferences.customSteps
+                } else {
+                    snapshot.mode.stepCount
+                }
 
-            val entity = ValueStudyEntity(
-                id = id,
-                title = title,
-                modeName = snapshot.mode.name,
-                thresholdPercent = snapshot.thresholdPercent,
-                stepCount = stepCount,
-                reticleName = snapshot.reticle.name,
-                cropName = snapshot.crop.name,
-                lightPercent = metrics.lightMassPercent,
-                midtonePercent = metrics.midtoneMassPercent,
-                shadowPercent = metrics.shadowMassPercent,
-                contrastScore = metrics.focalContrastScore,
-                originalPath = origFile.absolutePath,
-                valueMapPath = valFile.absolutePath,
-                createdAtEpochMs = System.currentTimeMillis(),
-            )
-            dao.upsertStudy(entity)
-            prefsRepo.updateLatestStudyMetrics(
-                metrics.lightMassPercent,
-                metrics.shadowMassPercent,
-                snapshot.mode.name,
-            )
-            runCatching { NotanQuickStudyWidget().updateAll(getApplication()) }
-            mutableUiState.update {
-                it.copy(transientBanner = "${entity.title} (${metrics.lightMassPercent}% Light)")
+                val entity = ValueStudyEntity(
+                    id = id,
+                    title = title,
+                    modeName = snapshot.mode.name,
+                    thresholdPercent = snapshot.thresholdPercent,
+                    stepCount = stepCount,
+                    reticleName = snapshot.reticle.name,
+                    cropName = snapshot.crop.name,
+                    lightPercent = metrics.lightMassPercent,
+                    midtonePercent = metrics.midtoneMassPercent,
+                    shadowPercent = metrics.shadowMassPercent,
+                    contrastScore = metrics.focalContrastScore,
+                    originalPath = origFile.absolutePath,
+                    valueMapPath = valFile.absolutePath,
+                    createdAtEpochMs = System.currentTimeMillis(),
+                )
+                dao.upsertStudy(entity)
+                prefsRepo.updateLatestStudyMetrics(
+                    metrics.lightMassPercent,
+                    metrics.shadowMassPercent,
+                    snapshot.mode.name,
+                )
+                runCatching { NotanQuickStudyWidget().updateAll(getApplication()) }
+                mutableUiState.update {
+                    it.copy(transientBanner = "${entity.title} (${metrics.lightMassPercent}% Light)")
+                }
+            }.onFailure { err ->
+                mutableUiState.update {
+                    it.copy(transientBanner = err.message ?: "Capture failed")
+                }
             }
         }
     }

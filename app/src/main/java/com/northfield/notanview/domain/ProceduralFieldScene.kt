@@ -10,8 +10,8 @@ import android.graphics.Shader
 object ProceduralFieldScene {
     fun renderSceneBitmap(
         preset: FieldScenePreset,
-        width: Int = 720,
-        height: Int = 960,
+        width: Int = 540,
+        height: Int = 720,
     ): Bitmap {
         val bmp = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bmp)

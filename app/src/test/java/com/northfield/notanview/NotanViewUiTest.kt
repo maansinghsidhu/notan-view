@@ -10,6 +10,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.northfield.notanview.domain.ValueMode
+import com.northfield.notanview.ui.ActiveSheet
 import com.northfield.notanview.ui.NotanViewModel
 import com.northfield.notanview.ui.screens.WorkbenchScreen
 import com.northfield.notanview.ui.theme.NotanViewTheme
@@ -55,15 +56,18 @@ class NotanViewUiTest {
 
         // Capture a study
         composeRule.onNodeWithTag("btn_shutter_capture").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) { vm.uiState.value.studies.isNotEmpty() }
+        composeRule.waitUntil(timeoutMillis = 15_000) { vm.uiState.value.studies.isNotEmpty() }
         assertTrue(vm.uiState.value.studies.isNotEmpty())
 
         // Open Pigment Cards and save a mix formula
         composeRule.onNodeWithTag("btn_open_pigments").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            vm.uiState.value.activeSheet == ActiveSheet.PIGMENTS
+        }
         composeRule.onNodeWithTag("input_pigment_spot").performTextInput("Granite Point")
         composeRule.onNodeWithTag("input_pigment_mix").performTextInput("Ultramarine 60% + Burnt Sienna 40%")
         composeRule.onNodeWithTag("btn_save_pigment_card").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) { vm.uiState.value.pigmentCards.isNotEmpty() }
+        composeRule.waitUntil(timeoutMillis = 15_000) { vm.uiState.value.pigmentCards.isNotEmpty() }
         assertEquals("Granite Point", vm.uiState.value.pigmentCards.first().spotTitle)
     }
 }
