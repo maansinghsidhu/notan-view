@@ -1,19 +1,29 @@
 package com.northfield.notanview.data.local
 
 import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
+import java.util.concurrent.ConcurrentHashMap
 
-private val Context.studioDataStore by preferencesDataStore(name = "notanview_studio_prefs")
+private val dataStores = ConcurrentHashMap<String, DataStore<Preferences>>()
+
+private fun getStudioDataStore(context: Context): DataStore<Preferences> {
+    val file = context.applicationContext.filesDir.resolve("datastore/notanview_studio_prefs.preferences_pb")
+    return dataStores.getOrPut(file.absolutePath) {
+        PreferenceDataStoreFactory.create(produceFile = { file })
+    }
+}
 
 data class StudioPreferences(
     val sunlightBoost: Boolean = false,
@@ -26,7 +36,9 @@ data class StudioPreferences(
     val lastModeName: String = "NOTAN_2",
 )
 
-class UserPreferencesRepository(private val context: Context) {
+class UserPreferencesRepository(context: Context) {
+    private val dataStore = getStudioDataStore(context)
+
     private object Keys {
         val SUNLIGHT_BOOST = booleanPreferencesKey("sunlight_boost")
         val DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
@@ -39,7 +51,7 @@ class UserPreferencesRepository(private val context: Context) {
     }
 
     val preferencesFlow: Flow<StudioPreferences> =
-        context.studioDataStore.data
+        dataStore.data
             .map { prefs ->
                 StudioPreferences(
                     sunlightBoost = prefs[Keys.SUNLIGHT_BOOST] ?: false,
@@ -60,37 +72,37 @@ class UserPreferencesRepository(private val context: Context) {
 
     suspend fun setSunlightBoost(enabled: Boolean) {
         withContext(Dispatchers.IO) {
-            context.studioDataStore.edit { it[Keys.SUNLIGHT_BOOST] = enabled }
+            dataStore.edit { it[Keys.SUNLIGHT_BOOST] = enabled }
         }
     }
 
     suspend fun setDynamicColor(enabled: Boolean) {
         withContext(Dispatchers.IO) {
-            context.studioDataStore.edit { it[Keys.DYNAMIC_COLOR] = enabled }
+            dataStore.edit { it[Keys.DYNAMIC_COLOR] = enabled }
         }
     }
 
     suspend fun setVolumeShutterEnabled(enabled: Boolean) {
         withContext(Dispatchers.IO) {
-            context.studioDataStore.edit { it[Keys.VOLUME_SHUTTER] = enabled }
+            dataStore.edit { it[Keys.VOLUME_SHUTTER] = enabled }
         }
     }
 
     suspend fun setCustomSteps(steps: Int) {
         withContext(Dispatchers.IO) {
-            context.studioDataStore.edit { it[Keys.CUSTOM_STEPS] = steps.coerceIn(2, 12) }
+            dataStore.edit { it[Keys.CUSTOM_STEPS] = steps.coerceIn(2, 12) }
         }
     }
 
     suspend fun setDebugProPreview(enabled: Boolean) {
         withContext(Dispatchers.IO) {
-            context.studioDataStore.edit { it[Keys.DEBUG_PRO_PREVIEW] = enabled }
+            dataStore.edit { it[Keys.DEBUG_PRO_PREVIEW] = enabled }
         }
     }
 
     suspend fun updateLatestStudyMetrics(lightPct: Int, shadowPct: Int, modeName: String) {
         withContext(Dispatchers.IO) {
-            context.studioDataStore.edit {
+            dataStore.edit {
                 it[Keys.LAST_LIGHT_PCT] = lightPct
                 it[Keys.LAST_SHADOW_PCT] = shadowPct
                 it[Keys.LAST_MODE_NAME] = modeName

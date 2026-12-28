@@ -52,17 +52,13 @@ class NotanViewUiTest {
     }
 
     @Test
-    fun workbenchRendersAndSupportsModeCaptureAndPigments() {
+    fun workbenchRendersAndSwitchesMode() {
         val app = ApplicationProvider.getApplicationContext<Application>()
         val vm = NotanViewModel(app)
 
         composeRule.setContent {
             NotanViewTheme {
-                WorkbenchScreen(
-                    viewModel = vm,
-                    activity = null,
-                    onImportPhotoUri = {},
-                )
+                WorkbenchScreen(viewModel = vm, activity = null, onImportPhotoUri = {})
             }
         }
 
@@ -70,24 +66,43 @@ class NotanViewUiTest {
         composeRule.onNodeWithTag("threshold_arc_dial").assertIsDisplayed()
         composeRule.onNodeWithTag("btn_shutter_capture").assertIsDisplayed()
 
-        // Switch to 5-Value Munsell mode
         composeRule.onNodeWithTag("chip_mode_MUNSELL_5")
             .performScrollTo()
             .assertIsDisplayed()
             .performClick()
         waitWithLooper("mode_munsell_5", vm, 5_000) { vm.uiState.value.mode == ValueMode.MUNSELL_5 }
         assertEquals(ValueMode.MUNSELL_5, vm.uiState.value.mode)
+    }
 
-        // Capture a study
-        composeRule.onNodeWithTag("btn_shutter_capture").performClick()
+    @Test
+    fun shutterCapturesStudyIntoRoom() {
+        val app = ApplicationProvider.getApplicationContext<Application>()
+        val vm = NotanViewModel(app)
+
+        composeRule.setContent {
+            NotanViewTheme {
+                WorkbenchScreen(viewModel = vm, activity = null, onImportPhotoUri = {})
+            }
+        }
+
+        composeRule.onNodeWithTag("btn_shutter_capture").assertIsDisplayed().performClick()
         waitWithLooper("capture_study", vm, 15_000) { vm.uiState.value.studies.isNotEmpty() }
         assertTrue(vm.uiState.value.studies.isNotEmpty())
+    }
 
-        // Open Pigment Cards and save a mix formula
-        composeRule.onNodeWithTag("btn_open_pigments").performClick()
-        waitWithLooper("open_pigments", vm, 5_000) {
-            vm.uiState.value.activeSheet == ActiveSheet.PIGMENTS
+    @Test
+    fun pigmentSheetSavesMixCard() {
+        val app = ApplicationProvider.getApplicationContext<Application>()
+        val vm = NotanViewModel(app)
+
+        composeRule.setContent {
+            NotanViewTheme {
+                WorkbenchScreen(viewModel = vm, activity = null, onImportPhotoUri = {})
+            }
         }
+
+        composeRule.onNodeWithTag("btn_open_pigments").assertIsDisplayed().performClick()
+        waitWithLooper("open_pigments", vm, 5_000) { vm.uiState.value.activeSheet == ActiveSheet.PIGMENTS }
         composeRule.onNodeWithTag("input_pigment_spot").performTextInput("Granite Point")
         composeRule.onNodeWithTag("input_pigment_mix").performTextInput("Ultramarine 60% + Burnt Sienna 40%")
         composeRule.onNodeWithTag("btn_save_pigment_card").performClick()

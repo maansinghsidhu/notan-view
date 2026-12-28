@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import java.util.concurrent.ConcurrentHashMap
 
 @Database(
     entities = [
@@ -18,16 +19,18 @@ abstract class NotanDatabase : RoomDatabase() {
     abstract fun notanDao(): NotanDao
 
     companion object {
-        @Volatile
-        private var instance: NotanDatabase? = null
+        private val instances = ConcurrentHashMap<String, NotanDatabase>()
 
-        fun getInstance(context: Context): NotanDatabase =
-            instance ?: synchronized(this) {
-                instance ?: Room.databaseBuilder(
+        fun getInstance(context: Context): NotanDatabase {
+            val dbName = "notanview_studio.db"
+            val key = context.applicationContext.getDatabasePath(dbName).absolutePath
+            return instances.getOrPut(key) {
+                Room.databaseBuilder(
                     context.applicationContext,
                     NotanDatabase::class.java,
-                    "notanview_studio.db",
-                ).build().also { instance = it }
+                    dbName,
+                ).build()
             }
+        }
     }
 }
