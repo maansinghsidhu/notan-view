@@ -108,6 +108,7 @@
     <string name="pro_price_lifetime">¥7,400 一括</string>
     <string name="pro_subscribe_cta">%1$s で続行</string>
     <string name="pro_restore_btn">購入を復元</string>
+    <string name="pro_renewal_disclosure">サブスクリプションは更新の24時間前までにGoogle Play ストア設定で解約しない限り自動更新されます。</string>
     <string name="pro_active_banner">Pro スタジオ有効</string>
     <string name="pro_pending_banner">購入の確認待ち…</string>
     <string name="pro_preview_toggle">Proプレビューをテスト (オフラインQA)</string>

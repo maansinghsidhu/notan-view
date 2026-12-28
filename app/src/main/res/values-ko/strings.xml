@@ -108,6 +108,7 @@
     <string name="pro_price_lifetime">₩65,000 일회성</string>
     <string name="pro_subscribe_cta">%1$s(으)로 계속</string>
     <string name="pro_restore_btn">구매 복원</string>
+    <string name="pro_renewal_disclosure">구독은 갱신 24시간 전까지 Google Play 스토어 설정에서 해지하지 않으면 자동 갱신됩니다.</string>
     <string name="pro_active_banner">Pro 스튜디오 활성화됨</string>
     <string name="pro_pending_banner">구매 확인 대기 중…</string>
     <string name="pro_preview_toggle">Pro 미리보기 테스트 (오프라인 QA)</string>

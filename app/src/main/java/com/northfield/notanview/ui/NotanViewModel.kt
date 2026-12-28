@@ -90,8 +90,12 @@ class NotanViewModel @JvmOverloads constructor(
     private val archiveGateway = StudyArchiveGateway(application)
     private val json = Json { ignoreUnknownKeys = true }
 
+    private val initialScenePreset = FieldScenePreset.entries.getOrElse(savedStateHandle[KEY_SCENE] ?: 0) {
+        FieldScenePreset.COASTAL_HEADLAND
+    }
+
     private var currentSourceBitmap: Bitmap =
-        ProceduralFieldScene.renderSceneBitmap(FieldScenePreset.COASTAL_HEADLAND)
+        ProceduralFieldScene.renderSceneBitmap(initialScenePreset)
 
     private val mutableUiState = MutableStateFlow(
         NotanUiState(
@@ -103,8 +107,9 @@ class NotanViewModel @JvmOverloads constructor(
             spiralRotationSteps = savedStateHandle[KEY_SPIRAL_ROT] ?: 0,
             spiralMirrored = savedStateHandle[KEY_SPIRAL_MIRROR] ?: false,
             crop = AspectCrop.entries.getOrElse(savedStateHandle[KEY_CROP] ?: 0) { AspectCrop.FULL },
-            scenePreset = FieldScenePreset.entries.getOrElse(savedStateHandle[KEY_SCENE] ?: 0) {
-                FieldScenePreset.COASTAL_HEADLAND
+            scenePreset = initialScenePreset,
+            activeSheet = ActiveSheet.entries.getOrElse(savedStateHandle[KEY_SHEET] ?: 0) {
+                ActiveSheet.NONE
             },
         ),
     )
@@ -234,10 +239,12 @@ class NotanViewModel @JvmOverloads constructor(
     }
 
     fun openSheet(sheet: ActiveSheet) {
+        savedStateHandle[KEY_SHEET] = sheet.ordinal
         mutableUiState.update { it.copy(activeSheet = sheet) }
     }
 
     fun closeSheet() {
+        savedStateHandle[KEY_SHEET] = ActiveSheet.NONE.ordinal
         mutableUiState.update { it.copy(activeSheet = ActiveSheet.NONE) }
     }
 
@@ -470,7 +477,11 @@ class NotanViewModel @JvmOverloads constructor(
             putExtra(Intent.EXTRA_STREAM, uri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(Intent.createChooser(shareIntent, context.getString(R.string.app_name)))
+        runCatching {
+            val chooser = Intent.createChooser(shareIntent, context.getString(R.string.app_name))
+            chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(chooser)
+        }
     }
 
     private fun reprocessCurrentBitmap() {
@@ -496,6 +507,7 @@ class NotanViewModel @JvmOverloads constructor(
         const val KEY_SPIRAL_MIRROR = "spiral_mirror"
         const val KEY_CROP = "crop"
         const val KEY_SCENE = "scene"
+        const val KEY_SHEET = "sheet"
     }
 }
 

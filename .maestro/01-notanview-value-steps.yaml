@@ -1,0 +1,30 @@
+appId: com.northfield.notanview
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "txt_active_mode"
+- assertVisible: "2-Step Notan"
+- assertVisible:
+    id: "threshold_arc_dial"
+- assertVisible:
+    id: "txt_threshold_value"
+- tapOn:
+    id: "btn_switch_scene"
+- assertVisible: "Alpine Barn"
+- tapOn:
+    id: "chip_mode_MUNSELL_5"
+- assertVisible: "5-Value"
+- tapOn:
+    id: "btn_sunlight_boost"
+- tapOn:
+    id: "btn_open_settings"
+- assertVisible:
+    id: "sheet_settings"
+- tapOn:
+    id: "switch_volume_shutter"
+- tapOn:
+    id: "btn_close_settings"
+- assertNotVisible:
+    id: "sheet_settings"
+- takeScreenshot: "01-notanview-value-steps"

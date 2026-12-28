@@ -108,6 +108,7 @@
     <string name="pro_price_lifetime">$49.99 bir kez</string>
     <string name="pro_subscribe_cta">%1$s ile devam et</string>
     <string name="pro_restore_btn">Satın Alımları Geri Yükle</string>
+    <string name="pro_renewal_disclosure">Abonelikler, yenilemeden en az 24 saat önce Google Play Store Ayarları üzerinden iptal edilmedikçe otomatik olarak yenilenir.</string>
     <string name="pro_active_banner">Pro Stüdyo Aktif</string>
     <string name="pro_pending_banner">Satın alım onay bekliyor…</string>
     <string name="pro_preview_toggle">Test Pro Önizlemesi (Çevrimdışı QA)</string>

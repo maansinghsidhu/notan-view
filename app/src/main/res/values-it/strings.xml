@@ -108,6 +108,7 @@
     <string name="pro_price_lifetime">49,99 $ una tantum</string>
     <string name="pro_subscribe_cta">Continua con %1$s</string>
     <string name="pro_restore_btn">Ripristina Acquisti</string>
+    <string name="pro_renewal_disclosure">Gli abbonamenti si rinnovano automaticamente salvo annullamento nelle impostazioni di Google Play Store almeno 24 ore prima del rinnovo.</string>
     <string name="pro_active_banner">Pro Studio Attivo</string>
     <string name="pro_pending_banner">Acquisto in attesa di conferma…</string>
     <string name="pro_preview_toggle">Prova Anteprima Pro (QA Offline)</string>

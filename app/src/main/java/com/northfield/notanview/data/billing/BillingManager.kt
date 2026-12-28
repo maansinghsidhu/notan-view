@@ -2,6 +2,7 @@ package com.northfield.notanview.data.billing
 
 import android.app.Activity
 import android.content.Context
+import android.os.Build
 import com.android.billingclient.api.AcknowledgePurchaseParams
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingClientStateListener
@@ -16,6 +17,7 @@ import com.android.billingclient.api.QueryPurchasesParams
 import com.android.billingclient.api.acknowledgePurchase
 import com.android.billingclient.api.queryProductDetails
 import com.android.billingclient.api.queryPurchasesAsync
+import com.northfield.notanview.BuildConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -92,15 +94,19 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
     }
 
     fun setDebugProPreview(enabled: Boolean) {
-        mutableState.update { it.copy(isDebugPreviewActive = enabled) }
+        val effective = enabled && canUseOfflineProPreview()
+        mutableState.update { it.copy(isDebugPreviewActive = effective) }
     }
 
     fun launchPurchase(activity: Activity, plan: ProPlan) {
         val details = productDetailsMap[plan.productId]
         if (!billingClient.isReady || details == null) {
-            mutableState.update {
-                it.copy(statusMessage = "Play Billing unavailable; use Test Pro Preview offline")
+            val offlineMsg = if (canUseOfflineProPreview()) {
+                "Play Billing unavailable; use Test Pro Preview offline"
+            } else {
+                "Google Play Billing unavailable. Check Play Store connection and retry."
             }
+            mutableState.update { it.copy(statusMessage = offlineMsg) }
             return
         }
         val productParamsBuilder = BillingFlowParams.ProductDetailsParams.newBuilder()
@@ -121,8 +127,12 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
 
     fun restorePurchases() {
         if (billingClient.isReady) {
-            scope.launch { reconcilePurchases() }
+            mutableState.update { it.copy(statusMessage = "Checking Google Play purchases…") }
+            scope.launch { reconcilePurchases(showRestoreFeedback = true) }
         } else {
+            mutableState.update {
+                it.copy(statusMessage = "Google Play Billing unavailable offline. Retry when connected.")
+            }
             startConnection()
         }
     }
@@ -190,7 +200,7 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
         subsResult.productDetailsList.orEmpty().forEach { details ->
             productDetailsMap[details.productId] = details
             val price = details.subscriptionOfferDetails?.firstOrNull()
-                ?.pricingPhases?.pricingPhaseList?.firstOrNull()?.formattedPrice
+                ?.pricingPhases?.pricingPhaseList?.lastOrNull()?.formattedPrice
             if (!price.isNullOrBlank()) {
                 when (details.productId) {
                     ProPlan.MONTHLY.productId -> prices[ProPlan.MONTHLY] = price
@@ -211,7 +221,7 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
         mutableState.update { it.copy(formattedPrices = prices) }
     }
 
-    private suspend fun reconcilePurchases() {
+    private suspend fun reconcilePurchases(showRestoreFeedback: Boolean = false) {
         val subsPurchases = billingClient.queryPurchasesAsync(
             QueryPurchasesParams.newBuilder()
                 .setProductType(BillingClient.ProductType.SUBS)
@@ -224,10 +234,13 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
                 .build(),
         ).purchasesList
 
-        handlePurchases(subsPurchases + inappPurchases)
+        handlePurchases(subsPurchases + inappPurchases, showRestoreFeedback = showRestoreFeedback)
     }
 
-    private suspend fun handlePurchases(purchases: List<Purchase>) {
+    private suspend fun handlePurchases(
+        purchases: List<Purchase>,
+        showRestoreFeedback: Boolean = false,
+    ) {
         val validIds = ProPlan.entries.map { it.productId }.toSet()
         var hasPurchased = false
         var hasPending = false
@@ -250,11 +263,38 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
             }
         }
 
-        mutableState.update {
-            it.copy(
+        val restoreStatus = when {
+            !showRestoreFeedback -> null
+            hasPurchased -> "Pro Studio purchase restored"
+            hasPending -> "Purchase pending confirmation"
+            else -> "No active Google Play Pro purchases found"
+        }
+
+        mutableState.update { cur ->
+            cur.copy(
                 isPlayProActive = hasPurchased,
                 isPendingPurchase = hasPending && !hasPurchased,
+                statusMessage = restoreStatus ?: cur.statusMessage,
             )
+        }
+    }
+
+    companion object {
+        fun canUseOfflineProPreview(): Boolean = BuildConfig.DEBUG || isEmulatorRuntime()
+
+        private fun isEmulatorRuntime(): Boolean {
+            val fp = Build.FINGERPRINT.lowercase()
+            val prod = Build.PRODUCT.lowercase()
+            val hw = Build.HARDWARE.lowercase()
+            val model = Build.MODEL.lowercase()
+            return fp.startsWith("generic") ||
+                fp.contains("emulator") ||
+                prod.contains("sdk_gphone") ||
+                prod.contains("emulator") ||
+                hw.contains("ranchu") ||
+                hw.contains("goldfish") ||
+                model.contains("emulator") ||
+                model.contains("android sdk built for")
         }
     }
 }
