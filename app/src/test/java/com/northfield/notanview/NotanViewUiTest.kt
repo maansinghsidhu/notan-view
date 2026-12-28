@@ -28,7 +28,12 @@ class NotanViewUiTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    private fun waitWithLooper(timeoutMillis: Long = 10_000, condition: () -> Boolean) {
+    private fun waitWithLooper(
+        label: String,
+        vm: NotanViewModel,
+        timeoutMillis: Long = 10_000,
+        condition: () -> Boolean,
+    ) {
         val deadlineMs = System.currentTimeMillis() + timeoutMillis
         while (System.currentTimeMillis() < deadlineMs) {
             ShadowLooper.idleMainLooper()
@@ -38,7 +43,12 @@ class NotanViewUiTest {
         }
         ShadowLooper.idleMainLooper()
         composeRule.waitForIdle()
-        assertTrue("Condition timed out after ${timeoutMillis}ms", condition())
+        val s = vm.uiState.value
+        assertTrue(
+            "Timed out [$label]: mode=${s.mode}, studies=${s.studies.size}, " +
+                "pigments=${s.pigmentCards.size}, sheet=${s.activeSheet}, banner=${s.transientBanner}",
+            condition(),
+        )
     }
 
     @Test
@@ -65,23 +75,23 @@ class NotanViewUiTest {
             .performScrollTo()
             .assertIsDisplayed()
             .performClick()
-        waitWithLooper(timeoutMillis = 5_000) { vm.uiState.value.mode == ValueMode.MUNSELL_5 }
+        waitWithLooper("mode_munsell_5", vm, 5_000) { vm.uiState.value.mode == ValueMode.MUNSELL_5 }
         assertEquals(ValueMode.MUNSELL_5, vm.uiState.value.mode)
 
         // Capture a study
         composeRule.onNodeWithTag("btn_shutter_capture").performClick()
-        waitWithLooper(timeoutMillis = 15_000) { vm.uiState.value.studies.isNotEmpty() }
+        waitWithLooper("capture_study", vm, 15_000) { vm.uiState.value.studies.isNotEmpty() }
         assertTrue(vm.uiState.value.studies.isNotEmpty())
 
         // Open Pigment Cards and save a mix formula
         composeRule.onNodeWithTag("btn_open_pigments").performClick()
-        waitWithLooper(timeoutMillis = 5_000) {
+        waitWithLooper("open_pigments", vm, 5_000) {
             vm.uiState.value.activeSheet == ActiveSheet.PIGMENTS
         }
         composeRule.onNodeWithTag("input_pigment_spot").performTextInput("Granite Point")
         composeRule.onNodeWithTag("input_pigment_mix").performTextInput("Ultramarine 60% + Burnt Sienna 40%")
         composeRule.onNodeWithTag("btn_save_pigment_card").performClick()
-        waitWithLooper(timeoutMillis = 15_000) { vm.uiState.value.pigmentCards.isNotEmpty() }
+        waitWithLooper("save_pigment", vm, 15_000) { vm.uiState.value.pigmentCards.isNotEmpty() }
         assertEquals("Granite Point", vm.uiState.value.pigmentCards.first().spotTitle)
     }
 }

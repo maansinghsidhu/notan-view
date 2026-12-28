@@ -288,18 +288,22 @@ class NotanViewModel @JvmOverloads constructor(
                     createdAtEpochMs = System.currentTimeMillis(),
                 )
                 dao.upsertStudy(entity)
+                mutableUiState.update { cur ->
+                    val merged = listOf(entity) + cur.studies.filterNot { it.id == entity.id }
+                    cur.copy(
+                        studies = merged,
+                        transientBanner = "${entity.title} (${metrics.lightMassPercent}% Light)",
+                    )
+                }
                 prefsRepo.updateLatestStudyMetrics(
                     metrics.lightMassPercent,
                     metrics.shadowMassPercent,
                     snapshot.mode.name,
                 )
                 runCatching { NotanQuickStudyWidget().updateAll(getApplication()) }
-                mutableUiState.update {
-                    it.copy(transientBanner = "${entity.title} (${metrics.lightMassPercent}% Light)")
-                }
             }.onFailure { err ->
                 mutableUiState.update {
-                    it.copy(transientBanner = err.message ?: "Capture failed")
+                    it.copy(transientBanner = "ERROR: ${err.message ?: "Capture failed"}")
                 }
             }
         }
@@ -354,7 +358,10 @@ class NotanViewModel @JvmOverloads constructor(
         )
         viewModelScope.launch(Dispatchers.IO) {
             dao.upsertPigmentCard(card)
-            mutableUiState.update { it.copy(transientBanner = cleanSpot) }
+            mutableUiState.update { cur ->
+                val merged = listOf(card) + cur.pigmentCards.filterNot { it.id == card.id }
+                cur.copy(pigmentCards = merged, transientBanner = cleanSpot)
+            }
         }
     }
 

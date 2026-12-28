@@ -596,12 +596,11 @@ private fun BottomShutterControlsRow(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Surface(
+                onClick = { viewModel.cycleReticle() },
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
                 shape = RoundedCornerShape(12.dp),
                 modifier = Modifier
                     .heightIn(min = 48.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .clickable { viewModel.cycleReticle() }
                     .testTag("btn_cycle_reticle"),
             ) {
                 Row(
@@ -661,13 +660,12 @@ private fun BottomShutterControlsRow(
         }
 
         Surface(
+            onClick = onSnap,
             color = MaterialTheme.colorScheme.primary,
             shape = CircleShape,
             border = BorderStroke(3.dp, MaterialTheme.colorScheme.secondary),
             modifier = Modifier
                 .size(62.dp)
-                .clip(CircleShape)
-                .clickable(onClick = onSnap)
                 .semantics { contentDescription = shutterDesc }
                 .testTag("btn_shutter_capture"),
         ) {
@@ -682,6 +680,13 @@ private fun BottomShutterControlsRow(
         }
 
         Surface(
+            onClick = {
+                if (state.billing.hasProAccess) {
+                    viewModel.openSheet(ActiveSheet.STUDIES)
+                } else {
+                    viewModel.openSheet(ActiveSheet.PRO_UPGRADE)
+                }
+            },
             color = if (state.billing.hasProAccess) {
                 MaterialTheme.colorScheme.primaryContainer
             } else {
@@ -690,14 +695,6 @@ private fun BottomShutterControlsRow(
             shape = RoundedCornerShape(12.dp),
             modifier = Modifier
                 .heightIn(min = 48.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .clickable {
-                    if (state.billing.hasProAccess) {
-                        viewModel.openSheet(ActiveSheet.STUDIES)
-                    } else {
-                        viewModel.openSheet(ActiveSheet.PRO_UPGRADE)
-                    }
-                }
                 .testTag("btn_pro_upgrade"),
         ) {
             Row(
