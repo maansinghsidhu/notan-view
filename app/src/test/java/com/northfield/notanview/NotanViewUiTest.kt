@@ -18,8 +18,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
+@Config(qualifiers = "w412dp-h915dp-xxhdpi")
 class NotanViewUiTest {
     @get:Rule
     val composeRule = createComposeRule()
@@ -43,8 +45,11 @@ class NotanViewUiTest {
         composeRule.onNodeWithTag("threshold_arc_dial").assertIsDisplayed()
         composeRule.onNodeWithTag("btn_shutter_capture").assertIsDisplayed()
 
-        // Switch to 5-Value Munsell mode (scroll chip into view on narrow 320dp Robolectric screen)
-        composeRule.onNodeWithTag("chip_mode_MUNSELL_5").performScrollTo().performClick()
+        // Switch to 5-Value Munsell mode
+        composeRule.onNodeWithTag("chip_mode_MUNSELL_5")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performClick()
         composeRule.waitUntil(timeoutMillis = 3_000) { vm.uiState.value.mode == ValueMode.MUNSELL_5 }
         assertEquals(ValueMode.MUNSELL_5, vm.uiState.value.mode)
 

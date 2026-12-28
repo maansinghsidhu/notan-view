@@ -146,70 +146,87 @@ fun WorkbenchScreen(
             sunlightBoost = state.preferences.sunlightBoost,
         )
 
-        WorkbenchTopHud(
-            state = state,
-            hudBg = hudBg,
-            hudBorder = hudBorder,
-            onToggleSunlight = {
-                viewModel.updatePreference(StudioPrefUpdate.Sunlight(!state.preferences.sunlightBoost))
-            },
-            onOpenSheet = viewModel::openSheet,
-            onSwitchScene = {
-                liveCameraRequested = false
-                viewModel.cycleScenePreset()
-            },
-            onImportPhoto = {
-                photoPickerLauncher.launch(
-                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
-                )
-            },
-            onEnableCamera = {
-                if (hasCameraPermission) {
-                    liveCameraRequested = true
-                } else {
-                    cameraPermLauncher.launch(Manifest.permission.CAMERA)
-                }
-            },
-            modifier = Modifier.align(Alignment.TopCenter),
-        )
+        Column(modifier = Modifier.fillMaxSize()) {
+            WorkbenchTopHud(
+                state = state,
+                hudBg = hudBg,
+                hudBorder = hudBorder,
+                onToggleSunlight = {
+                    viewModel.updatePreference(
+                        StudioPrefUpdate.Sunlight(!state.preferences.sunlightBoost),
+                    )
+                },
+                onOpenSheet = viewModel::openSheet,
+                onSwitchScene = {
+                    liveCameraRequested = false
+                    viewModel.cycleScenePreset()
+                },
+                onImportPhoto = {
+                    photoPickerLauncher.launch(
+                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
+                    )
+                },
+                onEnableCamera = {
+                    if (hasCameraPermission) {
+                        liveCameraRequested = true
+                    } else {
+                        cameraPermLauncher.launch(Manifest.permission.CAMERA)
+                    }
+                },
+            )
 
-        NotanThresholdArcCanvas(
-            thresholdPercent = state.thresholdPercent,
-            onThresholdChange = viewModel::setThresholdPercent,
-            sunlightBoost = state.preferences.sunlightBoost,
-            modifier = Modifier
-                .align(Alignment.CenterEnd)
-                .padding(end = 6.dp),
-        )
-
-        state.transientBanner?.let { bannerMsg ->
-            Surface(
-                color = MaterialTheme.colorScheme.primary,
-                shape = RoundedCornerShape(14.dp),
+            Box(
                 modifier = Modifier
-                    .align(Alignment.Center)
-                    .padding(horizontal = 24.dp)
-                    .testTag("txt_transient_banner"),
+                    .weight(1f)
+                    .fillMaxWidth(),
             ) {
-                Text(
-                    text = bannerMsg,
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onPrimary,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                NotanThresholdArcCanvas(
+                    thresholdPercent = state.thresholdPercent,
+                    onThresholdChange = viewModel::setThresholdPercent,
+                    sunlightBoost = state.preferences.sunlightBoost,
+                    modifier = Modifier
+                        .align(Alignment.CenterEnd)
+                        .padding(end = 6.dp),
                 )
-            }
-        }
 
-        WorkbenchBottomStrip(
-            state = state,
-            hudBg = hudBg,
-            hudBorder = hudBorder,
-            viewModel = viewModel,
-            modifier = Modifier.align(Alignment.BottomCenter),
-        )
+                state.transientBanner?.let { bannerMsg ->
+                    Surface(
+                        color = MaterialTheme.colorScheme.primary,
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .padding(horizontal = 24.dp)
+                            .testTag("txt_transient_banner"),
+                    ) {
+                        Text(
+                            text = bannerMsg,
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onPrimary,
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
+                        )
+                    }
+                }
+            }
+
+            WorkbenchBottomStrip(
+                state = state,
+                hudBg = hudBg,
+                hudBorder = hudBorder,
+                viewModel = viewModel,
+            )
+        }
     }
 
-    when (state.activeSheet) {
+    ActiveSheetHost(activeSheet = state.activeSheet, viewModel = viewModel, activity = activity)
+}
+
+@Composable
+private fun ActiveSheetHost(
+    activeSheet: ActiveSheet,
+    viewModel: NotanViewModel,
+    activity: Activity?,
+) {
+    when (activeSheet) {
         ActiveSheet.NONE -> Unit
         ActiveSheet.STUDIES -> StudiesSheet(viewModel = viewModel)
         ActiveSheet.PIGMENTS -> PigmentCardsSheet(viewModel = viewModel)
