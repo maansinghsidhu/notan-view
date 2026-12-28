@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">NotanView</string>
+
+    <!-- Modes & Values -->
+    <string name="mode_notan_2">2-Step Notan</string>
+    <string name="mode_munsell_3">3-Value</string>
+    <string name="mode_munsell_5">5-Value</string>
+    <string name="mode_munsell_9">9-Value</string>
+    <string name="mode_red_isolator">Red Isolator</string>
+    <string name="mode_green_isolator">Green Isolator</string>
+    <string name="mode_custom_steps">Custom Steps</string>
+    <string name="value_steps_count">%1$d Steps</string>
+
+    <!-- Reticles & Aspect Crops -->
+    <string name="reticle_none">No Grid</string>
+    <string name="reticle_thirds">Rule of Thirds</string>
+    <string name="reticle_golden_spiral">Golden Spiral</string>
+    <string name="reticle_baroque">Baroque Diagonal</string>
+    <string name="reticle_sinister">Sinister Diagonal</string>
+    <string name="crop_full">Full Frame</string>
+    <string name="crop_a_series">1:1.414 Paper</string>
+    <string name="crop_portrait_4_5">4:5 Panel</string>
+    <string name="crop_cinema_16_9">16:9 Panorama</string>
+    <string name="crop_square">1:1 Square</string>
+
+    <!-- Scenes & Camera -->
+    <string name="scene_coastal">Coastal Headland</string>
+    <string name="scene_alpine">Alpine Barn</string>
+    <string name="scene_olive">Olive Terrace</string>
+    <string name="scene_gallery">Imported Photo</string>
+    <string name="camera_enable_btn">Enable Live Camera</string>
+    <string name="camera_studio_badge">Studio View</string>
+    <string name="camera_live_badge">Live Lens</string>
+    <string name="camera_import_photo">Import Photo</string>
+    <string name="camera_switch_scene">Switch Scene</string>
+    <string name="camera_permission_rationale">Camera permission enables live plein-air value analysis. Studio scenes work offline without camera access.</string>
+
+    <!-- HUD & Controls -->
+    <string name="hud_threshold_label">Threshold</string>
+    <string name="hud_threshold_percent">%1$d%%</string>
+    <string name="hud_light_shadow_split">%1$d%% Light · %2$d%% Shadow</string>
+    <string name="hud_contrast_score">Contrast %1$d</string>
+    <string name="hud_sunlight_boost">Sunlight Boost</string>
+    <string name="hud_rotate_spiral">Rotate Spiral</string>
+    <string name="hud_mirror_spiral">Mirror Spiral</string>
+    <string name="hud_shutter_capture">Snap Study</string>
+    <string name="hud_shutter_volume_hint">Volume keys snap study</string>
+    <string name="hud_open_studies">Studies</string>
+    <string name="hud_open_pigments">Pigments</string>
+    <string name="hud_open_settings">Studio</string>
+    <string name="hud_pro_badge">PRO</string>
+    <string name="hud_ai_critique">AI Critique</string>
+    <string name="hud_reticle_cycle">Grid</string>
+    <string name="hud_crop_cycle">Crop</string>
+
+    <!-- Studies Archive & Export -->
+    <string name="studies_title">Field Studies</string>
+    <string name="studies_empty_title">No captured studies yet</string>
+    <string name="studies_empty_body">Tap Snap Study or press a Volume key to save a value map with light and shadow mass metrics.</string>
+    <string name="studies_capture_now">Snap First Study</string>
+    <string name="studies_export_png">Export Comparison PNG</string>
+    <string name="studies_export_pdf">Export Field PDF (Pro)</string>
+    <string name="studies_export_csv">Export Study CSV</string>
+    <string name="studies_export_json">Export JSON Backup</string>
+    <string name="studies_import_json">Import JSON Backup</string>
+    <string name="studies_run_ai">Analyze Value Masses (AI)</string>
+    <string name="studies_delete">Delete Study</string>
+    <string name="studies_delete_confirm_title">Delete this study?</string>
+    <string name="studies_delete_confirm_body">Remove \"%1$s\" and its saved value map from local storage?</string>
+    <string name="studies_exported_msg">Saved %1$s to exports</string>
+    <string name="studies_imported_msg">Imported %1$d studies</string>
+    <string name="studies_import_error">Could not import backup: %1$s</string>
+    <string name="studies_ai_loading">Evaluating focal contrast and notan grouping…</string>
+    <string name="studies_ai_heading">Gemini Value Critique</string>
+    <string name="studies_ai_pigment_recipe">Recommended Pigment Mix</string>
+    <string name="studies_ai_offline_note">Offline studio heuristic used while network or cloud config is unavailable.</string>
+
+    <!-- Pigment Cards -->
+    <string name="pigments_title">Pigment Palette Cards</string>
+    <string name="pigments_empty_title">No pigment mix cards yet</string>
+    <string name="pigments_empty_body">Log watercolor, gouache, or oil tube ratios and paper notes for your painting spot.</string>
+    <string name="pigments_add_btn">Add Mix Card</string>
+    <string name="pigments_field_spot">Spot / Subject</string>
+    <string name="pigments_field_mix" formatted="false">Tube Mix Ratio (e.g. Ultramarine 60% + Burnt Sienna 40%)</string>
+    <string name="pigments_field_paper">Paper / Surface Note</string>
+    <string name="pigments_field_medium">Medium</string>
+    <string name="pigments_save_btn">Save Card</string>
+    <string name="pigments_delete_btn">Delete Card</string>
+    <string name="pigments_matrix_title">Value-to-Pigment Matrix (Pro)</string>
+    <string name="pigments_medium_watercolor">Watercolor</string>
+    <string name="pigments_medium_oil">Oil</string>
+    <string name="pigments_medium_gouache">Gouache</string>
+
+    <!-- Pro Paywall & Billing -->
+    <string name="pro_title">NotanView Pro Studio</string>
+    <string name="pro_subtitle">Unlock AI value critique, printable PDF field sheets, custom 2-12 step scales, and cloud sync.</string>
+    <string name="pro_feature_ai">Gemini 2.5 Flash composition &amp; pigment advisor</string>
+    <string name="pro_feature_pdf">Printable PDF field study sheet &amp; high-res pack</string>
+    <string name="pro_feature_steps">Custom 2 to 12 tonal value step presets</string>
+    <string name="pro_feature_sync">Multi-device Google cloud sketchbook sync</string>
+    <string name="pro_plan_monthly">Monthly Studio</string>
+    <string name="pro_plan_yearly">Annual Studio</string>
+    <string name="pro_plan_lifetime">Lifetime Easel Unlock</string>
+    <string name="pro_best_value">Best Value</string>
+    <string name="pro_price_monthly">$3.99 / mo</string>
+    <string name="pro_price_yearly">$24.99 / yr</string>
+    <string name="pro_price_lifetime">$49.99 once</string>
+    <string name="pro_subscribe_cta">Continue with %1$s</string>
+    <string name="pro_restore_btn">Restore Purchases</string>
+    <string name="pro_active_banner">Pro Studio Active</string>
+    <string name="pro_pending_banner">Purchase pending confirmation…</string>
+    <string name="pro_preview_toggle">Test Pro Preview (Offline QA)</string>
+    <string name="pro_billing_unavailable">Play Billing unavailable offline; use Test Pro Preview for local evaluation.</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_title">Studio Settings</string>
+    <string name="settings_sunlight_title">High-Contrast Sunlight Mode</string>
+    <string name="settings_sunlight_desc">Boosts HUD borders and tonal contrast for bright outdoor glare</string>
+    <string name="settings_dynamic_color_title">Material You Dynamic Color</string>
+    <string name="settings_dynamic_color_desc">Use wallpaper palette instead of Field Paper &amp; Charcoal</string>
+    <string name="settings_volume_shutter_title">Gloved Volume-Key Shutter</string>
+    <string name="settings_volume_shutter_desc">Snap a value study with hardware Volume Up or Volume Down</string>
+    <string name="settings_custom_steps_title">Custom Value Steps (%1$d)</string>
+    <string name="settings_sync_section">Optional Cloud Sketchbook Sync</string>
+    <string name="settings_sign_in_google">Sign in with Google</string>
+    <string name="settings_sign_out">Sign Out</string>
+    <string name="settings_sync_now">Sync Sketchbook Now</string>
+    <string name="settings_signed_in_as">Signed in as %1$s</string>
+    <string name="settings_offline_local">Local offline studio only (no account required)</string>
+    <string name="settings_sync_result">Synced %1$d studies &amp; %2$d pigment cards</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+
+    <!-- Superpowers: Tile & Widget -->
+    <string name="tile_quick_study">5-Value Study</string>
+    <string name="shortcut_notan_2_short">2-Step Notan</string>
+    <string name="shortcut_notan_2_long">Launch 2-Step Notan Viewfinder</string>
+    <string name="shortcut_munsell_5_short">5-Value Study</string>
+    <string name="shortcut_munsell_5_long">Launch 5-Value Plein-Air Study</string>
+    <string name="widget_description">Latest NotanView study ratio and 1-tap launch</string>
+    <string name="widget_title">NotanView Studio</string>
+    <string name="widget_empty_study">Ready to snap a 5-value study</string>
+    <string name="widget_cta_notan">2-Step</string>
+    <string name="widget_cta_munsell">5-Value</string>
+
+    <!-- Common Actions -->
+    <string name="action_close">Close</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_upgrade_pro">Upgrade to Pro</string>
+    <string name="status_saved_study">Captured %1$s (%2$d%% Light)</string>
+</resources>

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">NotanView</string>
+
+    <!-- Modes & Values -->
+    <string name="mode_notan_2">2-चरण नोटन</string>
+    <string name="mode_munsell_3">3-मान</string>
+    <string name="mode_munsell_5">5-मान</string>
+    <string name="mode_munsell_9">9-मान</string>
+    <string name="mode_red_isolator">लाल आइसोलेटर</string>
+    <string name="mode_green_isolator">हरा आइसोलेटर</string>
+    <string name="mode_custom_steps">कस्टम चरण</string>
+    <string name="value_steps_count">%1$d चरण</string>
+
+    <!-- Reticles & Aspect Crops -->
+    <string name="reticle_none">कोई ग्रिड नहीं</string>
+    <string name="reticle_thirds">तिहाई का नियम</string>
+    <string name="reticle_golden_spiral">स्वर्ण सर्पिल</string>
+    <string name="reticle_baroque">बैरोक विकर्ण</string>
+    <string name="reticle_sinister">सिनिस्टर विकर्ण</string>
+    <string name="crop_full">पूर्ण फ्रेम</string>
+    <string name="crop_a_series">1:1.414 पेपर</string>
+    <string name="crop_portrait_4_5">4:5 पैनल</string>
+    <string name="crop_cinema_16_9">16:9 पैनोरमा</string>
+    <string name="crop_square">1:1 वर्ग</string>
+
+    <!-- Scenes & Camera -->
+    <string name="scene_coastal">तटीय हेडलैंड</string>
+    <string name="scene_alpine">अल्प्इन बार्न</string>
+    <string name="scene_olive">जैतून का बगीचा</string>
+    <string name="scene_gallery">आयातित फोटो</string>
+    <string name="camera_enable_btn">लाइव कैमरा सक्षम करें</string>
+    <string name="camera_studio_badge">स्टूडियो दृश्य</string>
+    <string name="camera_live_badge">लाइव लेंस</string>
+    <string name="camera_import_photo">फोटो आयात करें</string>
+    <string name="camera_switch_scene">दृश्य बदलें</string>
+    <string name="camera_permission_rationale">कैमरा अनुमति लाइव प्लेन-एयर मान विश्लेषण को सक्षम बनाती है। स्टूडियो दृश्य बिना कैमरा एक्सेस के ऑफ़लाइन काम करते हैं।</string>
+
+    <!-- HUD & Controls -->
+    <string name="hud_threshold_label">थ्रेशोल्ड</string>
+    <string name="hud_threshold_percent">%1$d%%</string>
+    <string name="hud_light_shadow_split">%1$d%% प्रकाश · %2$d%% छाया</string>
+    <string name="hud_contrast_score">कंट्रास्ट %1$d</string>
+    <string name="hud_sunlight_boost">धूप बूस्ट</string>
+    <string name="hud_rotate_spiral">सर्पिल घुमाएँ</string>
+    <string name="hud_mirror_spiral">सर्पिल मिरर करें</string>
+    <string name="hud_shutter_capture">अध्ययन स्नैप करें</string>
+    <string name="hud_shutter_volume_hint">वॉल्यूम कुंजियाँ अध्ययन स्नैप करती हैं</string>
+    <string name="hud_open_studies">अध्ययन</string>
+    <string name="hud_open_pigments">पिगमेंट</string>
+    <string name="hud_open_settings">स्टूडियो</string>
+    <string name="hud_pro_badge">प्रो</string>
+    <string name="hud_ai_critique">AI समीक्षा</string>
+    <string name="hud_reticle_cycle">ग्रिड</string>
+    <string name="hud_crop_cycle">क्रॉप</string>
+
+    <!-- Studies Archive & Export -->
+    <string name="studies_title">फ़ील्ड अध्ययन</string>
+    <string name="studies_empty_title">अभी तक कोई अध्ययन कैप्चर नहीं किया गया है</string>
+    <string name="studies_empty_body">प्रकाश और छाया मास मेट्रिक्स के साथ मान मानचित्र सहेजने के लिए \'अध्ययन स्नैप करें\' पर टैप करें या वॉल्यूम कुंजी दबाएं।</string>
+    <string name="studies_capture_now">पहला अध्ययन स्नैप करें</string>
+    <string name="studies_export_png">तुलना PNG निर्यात करें</string>
+    <string name="studies_export_pdf">फ़ील्ड PDF निर्यात करें (प्रो)</string>
+    <string name="studies_export_csv">अध्ययन CSV निर्यात करें</string>
+    <string name="studies_export_json">JSON बैकअप निर्यात करें</string>
+    <string name="studies_import_json">JSON बैकअप आयात करें</string>
+    <string name="studies_run_ai">मान मास का विश्लेषण करें (AI)</string>
+    <string name="studies_delete">अध्ययन हटाएं</string>
+    <string name="studies_delete_confirm_title">इस अध्ययन को हटाएं?</string>
+    <string name="studies_delete_confirm_body">स्थानीय स्टोरेज से \"%1$s\" और इसके सहेजे गए मान मानचित्र को हटाएं?</string>
+    <string name="studies_exported_msg">निर्यात में %1$s सहेजा गया</string>
+    <string name="studies_imported_msg">%1$d अध्ययन आयात किए गए</string>
+    <string name="studies_import_error">बैकअप आयात नहीं किया जा सका: %1$s</string>
+    <string name="studies_ai_loading">फ़ोकल कंट्रास्ट और नोटन समूहीकरण का मूल्यांकन किया जा रहा है…</string>
+    <string name="studies_ai_heading">जेमिनी मान समीक्षा</string>
+    <string name="studies_ai_pigment_recipe">अनुशंसित पिगमेंट मिश्रण</string>
+    <string name="studies_ai_offline_note">जब नेटवर्क या क्लाउड कॉन्फ़िगरेशन अनुपलब्ध है तो ऑफ़लाइन स्टूडियो हेरर्सिटिक का उपयोग किया जाता है।</string>
+
+    <!-- Pigment Cards -->
+    <string name="pigments_title">पिगमेंट पैलेट कार्ड</string>
+    <string name="pigments_empty_title">अभी तक कोई पिगमेंट मिक्स कार्ड नहीं है</string>
+    <string name="pigments_empty_body">अपने पेंटिंग स्पॉट के लिए वॉटरकलर, गौचे, या ऑयल ट्यूब अनुपात और पेपर नोट्स लॉग करें।</string>
+    <string name="pigments_add_btn">मिक्स कार्ड जोड़ें</string>
+    <string name="pigments_field_spot">स्पॉट / विषय</string>
+    <string name="pigments_field_mix" formatted="false">ट्यूब मिक्स अनुपात (जैसे अल्ट्रासमारिन 60% + बर्न सिएना 40%)</string>
+    <string name="pigments_field_paper">पेपर / सतह नोट</string>
+    <string name="pigments_field_medium">माध्यम</string>
+    <string name="pigments_save_btn">कार्ड सहेजें</string>
+    <string name="pigments_delete_btn">कार्ड हटाएं</string>
+    <string name="pigments_matrix_title">मान-से-पिगमेंट मैट्रिक्स (प्रो)</string>
+    <string name="pigments_medium_watercolor">वॉटरकलर</string>
+    <string name="pigments_medium_oil">ऑयल</string>
+    <string name="pigments_medium_gouache">गौचे</string>
+
+    <!-- Pro Paywall & Billing -->
+    <string name="pro_title">NotanView प्रो स्टूडियो</string>
+    <string name="pro_subtitle">AI मान समीक्षा, प्रिंट करने योग्य PDF फ़ील्ड शीट, कस्टम 2-12 चरण स्केल, और क्लाउड सिंक अनलॉक करें।</string>
+    <string name="pro_feature_ai">जेमिनी 2.5 फ्लैश रचना &amp; पिगमेंट सलाहकार</string>
+    <string name="pro_feature_pdf">प्रिंट करने योग्य PDF फ़ील्ड अध्ययन शीट &amp; उच्च-रिज़ॉल्यूशन पैक</string>
+    <string name="pro_feature_steps">कस्टम 2 से 12 टोनल मान चरण प्रीसेट</string>
+    <string name="pro_feature_sync">बहु-डिवाइस गूगल क्लाउड स्केचबुक सिंक</string>
+    <string name="pro_plan_monthly">मासिक स्टूडियो</string>
+    <string name="pro_plan_yearly">वार्षिक स्टूडियो</string>
+    <string name="pro_plan_lifetime">आजीवन ईज़ल अनलॉक</string>
+    <string name="pro_best_value">सर्वश्रेष्ठ मूल्य</string>
+    <string name="pro_price_monthly">$3.99 / माह</string>
+    <string name="pro_price_yearly">$24.99 / वर्ष</string>
+    <string name="pro_price_lifetime">$49.99 एक बार</string>
+    <string name="pro_subscribe_cta">%1$s के साथ जारी रखें</string>
+    <string name="pro_restore_btn">खरीद पुनर्स्थापित करें</string>
+    <string name="pro_active_banner">प्रो स्टूडियो सक्रिय</string>
+    <string name="pro_pending_banner">खरीद पुष्टिकरण लंबित है…</string>
+    <string name="pro_preview_toggle">टेस्ट प्रो पूर्वावलोकन (ऑफ़लाइन QA)</string>
+    <string name="pro_billing_unavailable">प्ले बिलिंग ऑफ़लाइन अनुपलब्ध है; स्थानीय मूल्यांकन के लिए टेस्ट प्रो पूर्वावलोकन का उपयोग करें।</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_title">स्टूडियो सेटिंग्स</string>
+    <string name="settings_sunlight_title">उच्च-कंट्रास्ट धूप मोड</string>
+    <string name="settings_sunlight_desc">तेज बाहरी चमक के लिए HUD बॉर्डर और टोनल कंट्रास्ट बढ़ाता है</string>
+    <string name="settings_dynamic_color_title">मटेरियल यू डायनेमिक कलर</string>
+    <string name="settings_dynamic_color_desc">फ़ील्ड पेपर &amp; चारकोल के बजाय वॉलपेपर पैलेट का उपयोग करें</string>
+    <string name="settings_volume_shutter_title">दस्ताने-अनुकूल वॉल्यूम-कुंजी शटर</string>
+    <string name="settings_volume_shutter_desc">हार्डवेयर वॉल्यूम अप या वॉल्यूम डाउन के साथ एक मान अध्ययन स्नैप करें</string>
+    <string name="settings_custom_steps_title">कस्टम मान चरण (%1$d)</string>
+    <string name="settings_sync_section">वैकल्पिक क्लाउड स्केचबुक सिंक</string>
+    <string name="settings_sign_in_google">गूगल के साथ साइन इन करें</string>
+    <string name="settings_sign_out">साइन आउट</string>
+    <string name="settings_sync_now">स्केचबुक अभी सिंक करें</string>
+    <string name="settings_signed_in_as">%1$s के रूप में साइन इन हैं</string>
+    <string name="settings_offline_local">केवल स्थानीय ऑफ़लाइन स्टूडियो (कोई खाता आवश्यक नहीं)</string>
+    <string name="settings_sync_result">%1$d अध्ययन &amp; %2$d पिगमेंट कार्ड सिंक किए गए</string>
+    <string name="settings_privacy_policy">गोपनीयता नीति</string>
+
+    <!-- Superpowers: Tile & Widget -->
+    <string name="tile_quick_study">5-मान अध्ययन</string>
+    <string name="shortcut_notan_2_short">2-चरण नोटन</string>
+    <string name="shortcut_notan_2_long">2-चरण नोटन व्यूफाइंडर लॉन्च करें</string>
+    <string name="shortcut_munsell_5_short">5-मान अध्ययन</string>
+    <string name="shortcut_munsell_5_long">5-मान प्लेन-एयर अध्ययन लॉन्च करें</string>
+    <string name="widget_description">नवीनतम NotanView अध्ययन अनुपात और 1-टैप लॉन्च</string>
+    <string name="widget_title">NotanView स्टूडियो</string>
+    <string name="widget_empty_study">5-मान अध्ययन स्नैप करने के लिए तैयार</string>
+    <string name="widget_cta_notan">2-चरण</string>
+    <string name="widget_cta_munsell">5-मान</string>
+
+    <!-- Common Actions -->
+    <string name="action_close">बंद करें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_confirm">पुष्टि करें</string>
+    <string name="action_retry">पुनः प्रयास करें</string>
+    <string name="action_upgrade_pro">प्रो में अपग्रेड करें</string>
+    <string name="status_saved_study">कैप्चर किया गया %1$s (%2$d%% प्रकाश)</string>
+</resources>

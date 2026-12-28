@@ -1,0 +1,1 @@
+Version initiale 1.0.0 : Notan en direct 2 étapes, viseur 5 valeurs, spirale d'or, cartes de pigments hors ligne, export PNG et critique Pro optionnelle par IA.

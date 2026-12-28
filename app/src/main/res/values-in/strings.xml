@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">NotanView</string>
+
+    <!-- Modes & Values -->
+    <string name="mode_notan_2">Notan 2 Langkah</string>
+    <string name="mode_munsell_3">3 Nilai</string>
+    <string name="mode_munsell_5">5 Nilai</string>
+    <string name="mode_munsell_9">9 Nilai</string>
+    <string name="mode_red_isolator">Isolator Merah</string>
+    <string name="mode_green_isolator">Isolator Hijau</string>
+    <string name="mode_custom_steps">Langkah Kustom</string>
+    <string name="value_steps_count">%1$d Langkah</string>
+
+    <!-- Reticles & Aspect Crops -->
+    <string name="reticle_none">Tanpa Kisi</string>
+    <string name="reticle_thirds">Aturan Sepertiga</string>
+    <string name="reticle_golden_spiral">Spiral Emas</string>
+    <string name="reticle_baroque">Diagonal Barok</string>
+    <string name="reticle_sinister">Diagonal Sinister</string>
+    <string name="crop_full">Bingkai Penuh</string>
+    <string name="crop_a_series">Kertas 1:1.414</string>
+    <string name="crop_portrait_4_5">Panel 4:5</string>
+    <string name="crop_cinema_16_9">Panorama 16:9</string>
+    <string name="crop_square">Persegi 1:1</string>
+
+<!-- Scenes & Camera -->
+    <string name="scene_coastal">Tanjung Pantai</string>
+    <string name="scene_alpine">Lumbung Alpine</string>
+    <string name="scene_olive">Teras Zaitun</string>
+    <string name="scene_gallery">Foto Impor</string>
+    <string name="camera_enable_btn">Aktifkan Kamera Langsung</string>
+    <string name="camera_studio_badge">Tampilan Studio</string>
+    <string name="camera_live_badge">Lensa Langsung</string>
+    <string name="camera_import_photo">Impor Foto</string>
+    <string name="camera_switch_scene">Ganti Adegan</string>
+    <string name="camera_permission_rationale">Izin kamera memungkinkan analisis nilai plein-air langsung. Adegan studio bekerja secara offline tanpa akses kamera.</string>
+
+    <!-- HUD & Controls -->
+    <string name="hud_threshold_label">Ambang Batas</string>
+    <string name="hud_threshold_percent">%1$d%%</string>
+    <string name="hud_light_shadow_split">%1$d%% Terang · %2$d%% Bayangan</string>
+    <string name="hud_contrast_score">Kontras %1$d</string>
+    <string name="hud_sunlight_boost">Peningkatan Sinar Matahari</string>
+    <string name="hud_rotate_spiral">Putar Spiral</string>
+    <string name="hud_mirror_spiral">Cerminkan Spiral</string>
+    <string name="hud_shutter_capture">Ambil Studi</string>
+    <string name="hud_shutter_volume_hint">Tombol volume mengambil studi</string>
+    <string name="hud_open_studies">Studi</string>
+    <string name="hud_open_pigments">Pigmen</string>
+    <string name="hud_open_settings">Studio</string>
+    <string name="hud_pro_badge">PRO</string>
+    <string name="hud_ai_critique">Kritik AI</string>
+    <string name="hud_reticle_cycle">Kisi</string>
+    <string name="hud_crop_cycle">Pangkas</string>
+
+    <!-- Studies Archive & Export -->
+    <string name="studies_title">Studi Lapangan</string>
+    <string name="studies_empty_title">Belum ada studi yang diambil</string>
+    <string name="studies_empty_body">Ketuk Ambil Studi atau tekan tombol volume untuk menyimpan peta nilai dengan metrik massa terang dan bayangan.</string>
+    <string name="studies_capture_now">Ambil Studi Pertama</string>
+    <string name="studies_export_png">Ekspor PNG Perbandingan</string>
+    <string name="studies_export_pdf">Ekspor PDF Lapangan (Pro)</string>
+    <string name="studies_export_csv">Ekspor CSV Studi</string>
+    <string name="studies_export_json">Ekspor Cadangan JSON</string>
+    <string name="studies_import_json">Impor Cadangan JSON</string>
+    <string name="studies_run_ai">Analisis Massa Nilai (AI)</string>
+    <string name="studies_delete">Hapus Studi</string>
+    <string name="studies_delete_confirm_title">Hapus studi ini?</string>
+    <string name="studies_delete_confirm_body">Hapus \"%1$s\" dan peta nilai yang disimpan dari penyimpanan lokal?</string>
+    <string name="studies_exported_msg">Menyimpan %1$s ke ekspor</string>
+    <string name="studies_imported_msg">Mengimpor %1$d studi</string>
+    <string name="studies_import_error">Tidak dapat mengimpor cadangan: %1$s</string>
+    <string name="studies_ai_loading">Mengevaluasi kontras fokal dan pengelompokan notan…</string>
+    <string name="studies_ai_heading">Kritik Nilai Gemini</string>
+    <string name="studies_ai_pigment_recipe">Resep Pigmen yang Direkomendasikan</string>
+    <string name="studies_ai_offline_note">Heuristik studio offline digunakan saat jaringan atau konfigurasi cloud tidak tersedia.</string>
+
+    <!-- Pigment Cards -->
+    <string name="pigments_title">Kartu Palet Pigmen</string>
+    <string name="pigments_empty_title">Belum ada kartu campuran pigmen</string>
+    <string name="pigments_empty_body">Catat rasio tabung cat air, gouache, atau minyak dan catatan kertas untuk tempat melukis Anda.</string>
+    <string name="pigments_add_btn">Tambah Kartu Campuran</string>
+    <string name="pigments_field_spot">Tempat / Subjek</string>
+    <string name="pigments_field_mix" formatted="false">Rasio Campuran Tabung (mis. Ultramarine 60% + Burnt Sienna 40%)</string>
+    <string name="pigments_field_paper">Catatan Kertas / Permukaan</string>
+    <string name="pigments_field_medium">Medium</string>
+    <string name="pigments_save_btn">Simpan Kartu</string>
+    <string name="pigments_delete_btn">Hapus Kartu</string>
+    <string name="pigments_matrix_title">Matriks Nilai-ke-Pigmen (Pro)</string>
+    <string name="pigments_medium_watercolor">Cat Air</string>
+    <string name="pigments_medium_oil">Minyak</string>
+    <string name="pigments_medium_gouache">Gouache</string>
+
+    <!-- Pro Paywall & Billing -->
+    <string name="pro_title">NotanView Pro Studio</string>
+    <string name="pro_subtitle">Buka kritik nilai AI, lembar studi lapangan PDF yang dapat dicetak, skala langkah 2-12 kustom, dan sinkronisasi cloud.</string>
+    <string name="pro_feature_ai">Penasihat komposisi &amp; pigmen Gemini 2.5 Flash</string>
+    <string name="pro_feature_pdf">Lembar studi lapangan PDF yang dapat dicetak &amp; paket resolusi tinggi</string>
+    <string name="pro_feature_steps">Prasetel langkah nilai tonal 2 hingga 12 kustom</string>
+    <string name="pro_feature_sync">Sinkronisasi buku sketsa cloud Google multi-perangkat</string>
+    <string name="pro_plan_monthly">Studio Bulanan</string>
+    <string name="pro_plan_yearly">Studio Tahunan</string>
+    <string name="pro_plan_lifetime">Buka Kunci Kuda-kuda Seumur Hidup</string>
+    <string name="pro_best_value">Nilai Terbaik</string>
+    <string name="pro_price_monthly">$3.99 / bln</string>
+    <string name="pro_price_yearly">$24.99 / thn</string>
+    <string name="pro_price_lifetime">$49.99 sekali</string>
+    <string name="pro_subscribe_cta">Lanjutkan dengan %1$s</string>
+    <string name="pro_restore_btn">Pulihkan Pembelian</string>
+    <string name="pro_active_banner">Pro Studio Aktif</string>
+    <string name="pro_pending_banner">Pembelian menunggu konfirmasi…</string>
+    <string name="pro_preview_toggle">Uji Pratinjau Pro (QA Offline)</string>
+    <string name="pro_billing_unavailable">Penagihan Play tidak tersedia offline; gunakan Uji Pratinjau Pro untuk evaluasi lokal.</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_title">Pengaturan Studio</string>
+    <string name="settings_sunlight_title">Mode Sinar Matahari Kontras Tinggi</string>
+    <string name="settings_sunlight_desc">Meningkatkan batas HUD dan kontras tonal untuk silau luar ruangan yang cerah</string>
+    <string name="settings_dynamic_color_title">Warna Dinamis Material You</string>
+    <string name="settings_dynamic_color_desc">Gunakan palet wallpaper alih-alih Field Paper &amp; Charcoal</string>
+    <string name="settings_volume_shutter_title">Shutter Tombol Volume Ramah Sarung Tangan</string>
+    <string name="settings_volume_shutter_desc">Ambil studi nilai dengan Volume Naik atau Volume Turun perangkat keras</string>
+    <string name="settings_custom_steps_title">Langkah Nilai Kustom (%1$d)</string>
+    <string name="settings_sync_section">Sinkronisasi Buku Sketsa Cloud Opsional</string>
+    <string name="settings_sign_in_google">Masuk dengan Google</string>
+    <string name="settings_sign_out">Keluar</string>
+    <string name="settings_sync_now">Sinkronkan Buku Sketsa Sekarang</string>
+    <string name="settings_signed_in_as">Masuk sebagai %1$s</string>
+    <string name="settings_offline_local">Studio offline lokal saja (tidak perlu akun)</string>
+    <string name="settings_sync_result">Menyelaraskan %1$d studi &amp; %2$d kartu pigmen</string>
+    <string name="settings_privacy_policy">Kebijakan Privasi</string>
+
+    <!-- Superpowers: Tile & Widget -->
+    <string name="tile_quick_study">Studi 5-Nilai</string>
+    <string name="shortcut_notan_2_short">Notan 2 Langkah</string>
+    <string name="shortcut_notan_2_long">Luncurkan Viewfinder Notan 2 Langkah</string>
+    <string name="shortcut_munsell_5_short">Studi 5-Nilai</string>
+    <string name="shortcut_munsell_5_long">Luncurkan Studi Plein-Air 5-Nilai</string>
+    <string name="widget_description">Rasio studi NotanView terbaru dan peluncuran 1-ketukan</string>
+    <string name="widget_title">Studio NotanView</string>
+    <string name="widget_empty_study">Siap mengambil studi 5-nilai</string>
+    <string name="widget_cta_notan">2-Langkah</string>
+    <string name="widget_cta_munsell">5-Nilai</string>
+
+    <!-- Common Actions -->
+    <string name="action_close">Tutup</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_confirm">Konfirmasi</string>
+    <string name="action_retry">Coba Lagi</string>
+    <string name="action_upgrade_pro">Tingkatkan ke Pro</string>
+    <string name="status_saved_study">Menangkap %1$s (%2$d%% Terang)</string>
+</resources>

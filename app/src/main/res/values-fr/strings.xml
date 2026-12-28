@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Modes & Values -->
+    <string name="mode_notan_2">Notan en 2 étapes</string>
+    <string name="mode_munsell_3">3 valeurs</string>
+    <string name="mode_munsell_5">5 valeurs</string>
+    <string name="mode_munsell_9">9 valeurs</string>
+    <string name="mode_red_isolator">Isolateur rouge</string>
+    <string name="mode_green_isolator">Isolateur vert</string>
+    <string name="mode_custom_steps">Étapes personnalisées</string>
+    <string name="value_steps_count">%1$d étapes</string>
+
+    <!-- Reticles & Aspect Crops -->
+    <string name="reticle_none">Aucune grille</string>
+    <string name="reticle_thirds">Règle des tiers</string>
+    <string name="reticle_golden_spiral">Spirale d\'or</string>
+    <string name="reticle_baroque">Diagonale baroque</string>
+    <string name="reticle_sinister">Diagonale sinistre</string>
+    <string name="crop_full">Plein cadre</string>
+    <string name="crop_a_series">Papier 1:1.414</string>
+    <string name="crop_portrait_4_5">Panneau 4:5</string>
+    <string name="crop_cinema_16_9">Panorama 16:9</string>
+    <string name="crop_square">Carré 1:1</string>
+
+    <!-- Scenes & Camera -->
+    <string name="scene_coastal">Promontoire côtier</string>
+    <string name="scene_alpine">Grange alpine</string>
+    <string name="scene_olive">Terrasse d\'oliviers</string>
+    <string name="scene_gallery">Photo importée</string>
+    <string name="camera_enable_btn">Activer la caméra en direct</string>
+    <string name="camera_studio_badge">Vue atelier</string>
+    <string name="camera_live_badge">Objectif direct</string>
+    <string name="camera_import_photo">Importer une photo</string>
+    <string name="camera_switch_scene">Changer de scène</string>
+    <string name="camera_permission_rationale">L\'autorisation de la caméra permet l\'analyse des valeurs sur le motif en temps réel. Les scènes d\'atelier fonctionnent hors ligne sans accès à la caméra.</string>
+
+    <!-- HUD & Controls -->
+    <string name="hud_threshold_label">Seuil</string>
+    <string name="hud_threshold_percent">%1$d%%</string>
+    <string name="hud_light_shadow_split">%1$d%% Lumière · %2$d%% Ombre</string>
+    <string name="hud_contrast_score">Contraste %1$d</string>
+    <string name="hud_sunlight_boost">Boost solaire</string>
+    <string name="hud_rotate_spiral">Pivoter la spirale</string>
+    <string name="hud_mirror_spiral">Miroir de la spirale</string>
+    <string name="hud_shutter_capture">Capturer l\'étude</string>
+    <string name="hud_shutter_volume_hint">Les touches de volume capturent l\'étude</string>
+    <string name="hud_open_studies">Études</string>
+    <string name="hud_open_pigments">Pigments</string>
+    <string name="hud_open_settings">Atelier</string>
+    <string name="hud_pro_badge">PRO</string>
+    <string name="hud_ai_critique">Critique IA</string>
+    <string name="hud_reticle_cycle">Grille</string>
+    <string name="hud_crop_cycle">Cadrage</string>
+
+    <!-- Studies Archive & Export -->
+    <string name="studies_title">Études de terrain</string>
+    <string name="studies_empty_title">Aucune étude capturée pour l\'instant</string>
+    <string name="studies_empty_body">Appuyez sur Capturer l\'étude ou utilisez une touche de volume pour enregistrer une carte de valeurs avec mesures de masses de lumière et d\'ombre.</string>
+    <string name="studies_capture_now">Capturer la première étude</string>
+    <string name="studies_export_png">Exporter le PNG comparatif</string>
+    <string name="studies_export_pdf">Exporter le PDF de terrain (Pro)</string>
+    <string name="studies_export_csv">Exporter le CSV de l\'étude</string>
+    <string name="studies_export_json">Exporter la sauvegarde JSON</string>
+    <string name="studies_import_json">Importer la sauvegarde JSON</string>
+    <string name="studies_run_ai">Analyser les masses de valeurs (IA)</string>
+    <string name="studies_delete">Supprimer l\'étude</string>
+    <string name="studies_delete_confirm_title">Supprimer cette étude ?</string>
+    <string name="studies_delete_confirm_body">Retirer \"%1$s\" et sa carte de valeurs enregistrée du stockage local ?</string>
+    <string name="studies_exported_msg">Enregistré %1$s dans les exportations</string>
+    <string name="studies_imported_msg">%1$d études importées</string>
+    <string name="studies_import_error">Impossible d\'importer la sauvegarde : %1$s</string>
+    <string name="studies_ai_loading">Évaluation du contraste focal et du regroupement notan…</string>
+    <string name="studies_ai_heading">Critique de valeurs Gemini</string>
+    <string name="studies_ai_pigment_recipe">Mélange de pigments recommandé</string>
+    <string name="studies_ai_offline_note">Heuristique d\'atelier hors ligne utilisée lorsque le réseau ou la configuration cloud est indisponible.</string>
+
+    <!-- Pigment Cards -->
+    <string name="pigments_title">Cartes de palette de pigments</string>
+    <string name="pigments_empty_title">Aucune carte de mélange pour l\'instant</string>
+    <string name="pigments_empty_body">Enregistrez les proportions de tubes d\'aquarelle, gouache ou huile et notes de papier pour votre spot de peinture.</string>
+    <string name="pigments_add_btn">Ajouter une carte de mélange</string>
+    <string name="pigments_field_spot">Lieu / Sujet</string>
+    <string name="pigments_field_mix" formatted="false">Proportion de mélange (ex: Outremer 60% + Terre de Sienne brûlée 40%)</string>
+    <string name="pigments_field_paper">Note de papier / support</string>
+    <string name="pigments_field_medium">Technique</string>
+    <string name="pigments_save_btn">Enregistrer la carte</string>
+    <string name="pigments_delete_btn">Supprimer la carte</string>
+    <string name="pigments_matrix_title">Matrice valeur-pigment (Pro)</string>
+    <string name="pigments_medium_watercolor">Aquarelle</string>
+    <string name="pigments_medium_oil">Huile</string>
+    <string name="pigments_medium_gouache">Gouache</string>
+
+    <!-- Pro Paywall & Billing -->
+    <string name="pro_title">NotanView Pro Studio</string>
+    <string name="pro_subtitle">Débloquez la critique de valeurs par IA, les fiches de terrain PDF imprimables, les échelles personnalisées de 2 à 12 étapes et la synchronisation cloud.</string>
+    <string name="pro_feature_ai">Conseiller de composition et pigments Gemini 2.5 Flash</string>
+    <string name="pro_feature_pdf">Fiche d\'étude de terrain PDF imprimable et pack haute résolution</string>
+    <string name="pro_feature_steps">Préréglages d\'étapes de valeurs tonales personnalisées de 2 à 12</string>
+    <string name="pro_feature_sync">Synchronisation multi-appareil du carnet sur le cloud Google</string>
+    <string name="pro_plan_monthly">Atelier mensuel</string>
+    <string name="pro_plan_yearly">Atelier annuel</string>
+    <string name="pro_plan_lifetime">Déblocage de chevalet à vie</string>
+    <string name="pro_best_value">Meilleure valeur</string>
+    <string name="pro_price_monthly">3,99 € / mois</string>
+    <string name="pro_price_yearly">24,99 € / an</string>
+    <string name="pro_price_lifetime">49,99 € unique</string>
+    <string name="pro_subscribe_cta">Continuer avec %1$s</string>
+    <string name="pro_restore_btn">Restaurer les achats</string>
+    <string name="pro_active_banner">Pro Studio actif</string>
+    <string name="pro_pending_banner">Achat en attente de confirmation…</string>
+    <string name="pro_preview_toggle">Tester l\'aperçu Pro (QA hors ligne)</string>
+    <string name="pro_billing_unavailable">Facturation Google Play indisponible hors ligne ; utilisez l\'aperçu Pro pour l\'évaluation locale.</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_title">Paramètres de l\'atelier</string>
+    <string name="settings_sunlight_title">Mode soleil à fort contraste</string>
+    <string name="settings_sunlight_desc">Améliore les bordures de l\'interface et le contraste tonal en plein éblouissement extérieur</string>
+    <string name="settings_dynamic_color_title">Couleur dynamique Material You</string>
+    <string name="settings_dynamic_color_desc">Utiliser la palette du fond d\'écran au lieu de Papier de champ et Charbon</string>
+    <string name="settings_volume_shutter_title">Obturateur par touche de volume (gants)</string>
+    <string name="settings_volume_shutter_desc">Capturer une étude de valeurs avec les touches de volume physique</string>
+    <string name="settings_custom_steps_title">Étapes de valeur personnalisées (%1$d)</string>
+    <string name="settings_sync_section">Synchronisation optionnelle du carnet cloud</string>
+    <string name="settings_sign_in_google">Se connecter avec Google</string>
+    <string name="settings_sign_out">Se déconnecter</string>
+    <string name="settings_sync_now">Synchroniser le carnet maintenant</string>
+    <string name="settings_signed_in_as">Connecté en tant que %1$s</string>
+    <string name="settings_offline_local">Atelier local hors ligne uniquement (aucun compte requis)</string>
+    <string name="settings_sync_result">%1$d études et %2$d cartes de pigments synchronisées</string>
+    <string name="settings_privacy_policy">Politique de confidentialité</string>
+
+    <!-- Superpowers: Tile & Widget -->
+    <string name="tile_quick_study">Étude 5 valeurs</string>
+    <string name="shortcut_notan_2_short">Notan 2 étapes</string>
+    <string name="shortcut_notan_2_long">Lancer le viseur Notan 2 étapes</string>
+    <string name="shortcut_munsell_5_short">Étude 5 valeurs</string>
+    <string name="shortcut_munsell_5_long">Lancer l\'étude sur le motif 5 valeurs</string>
+    <string name="widget_description">Dernier ratio d\'étude NotanView et lancement en 1 geste</string>
+    <string name="widget_title">NotanView Studio</string>
+    <string name="widget_empty_study">Prêt à capturer une étude 5 valeurs</string>
+    <string name="widget_cta_notan">2 étapes</string>
+    <string name="widget_cta_munsell">5 valeurs</string>
+
+    <!-- Common Actions -->
+    <string name="action_close">Fermer</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_confirm">Confirmer</string>
+    <string name="action_retry">Réessayer</string>
+    <string name="action_upgrade_pro">Passer à Pro</string>
+    <string name="status_saved_study">Capturé %1$s (%2$d%% lumière)</string>
+</resources>

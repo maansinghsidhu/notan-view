@@ -1,0 +1,19 @@
+NotanView mengubah ponsel Android Anda menjadi pencari nilai plein-air kontras tinggi dan HUD komposisi yang dibuat untuk pelukis luar ruangan, pembuat sketsa kota, dan ilustrator studio.
+
+Tidak seperti aplikasi peta atau cuaca yang berantakan, NotanView langsung meluncur ke viewfinder Field Paper Matte Charcoal dan Sunlit dengan nol iklan dan nol masuk wajib.
+
+FITUR VIEWFINDER UTAMA (100% OFFLINE GRATIS)
+• Notan 2 langkah waktu nyata dengan tombol busur ambang batas tepi-jempol & detent haptik
+• Posterisasi nilai grayscale Munsell 3-langkah, 5-langkah, dan 9-langkah
+• Filter isolator optik Merah & Hijau untuk menilai nilai tanpa bias warna
+• Spiral Emas yang dapat diputar & dicerminkan, Aturan Sepertiga, Diagonal Barok & Sinister
+• Masker pangkas aspek (kertas 1:1.414, panel 4:5, panorama 16:9, persegi 1:1)
+• Shutter Tombol Volume Perangkat Keras yang ramah sarung tangan, Ubin Pengaturan Cepat & Widget Beranda
+• Kartu Palet Pigmen Offline untuk rasio tabung cat air, minyak, dan gouache
+• Ekspor lembar perbandingan PNG Asli + Studi Nilai berdampingan & log CSV/JSON
+
+NOTANVIEW PRO STUDIO
+• Kritik massa nilai Gemini 2.5 Flash & resep pencampuran pigmen palet terbatas
+• Lembar studi lapangan PDF yang dapat dicetak dengan peta nilai, metrik & catatan pigmen
+• Prasetel langkah nilai 2 hingga 12 kustom
+• Sinkronisasi buku sketsa cloud Google opsional di ponsel & tablet

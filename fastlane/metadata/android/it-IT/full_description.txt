@@ -1,0 +1,19 @@
+NotanView trasforma il tuo telefono Android in un mirino per valori tonali in plein air ad alto contrasto e HUD di composizione creato per pittori all'aperto, urban sketchers e illustratori da studio.
+
+A differenza delle app meteo o mappe piene di pubblicità, NotanView si avvia direttamente in un pulito mirino color Carbone Opaco e Carta da Campo Illuminata dal Sole, con zero pubblicità e zero accessi forzati.
+
+CARATTERISTICHE PRINCIPALI DEL MIRINO (100% GRATIS OFFLINE)
+• Notan a 2 passaggi in tempo reale con manopola ad arco a soglia e scatti tattili
+• Posterizzazione dei valori di scala di Munsell a 3, 5 e 9 passaggi
+• Filtri isolatori ottici rossi e verdi per giudicare il valore senza distorsioni cromatiche
+• Spirale Aurea ruotabile e specchiabile, Regola dei Terzi, Diagonali Barocca e Sinistra
+• Maschere di ritaglio proporzionali (carta 1:1,414, pannello 4:5, panorama 16:9, quadrato 1:1)
+• Otturatore con tasto volume hardware per guanti, tessile Quick Settings e Widget Home
+• Schede tavolozza pigmenti offline per rapporti in tubi di acquerello, olio e guazzo
+• Esportazione di fogli di confronto affiancati Originale + Studio di Valore in PNG e registri CSV/JSON
+
+NOTANVIEW PRO STUDIO
+• Critica delle masse di valore con Gemini 2.5 Flash e ricette di miscelazione pigmenti a tavolozza limitata
+• Fogli di studio da campo PDF stampabili con mappa dei valori, metriche e note sui pigmenti
+• Preimpostazioni di passaggi di valore tonale personalizzati da 2 a 12
+• Sincronizzazione opzionale del taccuino cloud Google tra telefono e tablet

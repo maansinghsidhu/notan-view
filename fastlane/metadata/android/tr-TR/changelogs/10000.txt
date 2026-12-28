@@ -1,0 +1,1 @@
+İlk 1.0.0 sürümü: Canlı 2 adımlı Notan & 5 değerli vizör, kenar başparmak eşik yay kadranı, döndürülebilir Altın Sarmal, çevrimdışı Pigment Paleti Kartları, PNG karşılaştırma dışa aktarımı, Hızlı Ayarlar Kutucuğu, Glance Bileşeni ve isteğe bağlı Pro AI eleştirisi & PDF arazi sayfaları.

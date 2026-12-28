@@ -1,0 +1,62 @@
+package com.northfield.notanview
+
+import android.app.Application
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.northfield.notanview.domain.ValueMode
+import com.northfield.notanview.ui.NotanViewModel
+import com.northfield.notanview.ui.screens.WorkbenchScreen
+import com.northfield.notanview.ui.theme.NotanViewTheme
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class NotanViewUiTest {
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    @Test
+    fun workbenchRendersAndSupportsModeCaptureAndPigments() {
+        val app = ApplicationProvider.getApplicationContext<Application>()
+        val vm = NotanViewModel(app)
+
+        composeRule.setContent {
+            NotanViewTheme {
+                WorkbenchScreen(
+                    viewModel = vm,
+                    activity = null,
+                    onImportPhotoUri = {},
+                )
+            }
+        }
+
+        composeRule.onNodeWithTag("txt_active_mode").assertIsDisplayed()
+        composeRule.onNodeWithTag("threshold_arc_dial").assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_shutter_capture").assertIsDisplayed()
+
+        // Switch to 5-Value Munsell mode
+        composeRule.onNodeWithTag("chip_mode_MUNSELL_5").performClick()
+        assertEquals(ValueMode.MUNSELL_5, vm.uiState.value.mode)
+
+        // Capture a study
+        composeRule.onNodeWithTag("btn_shutter_capture").performClick()
+        composeRule.waitUntil(timeoutMillis = 3_000) { vm.uiState.value.studies.isNotEmpty() }
+        assertTrue(vm.uiState.value.studies.isNotEmpty())
+
+        // Open Pigment Cards and save a mix formula
+        composeRule.onNodeWithTag("btn_open_pigments").performClick()
+        composeRule.onNodeWithTag("input_pigment_spot").performTextInput("Granite Point")
+        composeRule.onNodeWithTag("input_pigment_mix").performTextInput("Ultramarine 60% + Burnt Sienna 40%")
+        composeRule.onNodeWithTag("btn_save_pigment_card").performClick()
+        composeRule.waitUntil(timeoutMillis = 3_000) { vm.uiState.value.pigmentCards.isNotEmpty() }
+        assertEquals("Granite Point", vm.uiState.value.pigmentCards.first().spotTitle)
+    }
+}

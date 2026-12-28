@@ -1,0 +1,1 @@
+Primo rilascio 1.0.0: Notan live a 2 passaggi e mirino a 5 valori, manopola ad arco di soglia per pollici con guanti, spirale aurea ruotabile, schede tavolozza pigmenti offline, esportazione confronto PNG, tessile Quick Settings, widget Glance e critica IA Pro opzionale e fogli di studio PDF.

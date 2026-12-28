@@ -1,0 +1,19 @@
+NotanView turns your Android phone into a high-contrast plein-air value finder and composition HUD built for outdoor painters, urban sketchers, and studio illustrators.
+
+Unlike cluttered map or weather apps, NotanView launches straight into a clean Matte Charcoal and Sunlit Field Paper viewfinder with zero ads and zero forced sign-in.
+
+CORE VIEWFINDER FEATURES (100% OFFLINE FREE)
+• Real-time 2-step Notan with an edge-thumb threshold arc dial & haptic detents
+• 3-step, 5-step, and 9-step Munsell grayscale value posterization
+• Red & Green optical isolator filters to judge value without color bias
+• Rotatable & mirrorable Golden Spiral, Rule of Thirds, Baroque & Sinister Diagonals
+• Aspect crop masks (1:1.414 paper, 4:5 panel, 16:9 panorama, 1:1 square)
+• Glove-friendly Hardware Volume-Key Shutter, Quick Settings Tile & Home Widget
+• Offline Pigment Palette Cards for watercolor, oil, and gouache tube ratios
+• Export side-by-side Original + Value Study PNG comparison sheets & CSV/JSON logs
+
+NOTANVIEW PRO STUDIO
+• Gemini 2.5 Flash value-mass critique & limited-palette pigment mixing recipes
+• Printable PDF field study sheets with value map, metrics & pigment notes
+• Custom 2-to-12 value step presets
+• Optional Google Sign-In cloud sketchbook sync across phone & tablet

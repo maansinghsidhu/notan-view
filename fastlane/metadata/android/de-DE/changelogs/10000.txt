@@ -1,0 +1,1 @@
+Erste Version 1.0.0: Live 2-Schritt-Notan & 5-Werte-Sucher, Schwellenwert-Einstellrad, goldene Spirale, Offline-Pigmentkarten, PNG-Vergleichsexport und optionale Pro-KI-Kritik.

@@ -1,0 +1,17 @@
+O NotanView transforma seu telefone Android em um visor de valores tonais e HUD de composição para pintores ao ar livre, urban sketchers e ilustradores de estúdio.
+
+RECURSOS PRINCIPAIS (100% GRÁTIS OFFLINE)
+• Notan em tempo real de 2 passos com disco de limiar e cliques hápticos
+• Posterização em escala de cinza Munsell de 3, 5 e 9 passos
+• Filtros isoladores ópticos vermelho e verde para julgar o valor sem viés de cor
+• Espiral áurea rotativa e espelhada, regra dos terços e diagonais
+• Máscaras de corte de proporção (papel 1:1.414, painel 4:5, panorama 16:9, quadrado 1:1)
+• Obturador por tecla de volume para luvas, bloco de configurações rápidas e widget
+• Cartões de paleta de pigmentos offline para proporções de aquarela, óleo e gouache
+• Exportação de comparação PNG lado a lado e registros CSV/JSON
+
+NOTANVIEW PRO STUDIO
+• Crítica de massas de valores por Gemini 2.5 Flash e receitas de pigmentos
+• Folhas de estudo de campo em PDF imprimíveis
+• Preajustes personalizados de 2 a 12 passos de valor
+• Sincronización opcional do caderno na nuvem do Google
